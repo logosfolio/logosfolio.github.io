@@ -1505,7 +1505,7 @@ __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{v
 __d(function(g, require, i, a, module, exports, deps) {
   "use strict";
   Object.defineProperty(exports, "__esModule", {value:true});
-  const {createElement:h} = require(deps[0]);
+  const {createElement:h, useState} = require(deps[0]);
   const {Summary} = require(deps[1]);
   const component = index => {
     const mod = require(deps[index]);
@@ -1521,35 +1521,45 @@ __d(function(g, require, i, a, module, exports, deps) {
   exports.WorkCard = function WorkCard({work, width, featureHeight, showAuthor=true}) {
     const router = useRouter();
     const position = useShelf().journal.positions[work.slug];
+    const [headingHeight, setHeadingHeight] = useState(0);
     const feature = featureHeight !== undefined;
     const stacked = feature && width < 600 && featureHeight >= 390;
     const wide = feature && width >= 600 && featureHeight >= 370;
     const compact = feature && featureHeight < 205;
+    const mobile = feature && width < 600;
     const gap = wide ? 48 : 16;
     const size = !feature ? Math.max(96,Math.min(138,width*.31))
       : stacked ? Math.min(254,width*.62,Math.max(110,(featureHeight-216)/1.43))
       : Math.max(32,Math.min(wide?320:160,width*.33,(featureHeight-12)/1.43));
     const available = stacked ? featureHeight - gap - size*1.43 : featureHeight;
-    const lines = feature ? Math.floor((available-(wide?188:155))/25) : undefined;
+    // Measure the actual metadata, title and author, including wrapped titles.
+    const lines = mobile
+      ? Math.max(0, Math.floor((available - headingHeight - 18)/25))
+      : feature ? Math.floor((available-(wide?188:155))/25) : undefined;
     const minutes = work.readingMinutes + (work.translationMinutes && work.translationMinutes!==work.readingMinutes
       ? " / "+work.translationMinutes : "") + " min";
     const action = position?.finished ? "Read again" : position ? "Continue" : "Read";
+    const heading = h(View,{
+      onLayout:mobile ? event => setHeadingHeight(Math.ceil(event.nativeEvent.layout.height)) : undefined
+    },
+      !compact && h(View,{style:[styles.row,{gap:6}]},
+        window.logosLibrary.editions(h,work,languages[work.language]),
+        h(Text,{style:[styles.label,{letterSpacing:1}]},minutes),
+        !!position?.rating && h(Text,{style:[styles.dim,{color:gold}]},"★ "+position.rating+"/5")),
+      h(Text,{numberOfLines:compact?1:feature?2:undefined,
+        style:[styles.heading,{marginTop:wide?12:6},wide&&{fontSize:36,lineHeight:42}]},work.englishTitle),
+      showAuthor && (!compact || available>116) && (feature
+        ? h(Text,{style:[styles.dim,{color:gold,marginTop:6}]},work.authorName)
+        : h(Inline,{onPress:()=>router.push({pathname:"/authors/[slug]",params:{slug:work.authorSlug}})},work.authorName))
+    );
     return h(View,{style:{width,height:featureHeight,gap,flexDirection:stacked?"column":"row",
         alignItems:feature?"center":"flex-start"}},
       h(Pressable,{accessibilityRole:"button",accessibilityLabel:action+" "+work.englishTitle,
         testID:"book-cover",style:({pressed})=>({opacity:pressed?.8:1}),
         onPress:()=>router.push({pathname:"/read/[slug]",params:{slug:work.slug}})},
         h(WorkCover,{work,width:size})),
-      h(View,{style:stacked?{width:"100%"}:{flex:1}},
-        !compact && h(View,{style:[styles.row,{gap:6}]},
-          window.logosLibrary.editions(h,work,languages[work.language]),
-          h(Text,{style:[styles.label,{letterSpacing:1}]},minutes),
-          !!position?.rating && h(Text,{style:[styles.dim,{color:gold}]},"★ "+position.rating+"/5")),
-        h(Text,{numberOfLines:compact?1:feature?2:undefined,
-          style:[styles.heading,{marginTop:wide?12:6},wide&&{fontSize:36,lineHeight:42}]},work.englishTitle),
-        showAuthor && (!compact || available>116) && (feature
-          ? h(Text,{style:[styles.dim,{color:gold,marginTop:6}]},work.authorName)
-          : h(Inline,{onPress:()=>router.push({pathname:"/authors/[slug]",params:{slug:work.authorSlug}})},work.authorName)),
+      h(View,{style:stacked?{width:"100%",flex:1,minHeight:0}:{flex:1,minWidth:0}},
+        heading,
         (!feature || lines>0) && h(Summary,{work,spaced:true,lines})));
   };
 },1306,[3,1307,242,188,109,475,784,781,779,1308]);
