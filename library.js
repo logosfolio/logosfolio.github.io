@@ -18,27 +18,7 @@ window.logosLibrary = (() => {
       h(
         "p",
         null,
-        "The order combines reader interest, book ratings and the number of published editions on ",
-        h(
-          "a",
-          {
-            href: "https://openlibrary.org/",
-            target: "_blank",
-            rel: "noopener noreferrer",
-          },
-          "Open Library",
-        ),
-        " with ",
-        h(
-          "a",
-          {
-            href: "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html",
-            target: "_blank",
-            rel: "noopener noreferrer",
-          },
-          "Wikipedia pageviews",
-        ),
-        ". If a work has no separate listing, its collection or another volume by the same author counts less. Your own ratings shape Today.",
+        "Ranked by Open Library editions, readership and ratings, plus Wikipedia views. Related works count less when a title has no listing.",
       ),
     );
   }

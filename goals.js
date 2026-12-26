@@ -276,7 +276,6 @@ window.logosGoals = (() => {
           onSubmit: submit,
           "aria-label": "Reading settings",
         },
-        h("h2", null, "Settings"),
         h("label", { htmlFor: "daily-word-goal" }, "Daily reading goal"),
         h(
           "div",
@@ -360,11 +359,7 @@ window.logosGoals = (() => {
       const goal = entry?.goal ?? saved;
       const days = dates.streak(journal.days, day);
       const done = qualified(entry);
-      const summary = done
-        ? "Daily goal met."
-        : "Read " +
-          wordCount(goal.words) +
-          (goal.short ? " or finish a work under 1,000 words." : ".");
+      const summary = done ? "Daily goal met" : "Or finish a work under 1,000 words.";
       return h(
         "div",
         {
@@ -411,7 +406,7 @@ window.logosGoals = (() => {
             style: { width: (done ? 100 : (100 * words) / goal.words) + "%" },
           }),
         ),
-        (!compact || done) &&
+        (done || (!compact && goal.short)) &&
           h(
             "div",
             null,
@@ -432,13 +427,10 @@ window.logosGoals = (() => {
         replay &&
           done &&
           h(Reward, { journal, day, close: () => setReplay(false) }),
-        details &&
-          h(
-            "div",
-            null,
-            "Turn a page or tap Finish to count it. Each passage counts once a day, in either language.",
-          ),
-        details && h(Settings, { saved, done, update, key: day }),
+        details && h("details", null,
+          h("summary", null, "Edit daily goal"),
+          h(Settings, { saved, done, update, key: day }),
+          h("p", null, "Turn a page or tap Finish to count it. Each passage counts once per day across both languages.")),
       );
     };
   }
