@@ -561,6 +561,8 @@ window.logosGoals = (() => {
 
   function setDirection(direction) {
     if (!host) return;
+    // Keep keyboard-focused tabs visible, while allowing taps to scroll away.
+    if (direction > 0 && bar?.querySelector(":focus-visible")) return;
     host.classList.toggle("mobile-tabs-hidden", direction > 0);
   }
 

@@ -1087,7 +1087,7 @@
     transition: transform 220ms ease;
     will-change: transform;
   }
-  .mobile-tabs-host.mobile-tabs-hidden > .mobile-tabs-bar:not(:focus-within) {
+  .mobile-tabs-host.mobile-tabs-hidden > .mobile-tabs-bar {
     transform: translateY(calc(100% + 2px)) !important;
     pointer-events: none;
   }
