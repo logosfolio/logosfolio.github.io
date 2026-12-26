@@ -544,3 +544,175 @@ window.logosGoals = (() => {
   }
   return { qualified, forPage, newlyEarned, createProgress, createReward };
 })();
+
+(() => {
+  const mobile = window.matchMedia(
+    "(max-width: 767px), (max-height: 500px) and (pointer: coarse)",
+  );
+  let host = null;
+  let bar = null;
+  let resizeObserver = null;
+  let touch = null;
+  const scrollPositions = new WeakMap();
+
+  function showTabs() {
+    host?.classList.remove("mobile-tabs-hidden");
+  }
+
+  function setDirection(direction) {
+    if (!host) return;
+    host.classList.toggle("mobile-tabs-hidden", direction > 0);
+  }
+
+  function updateHeight() {
+    if (host && bar && bar.offsetHeight) {
+      host.style.setProperty("--mobile-tabs-height", bar.offsetHeight + "px");
+    }
+  }
+
+  function markScrollViews() {
+    if (!host) return;
+    host.querySelectorAll("div").forEach((element) => {
+      if (element.closest('dialog, [role="dialog"]')) return;
+      const overflow = getComputedStyle(element).overflowY;
+      if (overflow === "auto" || overflow === "scroll") {
+        element.classList.add("mobile-tabs-scroll");
+      }
+    });
+  }
+
+  function detach() {
+    resizeObserver?.disconnect();
+    resizeObserver = null;
+    if (host) {
+      host.classList.remove("mobile-tabs-host", "mobile-tabs-hidden");
+      host.style.removeProperty("--mobile-tabs-height");
+      host.querySelectorAll(".mobile-tabs-scroll").forEach((element) =>
+        element.classList.remove("mobile-tabs-scroll"),
+      );
+    }
+    bar?.classList.remove("mobile-tabs-bar");
+    host = null;
+    bar = null;
+    touch = null;
+  }
+
+  function connect() {
+    if (!mobile.matches) {
+      detach();
+      return;
+    }
+    const list = Array.from(document.querySelectorAll('[role="tablist"]')).find(
+      (element) => {
+        const tabs = element.querySelectorAll('[role="tab"]');
+        return tabs.length >= 4 && /Atlas/.test(element.textContent) &&
+          /Folio/.test(element.textContent);
+      },
+    );
+    const nextBar = list?.parentElement;
+    const nextHost = nextBar?.parentElement;
+    if (!nextHost || nextHost === host && nextBar === bar) return;
+    detach();
+    host = nextHost;
+    bar = nextBar;
+    host.classList.add("mobile-tabs-host");
+    bar.classList.add("mobile-tabs-bar");
+    updateHeight();
+    if ("ResizeObserver" in window) {
+      resizeObserver = new ResizeObserver(updateHeight);
+      resizeObserver.observe(bar);
+    }
+    markScrollViews();
+  }
+
+  function onScroll(event) {
+    const element = event.target;
+    if (!host || !(element instanceof HTMLElement) || !host.contains(element)) return;
+    const overflow = getComputedStyle(element).overflowY;
+    if (overflow !== "auto" && overflow !== "scroll") return;
+    if (element.closest('dialog, [role="dialog"]')) return;
+    element.classList.add("mobile-tabs-scroll");
+    const top = Math.max(0, Math.min(element.scrollTop, element.scrollHeight - element.clientHeight));
+    let state = scrollPositions.get(element);
+    if (!state) {
+      state = { last: 0, direction: 0, travel: 0 };
+      scrollPositions.set(element, state);
+    }
+    const delta = top - state.last;
+    state.last = top;
+    if (top <= 1 && delta < 0) {
+      showTabs();
+      state.travel = 0;
+      return;
+    }
+    if (Math.abs(delta) < 0.5) return;
+    const direction = Math.sign(delta);
+    if (direction !== state.direction) {
+      state.direction = direction;
+      state.travel = 0;
+    }
+    state.travel += Math.abs(delta);
+    if (state.travel >= 16) {
+      setDirection(direction);
+      state.travel = 0;
+    }
+  }
+
+  function start() {
+    connect();
+    let scheduled = false;
+    const observer = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        connect();
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    mobile.addEventListener("change", connect);
+    window.addEventListener("resize", updateHeight);
+    document.addEventListener("scroll", onScroll, true);
+    document.addEventListener("focusin", (event) => {
+      if (bar?.contains(event.target)) showTabs();
+    });
+    document.addEventListener("click", (event) => {
+      if (bar?.contains(event.target)) {
+        showTabs();
+        setTimeout(markScrollViews, 150);
+      }
+    });
+    window.addEventListener("popstate", () => {
+      showTabs();
+      setTimeout(markScrollViews, 150);
+    });
+    document.addEventListener("touchstart", (event) => {
+      if (!host?.contains(event.target) || bar?.contains(event.target) ||
+          event.target.closest('input, textarea, select, dialog, [role="dialog"]') ||
+          event.target.closest(".mobile-tabs-scroll")) {
+        touch = null;
+        return;
+      }
+      const point = event.touches[0];
+      touch = point ? { x: point.clientX, y: point.clientY } : null;
+    }, { passive: true });
+    document.addEventListener("touchmove", (event) => {
+      if (!touch || !event.touches[0]) return;
+      const point = event.touches[0];
+      const dx = point.clientX - touch.x;
+      const dy = point.clientY - touch.y;
+      if (Math.abs(dy) < 28 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+      setDirection(dy < 0 ? 1 : -1);
+      touch = { x: point.clientX, y: point.clientY };
+    }, { passive: true });
+    const endTouch = () => { touch = null; };
+    document.addEventListener("touchend", endTouch, { passive: true });
+    document.addEventListener("touchcancel", endTouch, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
