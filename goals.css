@@ -1104,3 +1104,68 @@
     transition: none;
   }
 }
+
+/* Persona reading history */
+.shelf-group {
+  display: grid;
+  gap: 10px;
+}
+.shelf-group > h3 {
+  color: #fada9e;
+  font-size: 23px;
+}
+.shelf-empty {
+  margin: 0;
+  color: #bcac92;
+}
+.shelf .persona-work {
+  position: relative;
+  padding-right: max(52px, 5vw);
+}
+.shelf .persona-work h4 {
+  color: #fff4df;
+  font: normal 21px/1.22 Georgia, serif;
+  margin: 0 0 4px;
+}
+.shelf button.persona-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d1c1a8;
+  font: 26px/1 system-ui, sans-serif;
+}
+.shelf [aria-label^="Rate "],
+.shelf [aria-label^="Clear rating for "] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.shelf [aria-label^="Clear rating for "] * {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.shelf .persona-remove:focus-visible,
+.shelf [aria-label^="Rate "]:focus-visible,
+.shelf [aria-label^="Clear rating for "]:focus-visible {
+  outline: 2px solid #fada9e;
+  outline-offset: 2px;
+}
+.shelf-undo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (hover: hover) {
+  .shelf button.persona-remove:hover {
+    background: transparent;
+    color: #fff4df;
+  }
+}
