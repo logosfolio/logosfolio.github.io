@@ -54,17 +54,17 @@ function reel(reduced = false) {
     idle: () => !animation && !ref.current.moving
   };
 }
-test("sustained wheel input moves several cards with a bounded queue", () => {
+test("one Mac scroll advances once even across renders and a long momentum tail", () => {
   const r = reel();
-  for(let i=0;i<20;i++) r.wheel(100,i*25);
+  for(let i=0;i<8;i++) r.wheel(100,i*25);
   assert.equal(r.finish(),"b");
-  assert.equal(r.finish(),"c");
-  assert.equal(r.finish(),"d");
+  for(let i=8;i<50;i++) r.wheel(i%3===0 ? 130 : 15,i*25);
+  r.wheel(-4,1250);
   assert.ok(r.idle());
-  r.wheel(100,510);
-  assert.equal(r.finish(),"e");
-  r.swipe(-110);
-  assert.equal(r.finish(),"a");
+  r.wheel(100,1450);
+  assert.equal(r.finish(),"c");
+  r.wheel(-100,1680);
+  assert.equal(r.finish(),"b");
 });
 test("a reversal replaces queued forward swipes", () => {
   const r = reel();
@@ -88,8 +88,8 @@ test("reduced motion, momentum, fresh flick, zoom and horizontal input", () => {
   assert.equal(r.wheel(30,5,{deltaX:40}),false);
   [200,80,40,20,9,3].forEach((v,i)=>r.wheel(v,i*24));
   assert.equal(r.current(),"b");
-  r.wheel(100,140);
+  r.wheel(100,340);
   assert.equal(r.current(),"c");
-  r.wheel(-3,175,{deltaMode:1});
+  r.wheel(-3,560,{deltaMode:1});
   assert.equal(r.current(),"b");
 });

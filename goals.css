@@ -945,3 +945,53 @@
   filter: drop-shadow(0 2px 2px #08050466);
   user-select: none;
 }
+
+.atlas-author, .reader-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
+}
+.atlas-author .work-crest { width: 17px; height: 20px; flex: none; }
+.reader-tools { padding-right: 8px; gap: 2px; }
+.reader-tools button {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  min-width: 42px;
+  border: none;
+  border-radius: 12px;
+  color: #efd2a0;
+  background: transparent;
+  cursor: pointer;
+  font: 16px Georgia, serif;
+}
+.reader-tools button:hover, .reader-tools button:focus-visible { background: #392e23; }
+.reader-tools img { width: 26px; height: 30px; }
+[data-testid="book-cover"] {
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: 0 2px 0 #ab9064, 0 4px 0 #4e392a, 0 10px 14px #08060559;
+}
+[data-testid="cloth-binding"] {
+  border-radius: 3px 6px 6px 3px;
+  background-image:
+    linear-gradient(90deg,#07030a40, #fff2ce24 1.2%,#0004 3%,#0000 7%),
+    repeating-linear-gradient(40deg,#fff1ce08 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-40deg,#150e0b0c 0 1px,transparent 1px 3px),
+    linear-gradient(130deg,#ffe8ac19,transparent 48%,#07040a20);
+  box-shadow: inset 0 0 0 1px #ffe4ac33, inset -2px 0 3px #150c0c44;
+}
+[data-testid="cloth-binding"]::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 4% 5% 4% 7%;
+  background: radial-gradient(closest-side,#ffe5a7 38%,#bc8a40 52%, transparent 70%) 0 0 / 5% 3.5% no-repeat,
+    radial-gradient(closest-side,#ffe5a7 38%,#bc8a40 52%,transparent 70%) 100% 0 / 5% 3.5% no-repeat,
+    radial-gradient(closest-side,#ffe5a7 38%,#bc8a40 52%,transparent 70%) 0 100% / 5% 3.5% no-repeat,
+    radial-gradient(closest-side,#ffe5a7 38%,#bc8a40 52%,transparent 70%) 100% 100% / 5% 3.5% no-repeat;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  [data-testid="book-cover"] { transition: transform .2s ease; }
+  [data-testid="book-cover"]:hover { transform: translateY(-3px) rotate(-1deg); }
+}

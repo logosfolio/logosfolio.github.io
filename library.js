@@ -72,5 +72,20 @@ window.logosLibrary = (() => {
       badge(h, work.country, language + " · " + work.country),
       work.translator && badge(h, "United Kingdom", "English translation"));
   }
-  return { sorted, heading, editions, badge };
+  function status(position) {
+    if (!position) return "new";
+    return position.finished || position.completedOnce ? "read" : "started";
+  }
+
+  function unstarted(picks, positions) {
+    const slugs = picks.slugs.filter(slug => !positions[slug]);
+    const current = picks.slugs.slice(picks.index).find(slug => !positions[slug]);
+    return {...picks, slugs, index: Math.max(0, slugs.indexOf(current))};
+  }
+
+  function author(h, country, name) {
+    return h("span", {className:"atlas-author"}, badge(h, country, country), name);
+  }
+
+  return { sorted, heading, editions, badge, status, unstarted, author };
 })();

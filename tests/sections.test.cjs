@@ -40,3 +40,37 @@ test("every catalog country has a labeled shield and translations get a second o
     }
   }
 });
+
+function library() {
+  const window = {};
+  Function("window", fs.readFileSync(root + "library.js","utf8"))(window);
+  return window.logosLibrary;
+}
+
+test("reading status filters compose with author and language filters", () => {
+  const api = library(), filters = {};
+  const end = app.indexOf("},1334,[]);");
+  const source = app.slice(app.lastIndexOf("__d(function",end),end+"},1334,[]);".length);
+  Function("__d","window",source)(factory=>factory(null,null,null,null,null,filters),{logosLibrary:api});
+  const positions = {a:{finished:true}, b:{finished:false}, c:{completedOnce:true,finished:false}};
+  const works = ["a","b","c","d"].map(slug=>({slug,authorSlug:slug==="c"?"other":"writer",language:"en"}));
+  const match = fields => filters.applyFilters(works,{...filters.EMPTY_FILTERS,...fields},{},positions).map(work=>work.slug);
+  assert.deepEqual(match({status:"read"}),["a","c"]);
+  assert.deepEqual(match({status:"read",authorSlug:"writer"}),["a"]);
+  assert.deepEqual(match({status:"started"}),["b"]);
+  assert.deepEqual(match({status:"new"}),["d"]);
+  assert.deepEqual(match({status:"new",language:"de"}),[]);
+  assert.deepEqual(match({}),["a","b","c","d"]);
+});
+
+test("Folio skips opened titles, advances to the next unread work and wraps", () => {
+  const {unstarted} = library();
+  const picks = {date:"day", slugs:["a","b","c","d"],index:1};
+  const positions = {b:{finished:false}, c:{finished:true}};
+  assert.deepEqual(unstarted(picks,positions),{date:"day",slugs:["a","d"],index:1});
+  positions.d = {completedOnce:true};
+  assert.deepEqual(unstarted(picks,positions),{date:"day",slugs:["a"],index:0});
+  positions.a = {};
+  assert.deepEqual(unstarted(picks,positions),{date:"day",slugs:[],index:0});
+  assert.equal(picks.slugs.length,4);
+});
