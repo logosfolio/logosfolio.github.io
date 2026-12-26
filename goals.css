@@ -1,0 +1,819 @@
+/* Today and Profile */
+.goal-progress {
+  color: #c6b79e;
+  font:
+    15px/21px Georgia,
+    serif;
+  width: 100%;
+  max-width: 360px;
+  display: grid;
+  gap: 6px;
+  flex-shrink: 1;
+}
+.goal-progress.detailed {
+  max-width: 720px;
+}
+.goal-tally {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.goal-history span {
+  color: #e8dfd0;
+  font-size: 17px;
+}
+.goal-progress.compact .goal-tally span {
+  font-size: 15px;
+}
+.goal-tally > span {
+  margin-left: auto;
+}
+.goal-track {
+  background: #594b39;
+  height: 3px;
+}
+.goal-track div {
+  height: 100%;
+  background: #d6b57d;
+}
+.goal-progress button {
+  font: inherit;
+  cursor: pointer;
+}
+.goal-replay {
+  border: none;
+  background: none;
+  color: #d6b57d;
+  text-decoration: underline;
+  padding: 0;
+  margin-left: 10px;
+}
+.goal-settings {
+  margin-top: 12px;
+  border-top: 1px solid #594b39;
+  padding-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+.goal-settings h2 {
+  font:
+    24px/30px Georgia,
+    serif;
+  color: #faf6ec;
+  margin: 0 0 6px;
+}
+.goal-settings label {
+  font-size: 17px;
+  color: #e8dfd0;
+}
+.goal-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #29221c;
+  border: 1px solid #736048;
+  padding: 0 14px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+.goal-field,
+.goal-options {
+  width: 100%;
+  max-width: 420px;
+}
+.goal-field input {
+  width: 0;
+  flex: 1;
+  height: 46px;
+  color: #faf6ec;
+  font:
+    21px Georgia,
+    serif;
+  border: none;
+  outline: none;
+  background: none;
+}
+.goal-field:focus-within {
+  outline: 2px solid #d6b57d;
+}
+.goal-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.goal-settings button {
+  border-radius: 5px;
+  border: 1px solid #67563f;
+  background: none;
+  color: #e8dfd0;
+  min-height: 42px;
+  padding: 0 4px;
+}
+.goal-options button[aria-pressed="true"] {
+  color: #ffdb94;
+  background: #423324;
+  border-color: #d6b57d;
+}
+.goal-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.goal-switch input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 42px;
+  flex: none;
+  height: 25px;
+  border: 1px solid #8f7d64;
+  border-radius: 50px;
+  background: #393026;
+  cursor: pointer;
+  margin: 0;
+}
+.goal-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #e8dfd0;
+}
+.goal-switch input:checked {
+  background: #d6b57d;
+  border-color: #d6b57d;
+}
+.goal-switch input:checked::after {
+  background: #251a0c;
+  left: 20px;
+}
+.goal-settings p {
+  margin: 0;
+}
+.goal-save {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.goal-save button {
+  background: #d6b57d;
+  color: #201b16;
+  padding: 0 22px;
+  font-size: 17px;
+}
+.goal-save button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+
+/* The native dialog keeps focus on the celebration and preserves the reader. */
+.laurel {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(
+      ellipse at 50% 27%,
+      #49301b 0%,
+      transparent min(70%, 470px)
+    ),
+    #1c1713;
+  color: #fff7e4;
+  font-family: Georgia, serif;
+  text-align: center;
+}
+.laurel::backdrop {
+  background: #1c1713;
+}
+.laurel-page {
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  min-height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 24px
+    max(30px, env(safe-area-inset-bottom));
+}
+.laurel-art {
+  width: 100%;
+  height: clamp(155px, 29dvh, 260px);
+  object-fit: contain;
+}
+.laurel-kicker,
+.laurel-stats div,
+.laurel-week {
+  font:
+    700 11px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  color: #cdbb9f;
+}
+.laurel-kicker {
+  color: #ffca66;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+.laurel h1 {
+  font:
+    bold clamp(32px, 10.3vw, 48px)/1.14 Georgia,
+    serif;
+  letter-spacing: -1.5px;
+  margin: 8px 0;
+}
+.laurel p {
+  font:
+    18px/1.38 Georgia,
+    serif;
+  color: #e5d7c0;
+  margin: 0;
+  max-width: 31ch;
+  text-wrap: balance;
+}
+.laurel-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  background: #35291fb3;
+  border: 1px solid #59432e;
+  border-radius: 18px;
+  padding: 15px 0;
+  margin: clamp(16px, 3.8dvh, 38px) 0 0;
+}
+.laurel-stats div + div {
+  border-left: 1px solid #624a33;
+}
+.laurel-stats strong {
+  display: block;
+  font:
+    bold 32px/1.1 Georgia,
+    serif;
+  color: #70e0bd;
+  letter-spacing: 0;
+  margin-bottom: 6px;
+}
+.laurel-stats div + div strong {
+  color: #ffc158;
+}
+.laurel-week {
+  list-style: none;
+  padding: 0;
+  margin: clamp(18px, 3.6dvh, 35px) 0 clamp(24px, 5dvh, 54px);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  letter-spacing: 0.6px;
+}
+.laurel-week li {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+}
+.laurel-week span {
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 8.5vw, 38px);
+  aspect-ratio: 1;
+  background: #322920;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #554737;
+}
+.laurel-week span::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: #806b55;
+  border-radius: 50%;
+}
+.laurel-week .won span {
+  background: #f8b843;
+  box-shadow: inset 0 -3px #c27b2e;
+}
+.laurel-week .won span::after {
+  background: none;
+  border: solid #4b2b10;
+  border-width: 0 3px 3px 0;
+  width: 6px;
+  height: 12px;
+  transform: translateY(-2px) rotate(45deg);
+  border-radius: 1px;
+}
+.laurel-week [aria-current] {
+  color: #ffc158;
+}
+.laurel-week [aria-current] span {
+  outline: 2px solid #ffcd6d;
+  outline-offset: 3px;
+}
+.laurel button {
+  width: 100%;
+  min-height: 54px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  color: #38210e;
+  background: #ffca62;
+  box-shadow:
+    0 5px #b06b25,
+    inset 0 2px #ffdf8b;
+  font:
+    700 17px -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+.laurel button:hover {
+  background: #ffda86;
+}
+.laurel button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px #b06b25;
+}
+.laurel button:focus-visible {
+  outline: 2px solid #fff5d5;
+  outline-offset: 7px;
+}
+.laurel-confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Let the streamers fall down the sides, clear of the reward text. */
+  mask-image: radial-gradient(
+    ellipse min(60%, 285px) 48% at 50% 56%,
+    transparent 64%,
+    #000 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse min(60%, 285px) 48% at 50% 56%,
+    transparent 64%,
+    #000 100%
+  );
+}
+.laurel-confetti i {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .laurel[open] {
+    animation: goal-in 0.26s ease-out;
+  }
+  .laurel-art {
+    animation: goal-pop 0.64s cubic-bezier(0.25, 0.9, 0.32, 1.38) both;
+  }
+  .laurel h1,
+  .laurel-kicker,
+  .laurel p {
+    animation: goal-rise 0.45s 0.12s both;
+  }
+  .laurel-stats,
+  .laurel-week {
+    animation: goal-rise 0.45s 0.26s both;
+  }
+  .laurel-week [aria-current] span {
+    animation: goal-pop 0.45s 0.64s cubic-bezier(0.25, 0.9, 0.32, 1.38) both;
+  }
+  .laurel-confetti i {
+    display: block;
+    position: absolute;
+    top: -20px;
+    height: 13px;
+    width: 7px;
+    border-radius: 2px;
+    animation: goal-flutter var(--flight) var(--delay) linear both;
+  }
+}
+@keyframes goal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.5) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes goal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes goal-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes goal-flutter {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  85% {
+    opacity: 0.95;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drift), 110dvh) rotate(var(--tilt))
+      rotateY(620deg);
+  }
+}
+@media (max-height: 675px) {
+  .laurel-art {
+    height: 125px;
+  }
+  .laurel h1 {
+    font-size: 33px;
+  }
+  .laurel p {
+    font-size: 16px;
+  }
+  .laurel-stats {
+    padding: 10px 0;
+  }
+  .laurel-week {
+    margin: 14px 0 22px;
+  }
+  .laurel-page {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  .laurel-page {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    width: min(100%, 740px);
+    padding-inline: max(
+      30px,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+    justify-items: center;
+  }
+  .laurel-art {
+    grid-row: 1/6;
+    height: auto;
+  }
+  .laurel-stats,
+  .laurel-week,
+  .laurel button {
+    width: 90%;
+  }
+  .laurel-week span {
+    width: 25px;
+  }
+  .laurel-week {
+    margin: 12px 0 18px;
+  }
+  .laurel h1 {
+    margin: 2px;
+  }
+  .laurel-stats {
+    margin-top: 10px;
+    padding: 5px 0;
+  }
+  .laurel-stats strong {
+    font-size: 24px;
+  }
+  .laurel button {
+    grid-column: 2;
+    min-height: 44px;
+  }
+}
+
+/* The full streak label is a touch target without changing the Today layout. */
+.goal-history {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: none;
+  color: #d6b57d;
+  margin: -9px -6px;
+  padding: 9px 6px;
+  min-height: 42px;
+}
+.goal-history:hover span {
+  color: #ffda98;
+}
+.goal-history::after,
+.calendar-month i,
+.calendar-month div:has(select)::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.goal-calendar {
+  --gilt: #efc278;
+  --rule: #514032;
+  color: #faf6ec;
+  background: #211b16;
+  border: 1px solid #665039;
+  border-radius: 21px;
+  margin: auto;
+  padding: 0;
+  width: min(450px, calc(100% - 24px));
+  max-width: calc(
+    100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px
+  );
+  max-height: calc(
+    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 30px
+  );
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 18px 75px #0008;
+  font:
+    16px Georgia,
+    serif;
+  color-scheme: dark;
+}
+.goal-calendar::backdrop {
+  background: #090604bd;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.calendar-body {
+  padding: 18px clamp(14px, 5vw, 27px) 22px;
+}
+.goal-calendar :is(header, footer, dl, .calendar-month) {
+  display: flex;
+  align-items: center;
+}
+.goal-calendar button {
+  background: none;
+  color: var(--gilt);
+  border: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.goal-calendar button:disabled {
+  opacity: 0.27;
+  cursor: default;
+}
+.goal-calendar button:enabled:hover {
+  background: #ffffff0c;
+}
+.goal-calendar h2 {
+  font:
+    normal clamp(21px, 6vw, 26px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.6px;
+  margin: 0 0 0 10px;
+}
+.goal-calendar header button {
+  margin: 0 -9px 0 auto;
+}
+.goal-calendar header i {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.goal-calendar header i::before,
+.goal-calendar header i::after {
+  content: "";
+  width: 19px;
+  height: 1.6px;
+  grid-area: 1/1;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.goal-calendar header i::after {
+  transform: rotate(-45deg);
+}
+.goal-calendar dl {
+  background: linear-gradient(120deg, #3a2c20, #2c241c);
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  padding: 16px 0;
+  margin: 17px 0 15px;
+}
+.goal-calendar dl div {
+  flex: 1;
+  text-align: center;
+}
+.goal-calendar dl div + div {
+  border-left: 1px solid #604b34;
+}
+.goal-calendar :is(dt, th) {
+  color: #d5c1a1;
+  font:
+    600 clamp(10px, 2.65vw, 11px)/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.goal-calendar dd {
+  margin: 5px 0 0;
+  font-size: 17px;
+  color: var(--gilt);
+}
+.goal-calendar strong {
+  font-size: 34px;
+}
+.calendar-month {
+  justify-content: space-between;
+  margin: 0 -6px 6px;
+}
+.calendar-month div {
+  position: relative;
+  font-size: 21px;
+}
+.calendar-month div:has(select)::after {
+  color: var(--gilt);
+  margin-left: 11px;
+  vertical-align: middle;
+}
+.calendar-month select {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+.calendar-month div:focus-within {
+  outline: 2px solid var(--gilt);
+  outline-offset: 4px;
+}
+.calendar-month i {
+  width: 9px;
+  height: 9px;
+  transform: rotate(135deg);
+}
+.calendar-month button:last-child i {
+  transform: rotate(-45deg);
+}
+.goal-calendar table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  table-layout: fixed;
+}
+.goal-calendar th {
+  padding: 6px 0 9px;
+  color: #bbaa94;
+  letter-spacing: 0.5px;
+}
+.goal-calendar td {
+  position: relative;
+  padding: 4px 0;
+}
+.goal-calendar time {
+  position: relative;
+  display: grid;
+  margin: auto;
+  place-items: center;
+  border-radius: 50%;
+  width: min(36px, 8.5vw);
+  aspect-ratio: 1;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.goal-calendar time.future {
+  color: #897867;
+}
+.goal-calendar time.earned {
+  background: var(--gilt);
+  color: #36230f;
+  font-weight: bold;
+}
+.goal-calendar [aria-current] {
+  outline: 1.5px solid var(--gilt);
+  outline-offset: 2px;
+}
+.goal-calendar td:has(.earned) + td:has(.earned)::before {
+  content: "";
+  position: absolute;
+  right: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: min(29px, 7vw);
+  background: #efc27830;
+}
+.goal-calendar footer {
+  margin-top: 17px;
+  border-top: 1px solid var(--rule);
+  padding-top: 17px;
+  gap: 14px;
+  color: #cfbfa9;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.goal-calendar footer span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.goal-calendar footer span::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gilt);
+}
+.goal-calendar footer span + span::before {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--gilt);
+}
+.goal-calendar footer small {
+  font: inherit;
+  margin-left: auto;
+}
+.goal-calendar footer button {
+  width: auto;
+  height: 36px;
+  margin: -9px 0;
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .goal-calendar[open] {
+    animation: goal-rise 0.22s ease-out;
+  }
+}
+.goal-calendar button:focus-visible,
+.goal-history:focus-visible {
+  outline: 2px solid var(--gilt, #efc278);
+  outline-offset: -2px;
+}
+@media (orientation: landscape) and (min-width: 580px) and (max-height: 590px) {
+  .goal-calendar {
+    width: 690px;
+  }
+  .calendar-body {
+    padding: 12px 20px 16px;
+    display: grid;
+    grid-template-columns: minmax(220px, 42%) 1fr;
+    grid-template-rows: auto 1fr auto;
+    column-gap: 20px;
+  }
+  .goal-calendar h2 {
+    font-size: 20px;
+  }
+  .goal-calendar dl {
+    margin: 12px 0;
+    align-self: center;
+  }
+  .goal-calendar dt {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+  .goal-calendar footer {
+    margin: 0;
+    padding-top: 12px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .calendar-month {
+    grid-area: 1/2;
+    margin-bottom: 0;
+  }
+  .goal-calendar table {
+    grid-area: 2/2/4/3;
+    align-self: start;
+  }
+  .goal-calendar td {
+    padding: 3px 0;
+  }
+  .goal-calendar time {
+    width: clamp(25px, 7dvh, 32px);
+  }
+  .goal-calendar td:has(.earned) + td:has(.earned)::before {
+    height: 21px;
+  }
+}

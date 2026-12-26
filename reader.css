@@ -1,0 +1,148 @@
+/* Safari's layout viewport can be taller than the visible area while its
+   toolbar is open. Let the app resize as that toolbar expands or collapses.
+   The app's SafeAreaProvider already pads its headers, tabs and bottom bar. */
+html,
+body {
+  background: #100e0c;
+  margin: 0;
+  overscroll-behavior-y: none;
+}
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+#root {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  box-sizing: border-box;
+}
+@supports not (height: 100dvh) {
+  html {
+    height: -webkit-fill-available;
+  }
+}
+
+.logos-book {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 840px;
+  align-self: center;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  background: var(--paper);
+}
+.logos-sheet {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  visibility: hidden;
+  pointer-events: none;
+}
+.logos-sheet.current {
+  visibility: visible;
+  pointer-events: auto;
+}
+.logos-book[data-turn] .logos-sheet {
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.logos-book[data-turn="next"] .next,
+.logos-book[data-turn="previous"] .current {
+  visibility: visible;
+  transform: translate3d(var(--base-x), 0, 0);
+}
+.logos-book[data-turn="next"] .current,
+.logos-book[data-turn="previous"] .previous {
+  z-index: 1;
+  visibility: visible;
+  transform: translate3d(var(--sheet-x), 0, 0);
+}
+/* A curved highlight along the traveling edge and a soft cast shadow on
+   the exposed sheet. Keep the text opaque, sharp and undistorted. */
+.logos-book[data-turn="next"] .current::after,
+.logos-book[data-turn="previous"] .previous::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: clamp(36px, 13%, 90px);
+  pointer-events: none;
+  opacity: var(--lift);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(70, 45, 22, 0.045) 36%,
+    rgba(255, 252, 231, 0.22) 79%,
+    rgba(93, 63, 34, 0.11) 97%,
+    rgba(60, 35, 12, 0.2)
+  );
+  box-shadow:
+    inset -1px 0 rgba(255, 255, 255, 0.45),
+    3px 0 4px -2px rgba(22, 13, 7, 0.26),
+    12px 0 19px -6px rgba(26, 17, 8, 0.29),
+    29px 0 42px -12px rgba(26, 17, 8, 0.21);
+}
+@media (prefers-color-scheme: dark) {
+  .logos-book[data-turn="next"] .current::after,
+  .logos-book[data-turn="previous"] .previous::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 0, 0, 0.2) 42%,
+      rgba(255, 235, 187, 0.09) 86%,
+      rgba(0, 0, 0, 0.25)
+    );
+    box-shadow:
+      inset -1px 0 rgba(255, 236, 206, 0.2),
+      4px 0 5px -2px #0008,
+      18px 0 32px -7px #000b;
+  }
+}
+
+.logos-rank {
+  color: #c6b79e;
+  font:
+    15px/1.45 Georgia,
+    serif;
+}
+.logos-rank summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  color: #d6b57d;
+}
+.logos-rank summary::-webkit-details-marker {
+  display: none;
+}
+.logos-rank summary span::after {
+  display: inline-block;
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 4px 10px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(45deg);
+}
+.logos-rank[open] summary span::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.logos-rank p {
+  margin: 12px 0 0;
+  max-width: 72ch;
+}
+.logos-rank a {
+  color: #d6b57d;
+  text-decoration: underline;
+}

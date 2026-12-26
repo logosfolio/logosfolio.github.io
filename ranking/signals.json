@@ -1,0 +1,2586 @@
+{
+  "snapshot": "2026-12-26",
+  "viewYear": 2025,
+  "records": {
+    "OL45361W": {
+      "title": "Kinder- und Hausmärchen",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 210,
+      "readinglog_count": 454,
+      "ratings_count": 10,
+      "ratings_average": 4.6
+    },
+    "OL45433W": {
+      "title": "Die sieben Raben",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 15,
+      "readinglog_count": 3,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL45423W": {
+      "title": "Die Bremer Stadtmusikanten",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 47,
+      "readinglog_count": 34,
+      "ratings_count": 8,
+      "ratings_average": 4.5
+    },
+    "OL45368W": {
+      "title": "Rumpelstiltskin",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]",
+        "B. Watts",
+        "Jacob Grimm"
+      ],
+      "edition_count": 17,
+      "readinglog_count": 57,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL15053043W": {
+      "title": "The Frog Prince",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 6,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL45428W": {
+      "title": "Rapunzel",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 18,
+      "readinglog_count": 24,
+      "ratings_count": 3,
+      "ratings_average": 4.6666665
+    },
+    "OL15227626W": {
+      "title": "Hänsel und Gretel",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 85,
+      "readinglog_count": 209,
+      "ratings_count": 9,
+      "ratings_average": 4.2222223
+    },
+    "OL20367555W": {
+      "title": "Cinderella",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 4,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL412145W": {
+      "title": "Caperucita Roja",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 5,
+      "readinglog_count": 5,
+      "ratings_count": 1,
+      "ratings_average": 4.0
+    },
+    "OL45434W": {
+      "title": "Dornröschen",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 19,
+      "readinglog_count": 3,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL19638678W": {
+      "title": "King Thrushbeard",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 2,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL45340W": {
+      "title": "Schneewittchen",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 12,
+      "readinglog_count": 5,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL40098820W": {
+      "title": "Cat and Mouse in Partnership",
+      "author_name": [
+        "Jacob Grimm",
+        "Wilhelm K. Grimm"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL45430W": {
+      "title": "Der Wolf und die sieben jungen Geisslein",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 12,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL12129940W": {
+      "title": "The Mouse, the Bird and the Sausage",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL38185531W": {
+      "title": "Fox and the Cat",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL15053022W": {
+      "title": "Frau Holle",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 2,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL8459946W": {
+      "title": "The Queen Bee",
+      "author_name": [
+        "Gebrüder Grimm [Brothers Grimm]"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL15369501W": {
+      "title": "Gedichte",
+      "author_name": [
+        "Johann Wolfgang von Goethe"
+      ],
+      "edition_count": 136,
+      "readinglog_count": 57,
+      "ratings_count": 4,
+      "ratings_average": 3.25
+    },
+    "OL382675W": {
+      "title": "Erlkönig (King of the elves)",
+      "author_name": [
+        "Johann Wolfgang von Goethe"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL382610W": {
+      "title": "Der König in Thule",
+      "author_name": [
+        "Johann Wolfgang von Goethe"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL52581W": {
+      "title": "Der Zauberlehrling",
+      "author_name": [
+        "Johann Wolfgang von Goethe"
+      ],
+      "edition_count": 4,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL207630W": {
+      "title": "Schiller's Gedichte",
+      "author_name": [
+        "Friedrich Schiller"
+      ],
+      "edition_count": 41,
+      "readinglog_count": 10,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL28497361W": {
+      "title": "Taucher",
+      "author_name": [
+        "Friedrich Schiller"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 0,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL17769606W": {
+      "title": "Die kraniche des Ibykus",
+      "author_name": [
+        "Friedrich Schiller"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL1103525W": {
+      "title": "Buch der Lieder",
+      "author_name": [
+        "Heinrich Heine"
+      ],
+      "edition_count": 46,
+      "readinglog_count": 5,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL47218444W": {
+      "title": "La Loreley",
+      "author_name": [
+        "Heinrich Heine",
+        "Pascale Roux"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 0,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL498531W": {
+      "title": "Give it up!",
+      "author_name": [
+        "Franz Kafka"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 8,
+      "ratings_count": 1,
+      "ratings_average": 4.0
+    },
+    "OL498647W": {
+      "title": "Poseidon",
+      "author_name": [
+        "Franz Kafka"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 2,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL98130W": {
+      "title": "Also sprach Zarathustra",
+      "author_name": [
+        "Friedrich Nietzsche"
+      ],
+      "edition_count": 556,
+      "readinglog_count": 619,
+      "ratings_count": 16,
+      "ratings_average": 3.8125
+    },
+    "OL55472W": {
+      "title": "The Stories of Anton Chekhov [23 stories]",
+      "author_name": [
+        "Антон Павлович Чехов"
+      ],
+      "edition_count": 19,
+      "readinglog_count": 39,
+      "ratings_count": 7,
+      "ratings_average": 4.285714
+    },
+    "OL55512W": {
+      "title": "The Chorus Girl and Other Stories [12 stories]",
+      "author_name": [
+        "Антон Павлович Чехов"
+      ],
+      "edition_count": 35,
+      "readinglog_count": 2,
+      "ratings_count": 1,
+      "ratings_average": 4.0
+    },
+    "OL873464W": {
+      "title": "Басни",
+      "author_name": [
+        "Ivan Andreevich Krylov"
+      ],
+      "edition_count": 34,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL41596592W": {
+      "title": "Poems",
+      "author_name": [
+        "Alexander Pushkin"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL26145678W": {
+      "title": "Poems",
+      "author_name": [
+        "M. Y. Lermontov"
+      ],
+      "edition_count": 2,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL267170W": {
+      "title": "Twenty-three tales",
+      "author_name": [
+        "Leo Tolstoy"
+      ],
+      "edition_count": 24,
+      "readinglog_count": 7,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL43369W": {
+      "title": "Zapiski okhotnika",
+      "author_name": [
+        "Ivan Sergeevich Turgenev"
+      ],
+      "edition_count": 98,
+      "readinglog_count": 18,
+      "ratings_count": 2,
+      "ratings_average": 3.5
+    },
+    "OL45342403W": {
+      "title": "White Nights and Other Stories",
+      "author_name": [
+        "Fyodor Dostoevsky"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL710762W": {
+      "title": "Skazki",
+      "author_name": [
+        "Mikhail Evgrafovich Saltykov-Shchedrin"
+      ],
+      "edition_count": 13,
+      "readinglog_count": 2,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL41081W": {
+      "title": "The Raven",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 287,
+      "readinglog_count": 637,
+      "ratings_count": 65,
+      "ratings_average": 4.415385
+    },
+    "OL273456W": {
+      "title": "Annabel Lee",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 11,
+      "readinglog_count": 14,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL41059W": {
+      "title": "The Tell-Tale Heart",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 71,
+      "readinglog_count": 449,
+      "ratings_count": 63,
+      "ratings_average": 4.2063494
+    },
+    "OL41016W": {
+      "title": "The Cask of Amontillado",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 67,
+      "readinglog_count": 93,
+      "ratings_count": 23,
+      "ratings_average": 4.2173915
+    },
+    "OL41068W": {
+      "title": "The Black Cat",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 122,
+      "readinglog_count": 169,
+      "ratings_count": 22,
+      "ratings_average": 4.1363635
+    },
+    "OL41050W": {
+      "title": "The Masque of the Red Death",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 85,
+      "readinglog_count": 147,
+      "ratings_count": 22,
+      "ratings_average": 4.090909
+    },
+    "OL40967W": {
+      "title": "Complete Stories and Poems of Edgar Allan Poe",
+      "author_name": [
+        "Edgar Allan Poe"
+      ],
+      "edition_count": 6,
+      "readinglog_count": 108,
+      "ratings_count": 33,
+      "ratings_average": 4.3939395
+    },
+    "OL20078864W": {
+      "title": "The Story of an Hour",
+      "author_name": [
+        "Kate Chopin"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 45,
+      "ratings_count": 4,
+      "ratings_average": 3.0
+    },
+    "OL20078777W": {
+      "title": "Désirée’s Baby [short story]",
+      "author_name": [
+        "Kate Chopin"
+      ],
+      "edition_count": 4,
+      "readinglog_count": 4,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL181953W": {
+      "title": "The gift of the Magi",
+      "author_name": [
+        "O. Henry"
+      ],
+      "edition_count": 27,
+      "readinglog_count": 117,
+      "ratings_count": 25,
+      "ratings_average": 3.8
+    },
+    "OL15252705W": {
+      "title": "The Last Leaf",
+      "author_name": [
+        "O. Henry"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 46,
+      "ratings_count": 3,
+      "ratings_average": 4.0
+    },
+    "OL181945W": {
+      "title": "The Ransom of Red Chief",
+      "author_name": [
+        "O. Henry"
+      ],
+      "edition_count": 18,
+      "readinglog_count": 15,
+      "ratings_count": 3,
+      "ratings_average": 3.3333333
+    },
+    "OL181960W": {
+      "title": "The Four Million",
+      "author_name": [
+        "O. Henry"
+      ],
+      "edition_count": 61,
+      "readinglog_count": 27,
+      "ratings_count": 1,
+      "ratings_average": 4.0
+    },
+    "OL11680744W": {
+      "title": "The Happy Prince",
+      "author_name": [
+        "Oscar Wilde"
+      ],
+      "edition_count": 3,
+      "readinglog_count": 15,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL14877873W": {
+      "title": "The selfish giant",
+      "author_name": [
+        "Oscar Wilde"
+      ],
+      "edition_count": 38,
+      "readinglog_count": 92,
+      "ratings_count": 6,
+      "ratings_average": 3.5
+    },
+    "OL14877840W": {
+      "title": "The nightingale and the rose",
+      "author_name": [
+        "Oscar Wilde"
+      ],
+      "edition_count": 6,
+      "readinglog_count": 20,
+      "ratings_count": 6,
+      "ratings_average": 4.0
+    },
+    "OL14877777W": {
+      "title": "The devoted friend",
+      "author_name": [
+        "Oscar Wilde"
+      ],
+      "edition_count": 3,
+      "readinglog_count": 3,
+      "ratings_count": 2,
+      "ratings_average": 4.0
+    },
+    "OL27428727W": {
+      "title": "Remarkable Rocket",
+      "author_name": [
+        "Oscar Wilde"
+      ],
+      "edition_count": 7,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL20139W": {
+      "title": "Rikki-Tikki-Tavi",
+      "author_name": [
+        "Rudyard Kipling"
+      ],
+      "edition_count": 70,
+      "readinglog_count": 57,
+      "ratings_count": 4,
+      "ratings_average": 3.75
+    },
+    "OL20079W": {
+      "title": "Mowgli's brothers",
+      "author_name": [
+        "Rudyard Kipling"
+      ],
+      "edition_count": 11,
+      "readinglog_count": 6,
+      "ratings_count": 0,
+      "ratings_average": 0.0
+    },
+    "OL937391W": {
+      "title": "Owl and the pussy-cat",
+      "author_name": [
+        "Edward Lear"
+      ],
+      "edition_count": 54,
+      "readinglog_count": 34,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL726779W": {
+      "title": "Wynken, Blynken, and Nod",
+      "author_name": [
+        "Eugene Field"
+      ],
+      "edition_count": 20,
+      "readinglog_count": 25,
+      "ratings_count": 3,
+      "ratings_average": 4.3333335
+    },
+    "OL495969W": {
+      "title": "The village blacksmith",
+      "author_name": [
+        "Henry Wadsworth Longfellow",
+        "G. Brian Karas"
+      ],
+      "edition_count": 7,
+      "readinglog_count": 4,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL44234372W": {
+      "title": "\"Old Ironsides\"",
+      "author_name": [
+        "Oliver Wendell Holmes, Sr."
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL135104W": {
+      "title": "Little orphant Annie",
+      "author_name": [
+        "James Whitcomb Riley"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 1,
+      "ratings_count": 0,
+      "ratings_average": 0.0
+    },
+    "OL15437161W": {
+      "title": "O Captain! My Captain!",
+      "author_name": [
+        "Walt Whitman"
+      ],
+      "edition_count": 5,
+      "readinglog_count": 2,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL20205115W": {
+      "title": "I Wandered Lonely As A Cloud",
+      "author_name": [
+        "William Wordsworth",
+        "ngj schlieve"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 2,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL43453137W": {
+      "title": "Abou ben Adhem",
+      "author_name": [
+        "Leigh Hunt"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL490879W": {
+      "title": "The charge of the Light Brigade",
+      "author_name": [
+        "Alfred Lord Tennyson"
+      ],
+      "edition_count": 6,
+      "readinglog_count": 3,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL1314625W": {
+      "title": "The Inchcape rock",
+      "author_name": [
+        "Robert Southey"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL1153602W": {
+      "title": "Elegy written in a country churchyard",
+      "author_name": [
+        "Thomas Gray"
+      ],
+      "edition_count": 47,
+      "readinglog_count": 7,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL24324023W": {
+      "title": "A Modest Proposal",
+      "author_name": [
+        "Jonathan Swift"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 30,
+      "ratings_count": 12,
+      "ratings_average": 3.8333333
+    },
+    "OL14863196W": {
+      "title": "An Occurrence at Owl Creek Bridge",
+      "author_name": [
+        "Ambrose Bierce"
+      ],
+      "edition_count": 74,
+      "readinglog_count": 65,
+      "ratings_count": 18,
+      "ratings_average": 4.2222223
+    },
+    "OL2772007W": {
+      "title": "The Yellow Wallpaper",
+      "author_name": [
+        "Charlotte Perkins Gilman"
+      ],
+      "edition_count": 721,
+      "readinglog_count": 895,
+      "ratings_count": 112,
+      "ratings_average": 4.1875
+    },
+    "OL15692031W": {
+      "title": "the open window",
+      "author_name": [
+        "Saki"
+      ],
+      "edition_count": 3,
+      "readinglog_count": 3,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL62189W": {
+      "title": "Self-reliance",
+      "author_name": [
+        "Ralph Waldo Emerson"
+      ],
+      "edition_count": 13,
+      "readinglog_count": 83,
+      "ratings_count": 5,
+      "ratings_average": 4.4
+    },
+    "OL74740W": {
+      "title": "Poems",
+      "author_name": [
+        "Felicia Dorothea Browne Hemans"
+      ],
+      "edition_count": 37,
+      "readinglog_count": 7,
+      "ratings_count": 1,
+      "ratings_average": 3.0
+    },
+    "OL1092572W": {
+      "title": "Hebrew melodies",
+      "author_name": [
+        "Lord Byron"
+      ],
+      "edition_count": 16,
+      "readinglog_count": 3,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL634427W": {
+      "title": "Dramatic romances and lyrics",
+      "author_name": [
+        "Robert Browning"
+      ],
+      "edition_count": 4,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL810967W": {
+      "title": "The complete poems of John Milton",
+      "author_name": [
+        "John Milton",
+        "Charles William Eliot",
+        "Charles W. Eliot"
+      ],
+      "edition_count": 33,
+      "readinglog_count": 3,
+      "ratings_count": 1,
+      "ratings_average": 4.0
+    },
+    "OL50348W": {
+      "title": "Fables",
+      "author_name": [
+        "Jean de La Fontaine"
+      ],
+      "edition_count": 345,
+      "readinglog_count": 106,
+      "ratings_count": 9,
+      "ratings_average": 4.2222223
+    },
+    "OL37506377W": {
+      "title": "La cigale et la fourmi",
+      "author_name": [
+        "Jean de La Fontaine",
+        "Paul Beaupère",
+        "Valérie Videau"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL24838576W": {
+      "title": "Le Corbeau et le renard",
+      "author_name": [
+        "Jean de La Fontaine"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL21676662W": {
+      "title": "Le Loup et l'agneau",
+      "author_name": [
+        "Jean de La Fontaine"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL8408662W": {
+      "title": "Le lièvre et la tortue",
+      "author_name": [
+        "Jean de La Fontaine"
+      ],
+      "edition_count": 6,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL23864W": {
+      "title": "Le petit chaperon rouge",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 28,
+      "readinglog_count": 13,
+      "ratings_count": 4,
+      "ratings_average": 3.25
+    },
+    "OL23857W": {
+      "title": "Barbe bleue",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 8,
+      "readinglog_count": 4,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL23867W": {
+      "title": "Le chat botté",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 66,
+      "readinglog_count": 92,
+      "ratings_count": 2,
+      "ratings_average": 3.0
+    },
+    "OL23868W": {
+      "title": "Cendrillon",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 38,
+      "readinglog_count": 74,
+      "ratings_count": 2,
+      "ratings_average": 5.0
+    },
+    "OL22060433W": {
+      "title": "Les fées",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL23860W": {
+      "title": "Riquet à la houppe",
+      "author_name": [
+        "Charles Perrault"
+      ],
+      "edition_count": 6,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL1158921W": {
+      "title": "Les fleurs du mal",
+      "author_name": [
+        "Charles Baudelaire"
+      ],
+      "edition_count": 370,
+      "readinglog_count": 321,
+      "ratings_count": 18,
+      "ratings_average": 4.388889
+    },
+    "OL1158943W": {
+      "title": "Le spleen de Paris",
+      "author_name": [
+        "Charles Baudelaire"
+      ],
+      "edition_count": 26,
+      "readinglog_count": 4,
+      "ratings_count": 1,
+      "ratings_average": 5.0
+    },
+    "OL15086438W": {
+      "title": "LA Ficelle",
+      "author_name": [
+        "Guy de Maupassant"
+      ],
+      "edition_count": 1,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL93777W": {
+      "title": "The necklace",
+      "author_name": [
+        "Guy de Maupassant"
+      ],
+      "edition_count": 4,
+      "readinglog_count": 35,
+      "ratings_count": 6,
+      "ratings_average": 3.5
+    },
+    "OL989211W": {
+      "title": "Jongleur de Notre Dame",
+      "author_name": [
+        "Anatole France"
+      ],
+      "edition_count": 2,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL85019W": {
+      "title": "Balzac's Le message",
+      "author_name": [
+        "Honoré de Balzac"
+      ],
+      "edition_count": 2,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL1086528W": {
+      "title": "Essais",
+      "author_name": [
+        "Michel de Montaigne"
+      ],
+      "edition_count": 294,
+      "readinglog_count": 161,
+      "ratings_count": 5,
+      "ratings_average": 4.0
+    },
+    "OL1715026W": {
+      "title": "Fábulas literarias",
+      "author_name": [
+        "Tomás de Iriarte"
+      ],
+      "edition_count": 13,
+      "readinglog_count": 0,
+      "ratings_count": 0,
+      "ratings_average": 0.0
+    },
+    "OL249192W": {
+      "title": "El conde Lucanor",
+      "author_name": [
+        "Don Juan Manuel"
+      ],
+      "edition_count": 158,
+      "readinglog_count": 27,
+      "ratings_count": 4,
+      "ratings_average": 3.5
+    },
+    "OL9117959W": {
+      "title": "Egloga I y Seleccion de Sonetos",
+      "author_name": [
+        "Garcilaso de la Vega"
+      ],
+      "edition_count": 2,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL42355689W": {
+      "title": "Poesías",
+      "author_name": [
+        "Garcilaso de la Vega"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 0,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL2225596W": {
+      "title": "Poems",
+      "author_name": [
+        "Luis de León"
+      ],
+      "edition_count": 21,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL39503862W": {
+      "title": "Rimas",
+      "author_name": [
+        "Bartolomé Leonardo de Argensola"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL17316569W": {
+      "title": "Canción del pirata",
+      "author_name": [
+        "José de Espronceda"
+      ],
+      "edition_count": 1,
+      "readinglog_count": null,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL47067933W": {
+      "title": "The Bucolics and Eclogues",
+      "author_name": [
+        "Virgil"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 0,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL68277W": {
+      "title": "The complete poetry",
+      "author_name": [
+        "Gaius Valerius Catullus"
+      ],
+      "edition_count": 5,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL88216W": {
+      "title": "Odes",
+      "author_name": [
+        "Horace"
+      ],
+      "edition_count": 127,
+      "readinglog_count": 43,
+      "ratings_count": 13,
+      "ratings_average": 3.6923077
+    },
+    "OL24675703W": {
+      "title": "Amores",
+      "author_name": [
+        "Ovid"
+      ],
+      "edition_count": 2,
+      "readinglog_count": 1,
+      "ratings_count": null,
+      "ratings_average": null
+    },
+    "OL15292640W": {
+      "title": "Metamorphoses",
+      "author_name": [
+        "Ovid"
+      ],
+      "edition_count": 501,
+      "readinglog_count": 512,
+      "ratings_count": 19,
+      "ratings_average": 4.3157897
+    },
+    "OL7180368W": {
+      "title": "Decamerone",
+      "author_name": [
+        "Giovanni Boccaccio"
+      ],
+      "edition_count": 700,
+      "readinglog_count": 290,
+      "ratings_count": 16,
+      "ratings_average": 4.125
+    }
+  },
+  "works": [
+    {
+      "slug": "de-cat-and-mouse",
+      "englishTitle": "Cat and Mouse in Partnership",
+      "openLibrary": "OL40098820W",
+      "scope": "individual",
+      "wikipedia": "en:Cat_and_Mouse_in_Partnership",
+      "views": 9456
+    },
+    {
+      "slug": "de-wolf-and-seven-kids",
+      "englishTitle": "The Wolf and the Seven Little Kids",
+      "openLibrary": "OL45430W",
+      "scope": "individual",
+      "wikipedia": "en:The_Wolf_and_the_Seven_Young_Goats",
+      "views": 50064
+    },
+    {
+      "slug": "de-wonderful-musician",
+      "englishTitle": "The Wonderful Musician",
+      "openLibrary": "OL45361W",
+      "scope": "collection",
+      "wikipedia": "en:The_Wonderful_Musician",
+      "views": 5286
+    },
+    {
+      "slug": "de-mouse-bird-sausage",
+      "englishTitle": "The Mouse, the Bird, and the Sausage",
+      "openLibrary": "OL12129940W",
+      "scope": "individual",
+      "wikipedia": "en:The_Mouse,_the_Bird,_and_the_Sausage",
+      "views": 5995
+    },
+    {
+      "slug": "de-seven-ravens",
+      "englishTitle": "The Seven Ravens",
+      "openLibrary": "OL45433W",
+      "scope": "individual",
+      "wikipedia": "en:The_Seven_Ravens",
+      "views": 16711
+    },
+    {
+      "slug": "de-bremen-musicians",
+      "englishTitle": "The Bremen Town-Musicians",
+      "openLibrary": "OL45423W",
+      "scope": "individual",
+      "wikipedia": "en:Town_Musicians_of_Bremen",
+      "views": 161380
+    },
+    {
+      "slug": "de-singing-bone",
+      "englishTitle": "The Singing Bone",
+      "openLibrary": "OL45361W",
+      "scope": "collection",
+      "wikipedia": "en:The_Singing_Bone",
+      "views": 9361
+    },
+    {
+      "slug": "de-rumpelstilzchen",
+      "englishTitle": "Rumpelstiltskin",
+      "openLibrary": "OL45368W",
+      "scope": "individual",
+      "wikipedia": "en:Rumpelstiltskin",
+      "views": 650598
+    },
+    {
+      "slug": "de-wolf-and-fox",
+      "englishTitle": "The Wolf and the Fox",
+      "openLibrary": "OL45361W",
+      "scope": "collection",
+      "wikipedia": "en:The_Wolf_and_the_Fox",
+      "views": 9571
+    },
+    {
+      "slug": "de-fox-and-cat",
+      "englishTitle": "The Fox and the Cat",
+      "openLibrary": "OL38185531W",
+      "scope": "individual",
+      "wikipedia": "en:The_Fox_and_the_Cat_(fable)",
+      "views": 10341
+    },
+    {
+      "slug": "de-frog-king",
+      "englishTitle": "The Frog-King, or Iron Henry",
+      "openLibrary": "OL15053043W",
+      "scope": "individual",
+      "wikipedia": "en:The_Frog_Prince",
+      "views": 126775
+    },
+    {
+      "slug": "de-rapunzel",
+      "englishTitle": "Rapunzel",
+      "openLibrary": "OL45428W",
+      "scope": "individual",
+      "wikipedia": "en:Rapunzel",
+      "views": 431811
+    },
+    {
+      "slug": "de-hansel-and-grethel",
+      "englishTitle": "Hänsel and Grethel",
+      "openLibrary": "OL15227626W",
+      "scope": "individual",
+      "wikipedia": "en:Hansel_and_Gretel",
+      "views": 471894
+    },
+    {
+      "slug": "de-cinderella",
+      "englishTitle": "Cinderella",
+      "openLibrary": "OL20367555W",
+      "scope": "individual",
+      "wikipedia": "en:Cinderella",
+      "views": 703002
+    },
+    {
+      "slug": "de-mother-holle",
+      "englishTitle": "Mother Holle",
+      "openLibrary": "OL15053022W",
+      "scope": "individual",
+      "wikipedia": "en:Frau_Holle",
+      "views": 58786
+    },
+    {
+      "slug": "de-little-red-cap",
+      "englishTitle": "Little Red-Cap",
+      "openLibrary": "OL412145W",
+      "scope": "individual",
+      "wikipedia": "en:Little_Red_Riding_Hood",
+      "views": 596638
+    },
+    {
+      "slug": "de-little-briar-rose",
+      "englishTitle": "Little Briar-Rose",
+      "openLibrary": "OL45434W",
+      "scope": "individual",
+      "wikipedia": "en:Sleeping_Beauty",
+      "views": 415191
+    },
+    {
+      "slug": "de-king-thrushbeard",
+      "englishTitle": "King Thrushbeard",
+      "openLibrary": "OL19638678W",
+      "scope": "individual",
+      "wikipedia": "en:King_Thrushbeard",
+      "views": 13102
+    },
+    {
+      "slug": "de-little-snow-white",
+      "englishTitle": "Little Snow-White",
+      "openLibrary": "OL45340W",
+      "scope": "individual",
+      "wikipedia": "en:Snow_White",
+      "views": 917801
+    },
+    {
+      "slug": "de-queen-bee",
+      "englishTitle": "The Queen Bee",
+      "openLibrary": "OL8459946W",
+      "scope": "individual",
+      "wikipedia": "en:The_Queen_Bee",
+      "views": 11383
+    },
+    {
+      "slug": "de-goethe-rose",
+      "englishTitle": "The Heathrose",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "en:Heidenröslein",
+      "views": 14831
+    },
+    {
+      "slug": "de-goethe-wanderer",
+      "englishTitle": "The Wanderer's Night-Song",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "de:Wandrers_Nachtlied",
+      "views": 58130
+    },
+    {
+      "slug": "de-goethe-erl",
+      "englishTitle": "The Erl-King",
+      "openLibrary": "OL382675W",
+      "scope": "individual",
+      "wikipedia": "en:Erlkönig",
+      "views": 110671
+    },
+    {
+      "slug": "de-goethe-fisher",
+      "englishTitle": "The Fisherman",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "de-goethe-thule",
+      "englishTitle": "The King of Thule",
+      "openLibrary": "OL382610W",
+      "scope": "individual",
+      "wikipedia": "de:Der_König_in_Thule",
+      "views": 30195
+    },
+    {
+      "slug": "de-goethe-treasure",
+      "englishTitle": "The Treasure-Digger",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "de:Der_Schatzgräber_(Goethe)",
+      "views": 5009
+    },
+    {
+      "slug": "de-goethe-sorcerer",
+      "englishTitle": "The Pupil in Magic",
+      "openLibrary": "OL52581W",
+      "scope": "individual",
+      "wikipedia": "en:The_Sorcerer's_Apprentice",
+      "views": 84731
+    },
+    {
+      "slug": "de-goethe-bride",
+      "englishTitle": "The Bride of Corinth",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "de:Die_Braut_von_Korinth",
+      "views": 6569
+    },
+    {
+      "slug": "de-goethe-prometheus",
+      "englishTitle": "Prometheus",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "en:Prometheus_(Goethe)",
+      "views": 21083
+    },
+    {
+      "slug": "de-goethe-ganymede",
+      "englishTitle": "Ganymede",
+      "openLibrary": "OL15369501W",
+      "scope": "author-collection",
+      "wikipedia": "en:Ganymed_(Goethe)",
+      "views": 5604
+    },
+    {
+      "slug": "de-schiller-glove",
+      "englishTitle": "The Glove",
+      "openLibrary": "OL207630W",
+      "scope": "author-collection",
+      "wikipedia": "en:Der_Handschuh",
+      "views": 5425
+    },
+    {
+      "slug": "de-schiller-diver",
+      "englishTitle": "The Diver",
+      "openLibrary": "OL28497361W",
+      "scope": "individual",
+      "wikipedia": "en:Der_Taucher",
+      "views": 1679
+    },
+    {
+      "slug": "de-schiller-cranes",
+      "englishTitle": "The Cranes of Ibycus",
+      "openLibrary": "OL17769606W",
+      "scope": "individual",
+      "wikipedia": "en:Die_Kraniche_des_Ibykus",
+      "views": 1545
+    },
+    {
+      "slug": "de-heine-grenadiers",
+      "englishTitle": "The Two Grenadiers",
+      "openLibrary": "OL1103525W",
+      "scope": "collection",
+      "wikipedia": "de:Die_Grenadiere",
+      "views": 5610
+    },
+    {
+      "slug": "de-heine-lorelei",
+      "englishTitle": "I know not what evil is coming",
+      "openLibrary": "OL47218444W",
+      "scope": "individual"
+    },
+    {
+      "slug": "de-kafka-give-it-up",
+      "englishTitle": "Give It Up!",
+      "openLibrary": "OL498531W",
+      "scope": "individual",
+      "wikipedia": "de:Gibs_auf",
+      "views": 10872
+    },
+    {
+      "slug": "de-kafka-poseidon",
+      "englishTitle": "Poseidon",
+      "openLibrary": "OL498647W",
+      "scope": "individual",
+      "wikipedia": "de:Poseidon_(Kafka)",
+      "views": 1257
+    },
+    {
+      "slug": "de-nietzsche-three-metamorphoses",
+      "englishTitle": "The Three Metamorphoses",
+      "openLibrary": "OL98130W",
+      "scope": "collection"
+    },
+    {
+      "slug": "ru-the-death-of-a-government-clerk",
+      "englishTitle": "The Death of a Government Clerk",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Death_of_a_Government_Clerk",
+      "views": 6679
+    },
+    {
+      "slug": "ru-fat-and-thin",
+      "englishTitle": "Fat and Thin",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Fat_and_Thin",
+      "views": 3317
+    },
+    {
+      "slug": "ru-a-chameleon",
+      "englishTitle": "A Chameleon",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Chameleon_(short_story)",
+      "views": 8889
+    },
+    {
+      "slug": "ru-oysters",
+      "englishTitle": "Oysters",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Oysters_(short_story)",
+      "views": 1042
+    },
+    {
+      "slug": "ru-a-malefactor",
+      "englishTitle": "A Malefactor",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:A_Malefactor",
+      "views": 2305
+    },
+    {
+      "slug": "ru-the-huntsman",
+      "englishTitle": "The Huntsman",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Huntsman_(short_story)",
+      "views": 1871
+    },
+    {
+      "slug": "ru-anyuta",
+      "englishTitle": "Anyuta",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Anyuta_(short_story)",
+      "views": 2108
+    },
+    {
+      "slug": "ru-misery",
+      "englishTitle": "Misery",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Misery_(short_story)",
+      "views": 5448
+    },
+    {
+      "slug": "ru-the-chorus-girl",
+      "englishTitle": "The Chorus Girl",
+      "openLibrary": "OL55512W",
+      "scope": "collection",
+      "wikipedia": "en:The_Chorus_Girl",
+      "views": 979
+    },
+    {
+      "slug": "ru-vanka",
+      "englishTitle": "Vanka",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Vanka_(short_story)",
+      "views": 6577
+    },
+    {
+      "slug": "ru-small-fry",
+      "englishTitle": "Small Fry",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Small_Fry_(short_story)",
+      "views": 1020
+    },
+    {
+      "slug": "ru-the-fish",
+      "englishTitle": "The Fish",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Fish_(short_story)",
+      "views": 1002
+    },
+    {
+      "slug": "ru-children",
+      "englishTitle": "Children",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Children_(short_story)",
+      "views": 931
+    },
+    {
+      "slug": "ru-the-requiem",
+      "englishTitle": "The Requiem",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Requiem_(short_story)",
+      "views": 961
+    },
+    {
+      "slug": "ru-grisha",
+      "englishTitle": "Grisha",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Grisha_(short_story)",
+      "views": 881
+    },
+    {
+      "slug": "ru-a-gentleman-friend",
+      "englishTitle": "A Gentleman Friend",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:A_Gentleman_Friend",
+      "views": 592
+    },
+    {
+      "slug": "ru-shrove-tuesday",
+      "englishTitle": "Shrove Tuesday",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Shrove_Tuesday_(short_story)",
+      "views": 438
+    },
+    {
+      "slug": "ru-boys",
+      "englishTitle": "Boys",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:Boys_(short_story)",
+      "views": 1620
+    },
+    {
+      "slug": "ru-a-story-without-a-title",
+      "englishTitle": "A Story Without a Title",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:A_Story_Without_a_Title",
+      "views": 848
+    },
+    {
+      "slug": "ru-the-student",
+      "englishTitle": "The Student",
+      "openLibrary": "OL55472W",
+      "scope": "author-collection",
+      "wikipedia": "en:The_Student_(short_story)",
+      "views": 5932
+    },
+    {
+      "slug": "ru-krylov-the-elephant-and-the-pug-dog",
+      "englishTitle": "The Elephant and the Pug-Dog",
+      "openLibrary": "OL873464W",
+      "scope": "collection",
+      "wikipedia": "ru:Слон_и_Моська",
+      "views": 9727
+    },
+    {
+      "slug": "ru-krylov-the-quartette",
+      "englishTitle": "The Quartette",
+      "openLibrary": "OL873464W",
+      "scope": "collection",
+      "wikipedia": "ru:Квартет_(басня)",
+      "views": 9074
+    },
+    {
+      "slug": "ru-krylov-the-wolf-in-the-kennel",
+      "englishTitle": "The Wolf in the Kennel",
+      "openLibrary": "OL873464W",
+      "scope": "collection",
+      "wikipedia": "ru:Волк_на_псарне",
+      "views": 10453
+    },
+    {
+      "slug": "ru-krylov-trishkas-caftan",
+      "englishTitle": "Trishka's Caftan",
+      "openLibrary": "OL873464W",
+      "scope": "collection",
+      "wikipedia": "ru:Тришкин_кафтан",
+      "views": 12120
+    },
+    {
+      "slug": "ru-krylov-the-monkey-and-the-spectacles",
+      "englishTitle": "The Monkey and the Spectacles",
+      "openLibrary": "OL873464W",
+      "scope": "collection",
+      "wikipedia": "ru:Мартышка_и_очки",
+      "views": 8689
+    },
+    {
+      "slug": "ru-pushkin-the-vision",
+      "englishTitle": "The Vision",
+      "openLibrary": "OL41596592W",
+      "scope": "author-collection",
+      "wikipedia": "ru:Я_помню_чудное_мгновенье…",
+      "views": 58587
+    },
+    {
+      "slug": "ru-pushkin-i-loved-thee",
+      "englishTitle": "I Loved Thee",
+      "openLibrary": "OL41596592W",
+      "scope": "author-collection",
+      "wikipedia": "en:I_Loved_You_(poem)",
+      "views": 29057
+    },
+    {
+      "slug": "ru-pushkin-a-winter-evening",
+      "englishTitle": "A Winter Evening",
+      "openLibrary": "OL41596592W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "ru-lermontov-to-the-clouds",
+      "englishTitle": "To the Clouds",
+      "openLibrary": "OL26145678W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "ru-lermontov-the-sail",
+      "englishTitle": "The Sail",
+      "openLibrary": "OL26145678W",
+      "scope": "author-collection",
+      "wikipedia": "ru:Парус_(стихотворение)",
+      "views": 31307
+    },
+    {
+      "slug": "ru-tolstoy-little-girls-wiser-than-men",
+      "englishTitle": "Little Girls Wiser Than Men",
+      "openLibrary": "OL267170W",
+      "scope": "collection",
+      "wikipedia": "en:Wisdom_of_Children",
+      "views": 1325
+    },
+    {
+      "slug": "ru-tolstoy-a-grain-as-big-as-a-hens-egg",
+      "englishTitle": "A Grain as Big as a Hen's Egg",
+      "openLibrary": "OL267170W",
+      "scope": "collection",
+      "wikipedia": "en:The_Grain",
+      "views": 1832
+    },
+    {
+      "slug": "ru-tolstoy-the-three-hermits",
+      "englishTitle": "The Three Hermits",
+      "openLibrary": "OL267170W",
+      "scope": "collection",
+      "wikipedia": "en:The_Three_Hermits",
+      "views": 7457
+    },
+    {
+      "slug": "ru-tolstoy-ilyas",
+      "englishTitle": "Ilyás",
+      "openLibrary": "OL267170W",
+      "scope": "collection"
+    },
+    {
+      "slug": "ru-tolstoy-the-imp-and-the-crust",
+      "englishTitle": "The Imp and the Crust",
+      "openLibrary": "OL267170W",
+      "scope": "collection",
+      "wikipedia": "en:Promoting_a_Devil",
+      "views": 1249
+    },
+    {
+      "slug": "ru-turgenev-radilov",
+      "englishTitle": "My Neighbour Radilov",
+      "openLibrary": "OL43369W",
+      "scope": "collection"
+    },
+    {
+      "slug": "ru-dostoevsky-christmas",
+      "englishTitle": "A Christmas Tree and a Wedding",
+      "openLibrary": "OL45342403W",
+      "scope": "collection",
+      "wikipedia": "ru:Ёлка_и_свадьба",
+      "views": 2254
+    },
+    {
+      "slug": "ru-saltykov-officials",
+      "englishTitle": "How a Muzhik Fed Two Officials",
+      "openLibrary": "OL710762W",
+      "scope": "collection",
+      "wikipedia": "ru:Повесть_о_том,_как_один_мужик_двух_генералов_прокормил",
+      "views": 30682
+    },
+    {
+      "slug": "en-the-raven",
+      "englishTitle": "The Raven",
+      "openLibrary": "OL41081W",
+      "scope": "individual",
+      "wikipedia": "en:The_Raven",
+      "views": 505027
+    },
+    {
+      "slug": "en-annabel-lee",
+      "englishTitle": "Annabel Lee",
+      "openLibrary": "OL273456W",
+      "scope": "individual",
+      "wikipedia": "en:Annabel_Lee",
+      "views": 104811
+    },
+    {
+      "slug": "en-the-telltale-heart",
+      "englishTitle": "The Telltale Heart",
+      "openLibrary": "OL41059W",
+      "scope": "individual",
+      "wikipedia": "en:The_Tell-Tale_Heart",
+      "views": 258067
+    },
+    {
+      "slug": "en-the-cask-of-amontillado",
+      "englishTitle": "The Cask of Amontillado",
+      "openLibrary": "OL41016W",
+      "scope": "individual",
+      "wikipedia": "en:The_Cask_of_Amontillado",
+      "views": 302717
+    },
+    {
+      "slug": "en-the-dream-of-an-hour",
+      "englishTitle": "The Dream of an Hour",
+      "openLibrary": "OL20078864W",
+      "scope": "individual",
+      "wikipedia": "en:The_Story_of_an_Hour",
+      "views": 54242
+    },
+    {
+      "slug": "en-the-gift-of-the-magi",
+      "englishTitle": "The Gift of the Magi",
+      "openLibrary": "OL181953W",
+      "scope": "individual",
+      "wikipedia": "en:The_Gift_of_the_Magi",
+      "views": 336227
+    },
+    {
+      "slug": "en-the-last-leaf",
+      "englishTitle": "The Last Leaf",
+      "openLibrary": "OL15252705W",
+      "scope": "individual",
+      "wikipedia": "en:The_Last_Leaf",
+      "views": 83920
+    },
+    {
+      "slug": "en-the-happy-prince",
+      "englishTitle": "The Happy Prince",
+      "openLibrary": "OL11680744W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-the-selfish-giant",
+      "englishTitle": "The Selfish Giant",
+      "openLibrary": "OL14877873W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-rikki-tikki-tavi",
+      "englishTitle": "“Rikki-Tikki-Tavi”",
+      "openLibrary": "OL20139W",
+      "scope": "individual",
+      "wikipedia": "en:Rikki-Tikki-Tavi",
+      "views": 199628
+    },
+    {
+      "slug": "en-a-dream-within-a-dream",
+      "englishTitle": "A Dream Within a Dream",
+      "openLibrary": "OL40967W",
+      "scope": "collection",
+      "wikipedia": "en:A_Dream_Within_a_Dream",
+      "views": 49433
+    },
+    {
+      "slug": "en-the-black-cat",
+      "englishTitle": "The Black Cat",
+      "openLibrary": "OL41068W",
+      "scope": "individual",
+      "wikipedia": "en:The_Black_Cat_(short_story)",
+      "views": 125734
+    },
+    {
+      "slug": "en-the-masque-of-the-red-death",
+      "englishTitle": "The Masque of the Red Death",
+      "openLibrary": "OL41050W",
+      "scope": "individual",
+      "wikipedia": "en:The_Masque_of_the_Red_Death",
+      "views": 211775
+    },
+    {
+      "slug": "en-desirees-baby",
+      "englishTitle": "Désirée’s Baby",
+      "openLibrary": "OL20078777W",
+      "scope": "individual",
+      "wikipedia": "en:Désirée's_Baby",
+      "views": 17433
+    },
+    {
+      "slug": "en-after-twenty-years",
+      "englishTitle": "After Twenty Years",
+      "openLibrary": "OL181960W",
+      "scope": "collection",
+      "wikipedia": "en:After_Twenty_Years",
+      "views": 17416
+    },
+    {
+      "slug": "en-the-ransom-of-red-chief",
+      "englishTitle": "The Ransom of Red Chief",
+      "openLibrary": "OL181945W",
+      "scope": "individual",
+      "wikipedia": "en:The_Ransom_of_Red_Chief",
+      "views": 44050
+    },
+    {
+      "slug": "en-the-nightingale-and-the-rose",
+      "englishTitle": "The Nightingale and the Rose",
+      "openLibrary": "OL14877840W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-the-devoted-friend",
+      "englishTitle": "The Devoted Friend",
+      "openLibrary": "OL14877777W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-the-remarkable-rocket",
+      "englishTitle": "The Remarkable Rocket",
+      "openLibrary": "OL27428727W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-mowglis-brothers",
+      "englishTitle": "Mowgli’s Brothers",
+      "openLibrary": "OL20079W",
+      "scope": "individual",
+      "wikipedia": "en:Mowgli's_Brothers",
+      "views": 11610
+    },
+    {
+      "slug": "en-the-owl-and-the-pussy-cat",
+      "englishTitle": "The Owl and the Pussy-Cat",
+      "openLibrary": "OL937391W",
+      "scope": "individual",
+      "wikipedia": "en:The_Owl_and_the_Pussy-Cat",
+      "views": 55784
+    },
+    {
+      "slug": "en-wynken-blynken-and-nod",
+      "englishTitle": "Wynken, Blynken, and Nod",
+      "openLibrary": "OL726779W",
+      "scope": "individual",
+      "wikipedia": "en:Wynken,_Blynken,_and_Nod",
+      "views": 48447
+    },
+    {
+      "slug": "en-casabianca",
+      "englishTitle": "Casabianca",
+      "openLibrary": "OL74740W",
+      "scope": "author-collection",
+      "wikipedia": "en:Casabianca_(poem)",
+      "views": 30927
+    },
+    {
+      "slug": "en-the-village-blacksmith",
+      "englishTitle": "The Village Blacksmith",
+      "openLibrary": "OL495969W",
+      "scope": "individual",
+      "wikipedia": "en:The_Village_Blacksmith",
+      "views": 7071
+    },
+    {
+      "slug": "en-old-ironsides",
+      "englishTitle": "Old Ironsides",
+      "openLibrary": "OL44234372W",
+      "scope": "individual",
+      "wikipedia": "en:Old_Ironsides_(poem)",
+      "views": 8613
+    },
+    {
+      "slug": "en-little-orphant-annie",
+      "englishTitle": "Little Orphant Annie",
+      "openLibrary": "OL135104W",
+      "scope": "individual",
+      "wikipedia": "en:Little_Orphant_Annie",
+      "views": 29939
+    },
+    {
+      "slug": "en-o-captain-my-captain",
+      "englishTitle": "O Captain! My Captain!",
+      "openLibrary": "OL15437161W",
+      "scope": "individual",
+      "wikipedia": "en:O_Captain!_My_Captain!",
+      "views": 298502
+    },
+    {
+      "slug": "en-i-wandered-lonely-as-a-cloud",
+      "englishTitle": "I Wandered Lonely as a Cloud",
+      "openLibrary": "OL20205115W",
+      "scope": "individual",
+      "wikipedia": "en:I_Wandered_Lonely_as_a_Cloud",
+      "views": 166335
+    },
+    {
+      "slug": "en-abou-ben-adhem",
+      "englishTitle": "Abou Ben Adhem",
+      "openLibrary": "OL43453137W",
+      "scope": "individual",
+      "wikipedia": "en:Abou_Ben_Adhem_(poem)",
+      "views": 26984
+    },
+    {
+      "slug": "en-the-charge-of-the-light-brigade",
+      "englishTitle": "The Charge of the Light Brigade",
+      "openLibrary": "OL490879W",
+      "scope": "individual",
+      "wikipedia": "en:The_Charge_of_the_Light_Brigade_(poem)",
+      "views": 170652
+    },
+    {
+      "slug": "en-the-inchcape-rock",
+      "englishTitle": "The Inchcape Rock",
+      "openLibrary": "OL1314625W",
+      "scope": "individual",
+      "wikipedia": "en:The_Inchcape_Rock",
+      "views": 13144
+    },
+    {
+      "slug": "en-the-destruction-of-sennacherib",
+      "englishTitle": "The Destruction of Sennacherib",
+      "openLibrary": "OL1092572W",
+      "scope": "collection",
+      "wikipedia": "en:The_Destruction_of_Sennacherib",
+      "views": 31061
+    },
+    {
+      "slug": "en-how-they-brought-the-good-news-from-ghent-to-aix",
+      "englishTitle": "How They Brought the Good News from Ghent to Aix",
+      "openLibrary": "OL634427W",
+      "scope": "collection",
+      "wikipedia": "en:How_They_Brought_the_Good_News_from_Ghent_to_Aix",
+      "views": 10061
+    },
+    {
+      "slug": "en-on-his-blindness",
+      "englishTitle": "On His Blindness",
+      "openLibrary": "OL810967W",
+      "scope": "collection",
+      "wikipedia": "en:When_I_Consider_How_My_Light_Is_Spent",
+      "views": 28464
+    },
+    {
+      "slug": "en-elegy-written-in-a-country-churchyard",
+      "englishTitle": "Elegy Written in a Country Churchyard",
+      "openLibrary": "OL1153602W",
+      "scope": "individual",
+      "wikipedia": "en:Elegy_Written_in_a_Country_Churchyard",
+      "views": 91047
+    },
+    {
+      "slug": "en-swift-a-modest-proposal",
+      "englishTitle": "A Modest Proposal",
+      "openLibrary": "OL24324023W",
+      "scope": "individual",
+      "wikipedia": "en:A_Modest_Proposal",
+      "views": 287982
+    },
+    {
+      "slug": "en-bierce-an-occurrence-at-owl-creek-bridge",
+      "englishTitle": "An Occurrence at Owl Creek Bridge",
+      "openLibrary": "OL14863196W",
+      "scope": "individual",
+      "wikipedia": "en:An_Occurrence_at_Owl_Creek_Bridge",
+      "views": 132086
+    },
+    {
+      "slug": "en-gilman-the-yellow-wallpaper",
+      "englishTitle": "The Yellow Wallpaper",
+      "openLibrary": "OL2772007W",
+      "scope": "individual",
+      "wikipedia": "en:The_Yellow_Wallpaper",
+      "views": 341278
+    },
+    {
+      "slug": "en-saki-the-open-window",
+      "englishTitle": "The Open Window",
+      "openLibrary": "OL15692031W",
+      "scope": "individual"
+    },
+    {
+      "slug": "en-emerson-self-reliance",
+      "englishTitle": "Self-Reliance",
+      "openLibrary": "OL62189W",
+      "scope": "individual",
+      "wikipedia": "en:Self-Reliance",
+      "views": 73829
+    },
+    {
+      "slug": "fr-grasshopper-and-ant",
+      "englishTitle": "The Grasshopper and the Ant",
+      "openLibrary": "OL37506377W",
+      "scope": "individual",
+      "wikipedia": "en:The_Ant_and_the_Grasshopper",
+      "views": 151771
+    },
+    {
+      "slug": "fr-raven-and-fox",
+      "englishTitle": "The Raven and the Fox",
+      "openLibrary": "OL24838576W",
+      "scope": "individual",
+      "wikipedia": "en:The_Fox_and_the_Crow_(Aesop)",
+      "views": 41033
+    },
+    {
+      "slug": "fr-frog-and-ox",
+      "englishTitle": "The Frog that wished to be as big as the Ox",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Frog_and_the_Ox",
+      "views": 12011
+    },
+    {
+      "slug": "fr-wolf-and-dog",
+      "englishTitle": "The Wolf and the Dog",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Dog_and_the_Wolf",
+      "views": 7047
+    },
+    {
+      "slug": "fr-wolf-and-lamb",
+      "englishTitle": "The Wolf and the Lamb",
+      "openLibrary": "OL21676662W",
+      "scope": "individual",
+      "wikipedia": "en:The_Wolf_and_the_Lamb",
+      "views": 19570
+    },
+    {
+      "slug": "fr-fox-and-stork",
+      "englishTitle": "The Fox and the Stork",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Fox_and_the_Stork",
+      "views": 23019
+    },
+    {
+      "slug": "fr-oak-and-reed",
+      "englishTitle": "The Oak and the Reed",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Oak_and_the_Reed",
+      "views": 8479
+    },
+    {
+      "slug": "fr-dove-and-ant",
+      "englishTitle": "The Dove and the Ant",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Dove_and_the_Ant",
+      "views": 5739
+    },
+    {
+      "slug": "fr-fox-and-grapes",
+      "englishTitle": "The Fox and the Grapes",
+      "openLibrary": "OL50348W",
+      "scope": "collection",
+      "wikipedia": "en:The_Fox_and_the_Grapes",
+      "views": 115277
+    },
+    {
+      "slug": "fr-hare-and-tortoise",
+      "englishTitle": "The Hare and the Tortoise",
+      "openLibrary": "OL8408662W",
+      "scope": "individual",
+      "wikipedia": "en:The_Tortoise_and_the_Hare",
+      "views": 175733
+    },
+    {
+      "slug": "fr-perrault-little-red-riding-hood",
+      "englishTitle": "Little Red Riding-Hood",
+      "openLibrary": "OL23864W",
+      "scope": "individual",
+      "wikipedia": "en:Little_Red_Riding_Hood",
+      "views": 596638
+    },
+    {
+      "slug": "fr-perrault-blue-beard",
+      "englishTitle": "Blue Beard",
+      "openLibrary": "OL23857W",
+      "scope": "individual",
+      "wikipedia": "en:Bluebeard",
+      "views": 298498
+    },
+    {
+      "slug": "fr-perrault-the-master-cat-or-puss-in-boots",
+      "englishTitle": "The Master Cat or Puss in Boots",
+      "openLibrary": "OL23867W",
+      "scope": "individual",
+      "wikipedia": "en:Puss_in_Boots",
+      "views": 233176
+    },
+    {
+      "slug": "fr-perrault-the-fairy",
+      "englishTitle": "The Fairy",
+      "openLibrary": "OL22060433W",
+      "scope": "individual",
+      "wikipedia": "en:Diamonds_and_Toads",
+      "views": 13249
+    },
+    {
+      "slug": "fr-perrault-cinderilla-or-the-little-glass-slipper",
+      "englishTitle": "Cinderilla or The Little Glass Slipper",
+      "openLibrary": "OL23868W",
+      "scope": "individual",
+      "wikipedia": "en:Cinderella",
+      "views": 703002
+    },
+    {
+      "slug": "fr-perrault-riquet-with-the-tuft",
+      "englishTitle": "Riquet with the Tuft",
+      "openLibrary": "OL23860W",
+      "scope": "individual",
+      "wikipedia": "en:Riquet_with_the_Tuft",
+      "views": 5167
+    },
+    {
+      "slug": "fr-baudelaire-correspondences",
+      "englishTitle": "Correspondences",
+      "openLibrary": "OL1158921W",
+      "scope": "collection",
+      "wikipedia": "fr:Correspondances_(sonnet)",
+      "views": 16971
+    },
+    {
+      "slug": "fr-baudelaire-the-corpse",
+      "englishTitle": "The Corpse",
+      "openLibrary": "OL1158921W",
+      "scope": "collection",
+      "wikipedia": "fr:Une_charogne",
+      "views": 12399
+    },
+    {
+      "slug": "fr-baudelaire-the-swan",
+      "englishTitle": "The Swan",
+      "openLibrary": "OL1158921W",
+      "scope": "collection",
+      "wikipedia": "fr:Le_Cygne_(Baudelaire)",
+      "views": 3315
+    },
+    {
+      "slug": "fr-baudelaire-the-dance-of-death",
+      "englishTitle": "The Dance of Death",
+      "openLibrary": "OL1158921W",
+      "scope": "collection",
+      "wikipedia": "fr:Danse_macabre_(Baudelaire)",
+      "views": 1617
+    },
+    {
+      "slug": "fr-baudelaire-crowds",
+      "englishTitle": "Crowds",
+      "openLibrary": "OL1158943W",
+      "scope": "collection",
+      "wikipedia": "fr:Les_Foules",
+      "views": 825
+    },
+    {
+      "slug": "fr-baudelaire-the-little-old-women",
+      "englishTitle": "The Little Old Women",
+      "openLibrary": "OL1158921W",
+      "scope": "collection",
+      "wikipedia": "fr:Les_Petites_Vieilles",
+      "views": 753
+    },
+    {
+      "slug": "fr-maupassant-the-piece-of-string",
+      "englishTitle": "The Piece of String",
+      "openLibrary": "OL15086438W",
+      "scope": "individual",
+      "wikipedia": "en:The_Piece_of_String",
+      "views": 4372
+    },
+    {
+      "slug": "fr-maupassant-the-necklace",
+      "englishTitle": "The Necklace",
+      "openLibrary": "OL93777W",
+      "scope": "individual",
+      "wikipedia": "en:The_Necklace",
+      "views": 85608
+    },
+    {
+      "slug": "fr-anatole-the-juggler-of-notre-dame",
+      "englishTitle": "The Juggler of Notre Dame",
+      "openLibrary": "OL989211W",
+      "scope": "individual"
+    },
+    {
+      "slug": "fr-balzac-message",
+      "englishTitle": "The Message",
+      "openLibrary": "OL85019W",
+      "scope": "individual",
+      "wikipedia": "en:Le_Message",
+      "views": 695
+    },
+    {
+      "slug": "fr-montaigne-idleness",
+      "englishTitle": "Of Idleness",
+      "openLibrary": "OL1086528W",
+      "scope": "collection"
+    },
+    {
+      "slug": "fr-montaigne-fear",
+      "englishTitle": "Of Fear",
+      "openLibrary": "OL1086528W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-elefante",
+      "englishTitle": "The Elephant and Other Animals",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-gusano",
+      "englishTitle": "The Silkworm and Spider",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-oso",
+      "englishTitle": "The Bear, the Monkey and the Hog",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-zanganos",
+      "englishTitle": "The Drones and the Bee",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-campana",
+      "englishTitle": "The Cathedral Bell and the Little Bell",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-flautista",
+      "englishTitle": "The Ass and the Flute",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-hormiga",
+      "englishTitle": "The Ant and the Flea",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-conejos",
+      "englishTitle": "The Rabbits and the Dogs",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-pato",
+      "englishTitle": "The Duck and the Snake",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-cuclillo",
+      "englishTitle": "The Bee and the Cuckoo",
+      "openLibrary": "OL1715026W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-cuervo",
+      "englishTitle": "Chapter XXV. The Crow and the Fox",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-golondrina",
+      "englishTitle": "Chapter XXVI. The Swallow’s Foresight",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-truhana",
+      "englishTitle": "Chapter XXVIII. Castles in Spain",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-figado",
+      "englishTitle": "Chapter XXIX. Unreasonable Claims",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-atramuzes",
+      "englishTitle": "Chapter XXX. Consolation in Poverty",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-perdizes",
+      "englishTitle": "Chapter XXXII. Crocodiles’ Tears",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-formigas",
+      "englishTitle": "Chapter XXXV. The Ant’s Providence",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-ciegos",
+      "englishTitle": "Chapter XLIII. The Two Blind Men",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-lucanor-piedras",
+      "englishTitle": "Chapter XXVII. Crossing the River",
+      "openLibrary": "OL249192W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-egloga-primera",
+      "englishTitle": "Eclogue I",
+      "openLibrary": "OL9117959W",
+      "scope": "collection"
+    },
+    {
+      "slug": "es-flor-de-gnido",
+      "englishTitle": "To the Flower of Gnido",
+      "openLibrary": "OL42355689W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "es-morada-del-cielo",
+      "englishTitle": "The Heavenly Home",
+      "openLibrary": "OL2225596W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "es-soneto",
+      "englishTitle": "Sonnet on a Lady",
+      "openLibrary": "OL2225596W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "es-padre-comun",
+      "englishTitle": "Sonnet",
+      "openLibrary": "OL39503862W",
+      "scope": "author-collection"
+    },
+    {
+      "slug": "es-cancion-del-pirata",
+      "englishTitle": "The Song of the Pirate",
+      "openLibrary": "OL17316569W",
+      "scope": "individual",
+      "wikipedia": "es:Canción_del_pirata",
+      "views": 77924
+    },
+    {
+      "slug": "la-eclogue-01",
+      "englishTitle": "Eclogue I. Meliboeus. Tityrus",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-02",
+      "englishTitle": "Eclogue II. Alexis",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-03",
+      "englishTitle": "Eclogue III. Menalcas. Damoetas. Palaemon",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-04",
+      "englishTitle": "Eclogue IV. Pollio",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-05",
+      "englishTitle": "Eclogue V. Menalcas. Mopsus",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-06",
+      "englishTitle": "Eclogue VI. To Varus",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-07",
+      "englishTitle": "Eclogue VII. Meliboeus. Corydon. Thyrsis",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-08",
+      "englishTitle": "Eclogue VIII. To Pollio. Damon. Alphesiboeus",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-09",
+      "englishTitle": "Eclogue IX. Lycidas. Moeris",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-eclogue-10",
+      "englishTitle": "Eclogue X. Gallus",
+      "openLibrary": "OL47067933W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-catullus-1",
+      "englishTitle": "Dedication to Cornelius Nepos.",
+      "openLibrary": "OL68277W",
+      "scope": "collection",
+      "wikipedia": "en:Catullus_1",
+      "views": 5600
+    },
+    {
+      "slug": "la-catullus-3",
+      "englishTitle": "On the Death of Lesbia's Sparrow.",
+      "openLibrary": "OL68277W",
+      "scope": "collection",
+      "wikipedia": "en:Catullus_3",
+      "views": 4911
+    },
+    {
+      "slug": "la-catullus-5",
+      "englishTitle": "To Lesbia, (of Lesbos—Clodia?)",
+      "openLibrary": "OL68277W",
+      "scope": "collection",
+      "wikipedia": "en:Catullus_5",
+      "views": 29431
+    },
+    {
+      "slug": "la-catullus-13",
+      "englishTitle": "Fabullus is Invited to a Poet's Supper.",
+      "openLibrary": "OL68277W",
+      "scope": "collection",
+      "wikipedia": "en:Catullus_13",
+      "views": 8051
+    },
+    {
+      "slug": "la-catullus-101",
+      "englishTitle": "On the Burial of his Brother.",
+      "openLibrary": "OL68277W",
+      "scope": "collection",
+      "wikipedia": "en:Catullus_101",
+      "views": 19290
+    },
+    {
+      "slug": "la-odes-1-4",
+      "englishTitle": "Odes I.4",
+      "openLibrary": "OL88216W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-odes-1-5",
+      "englishTitle": "Odes I.5",
+      "openLibrary": "OL88216W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-odes-1-9",
+      "englishTitle": "Odes I.9",
+      "openLibrary": "OL88216W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-odes-1-11",
+      "englishTitle": "Odes I.11",
+      "openLibrary": "OL88216W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-odes-1-38",
+      "englishTitle": "Odes I.38",
+      "openLibrary": "OL88216W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-amores-1-1",
+      "englishTitle": "Amores · ELEGY I.",
+      "openLibrary": "OL24675703W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-amores-1-2",
+      "englishTitle": "Amores · ELEGY II.",
+      "openLibrary": "OL24675703W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-amores-1-3",
+      "englishTitle": "Amores · ELEGY III.",
+      "openLibrary": "OL24675703W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-amores-1-9",
+      "englishTitle": "Amores · ELEGY IX.",
+      "openLibrary": "OL24675703W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-amores-1-15",
+      "englishTitle": "Amores · ELEGY XV.",
+      "openLibrary": "OL24675703W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-ovid-daphne",
+      "englishTitle": "Daphne and Phoebus",
+      "openLibrary": "OL15292640W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-ovid-icarus",
+      "englishTitle": "Daedalus and Icarus",
+      "openLibrary": "OL15292640W",
+      "scope": "collection"
+    },
+    {
+      "slug": "la-ovid-pygmalion",
+      "englishTitle": "Pygmalion and the Statue",
+      "openLibrary": "OL15292640W",
+      "scope": "collection"
+    },
+    {
+      "slug": "it-boccaccio-oretta",
+      "englishTitle": "Madam Oretta and the Knight",
+      "openLibrary": "OL7180368W",
+      "scope": "collection"
+    },
+    {
+      "slug": "it-boccaccio-chichibio",
+      "englishTitle": "Chichibio and the Crane",
+      "openLibrary": "OL7180368W",
+      "scope": "collection"
+    },
+    {
+      "slug": "it-boccaccio-cavalcanti",
+      "englishTitle": "Guido Cavalcanti and the Florentine Gentlemen",
+      "openLibrary": "OL7180368W",
+      "scope": "collection"
+    }
+  ]
+}
