@@ -852,18 +852,18 @@
   background: #28211c;
   padding: clamp(16px, 4vw, 28px);
 }
-.persona > header {
+.persona > header, .section-banner {
   background: url(/laurel.svg) right 20px top 10px / auto 78px no-repeat,
     linear-gradient(115deg, #214940, #1d3431 64%, #2d3930);
   border-color: #526050;
   box-shadow: 0 8px 24px #130e0a44;
 }
-.persona h1, .shelf h2, .shelf h3 {
+.persona h1, .section-banner h1, .shelf h2, .shelf h3 {
   color: #fff4df;
   font-weight: normal;
   margin: 0;
 }
-.persona h1 { font-size: 40px; letter-spacing: -1px; }
+.persona h1, .section-banner h1 { font: 40px/1.45 Georgia,serif; letter-spacing: -1px; }
 .persona dl {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
@@ -994,4 +994,80 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   [data-testid="book-cover"] { transition: transform .2s ease; }
   [data-testid="book-cover"]:hover { transform: translateY(-3px) rotate(-1deg); }
+}
+
+/* Keep the same laurel and green ground as Persona. */
+.section-banner {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(16px,4vw,28px);
+  border: 1px solid #526050;
+  border-radius: 20px;
+  color: #daeadf;
+}
+.section-banner .banner-tools {
+  margin-top: 18px;
+  border-top: 1px solid #ffffff35;
+  padding-top: 16px;
+}
+.section-banner .banner-tools input {
+  background: #142e2a;
+  color: #fff4df;
+  border: 1px solid #78978a;
+  border-radius: 12px;
+}
+.section-banner .banner-tools input::placeholder { color: #becdc1; }
+.section-banner .banner-tools input:focus { outline: 2px solid #edcf91; }
+.section-banner .banner-tools [role="button"]:not([aria-selected="true"]) {
+  border-color: #78978a;
+}
+[data-testid="atlas-title"] { padding-right: 106px; }
+.logos-banner { margin-bottom: 18px; }
+.folio-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 146px 18px 28px;
+  background-position: right 20px center, center;
+}
+.folio-banner .banner-title span {
+  font: 13px/1.4 system-ui,sans-serif;
+  color: #fada9e;
+}
+.folio-banner .goal-progress { color: #daeadf; }
+.folio-banner .goal-track { background: #ffffff30; }
+@media (max-width: 749px), (max-height: 599px) {
+  .folio-banner {
+    display: block;
+    padding: 10px 16px 13px;
+    background-size: auto 38px, cover;
+    background-position: right 14px top 10px, center;
+  }
+  .folio-banner .banner-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 50px;
+  }
+  .folio-banner h1 { font-size: 30px; }
+  .folio-banner .goal-progress {
+    max-width: none;
+    border-top: 1px solid #ffffff35;
+    margin-top: 6px;
+    padding-top: 9px;
+  }
+}
+@media (max-width: 480px) {
+  .section-banner:not(.folio-banner) { background-size: auto 54px, cover; background-position: right 14px top 16px,center; }
+  [data-testid="atlas-title"] { padding-right: 70px; gap: 8px; }
+  .section-banner:not(.folio-banner) h1 { font-size: 34px; }
+  .section-banner .banner-tools { margin-top: 12px; padding-top: 12px; }
+}
+@media (max-height: 490px) and (min-width: 600px) {
+  .folio-banner { display: flex; padding: 7px 72px 9px 16px; }
+  .folio-banner .banner-title { padding: 0; }
+  .folio-banner .banner-title span { display: none; }
+  .folio-banner .goal-progress { border: 0; margin: 0; padding: 0; max-width: 340px; }
 }
