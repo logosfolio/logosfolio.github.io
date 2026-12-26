@@ -2,7 +2,7 @@
   "name": "Logos",
   "short_name": "Logos",
   "description": "Read literature in seven languages and explore English translations sentence by sentence.",
-  "start_url": "/",
+  "start_url": "/folio",
   "scope": "/",
   "display": "standalone",
   "theme_color": "#100e0c",

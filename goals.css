@@ -930,3 +930,18 @@
   .persona dt { font-size: 12px; }
   .shelf article > div:first-child { flex-basis: 100%; }
 }
+
+/* Keep the original and translated editions in reading-time order. */
+.work-editions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.work-crest {
+  display: inline-block;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 2px #08050466);
+  user-select: none;
+}
