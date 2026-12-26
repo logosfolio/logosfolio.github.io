@@ -445,20 +445,6 @@ window.logosGoals = (() => {
 
   function createReward(React, dates, books) {
     const { createElement: h, useLayoutEffect, useRef } = React;
-    const colors = ["#ffb94d", "#ff825e", "#60d0b4", "#ffeec0"];
-    const pieces = Array.from({ length: 40 }, (_, i) =>
-      h("i", {
-        key: i,
-        style: {
-          left: ((i * 37) % 100) + "%",
-          background: colors[i % 4],
-          "--delay": ((i * 23) % 60) / 100 + "s",
-          "--flight": 1.75 + (i % 7) * 0.18 + "s",
-          "--drift": ((i % 5) - 2) * 27 + "px",
-          "--tilt": (i % 2 ? -1 : 1) * (280 + 43 * (i % 7)) + "deg",
-        },
-      }),
-    );
     function week(journal, day) {
       const items = [];
       for (let i = 0; i < 7; i++, day = dates.previousDay(day)) {
@@ -478,7 +464,7 @@ window.logosGoals = (() => {
                 }) + (met ? ", goal met" : ", goal missed"),
             },
             date.toLocaleDateString("en", { weekday: "short" }),
-            h("span", null),
+            h("time", { dateTime: day }, date.getDate()),
           ),
         );
       }
@@ -512,27 +498,40 @@ window.logosGoals = (() => {
           onCancel: close,
           onKeyDown: (event) => event.stopPropagation(),
         },
-        h("div", { className: "laurel-confetti", "aria-hidden": true }, pieces),
         h(
           "div",
           { className: "laurel-page" },
-          h("img", {
-            src: "/laurel.svg",
-            className: "laurel-art",
-            alt: "",
-            width: 360,
-            height: 240,
-          }),
-          h("div", { className: "laurel-kicker" }, "Daily reward"),
-          h("h1", { id: "laurel-title" }, "Goal reached!"),
           h(
-            "p",
-            { id: "laurel-message" },
-            title
-              ? "You earned today’s laurel by finishing “" + title + "”."
-              : "You earned today’s laurel by reading " +
-                  wordCount(entry.words) +
-                  ".",
+            "div",
+            { className: "laurel-crest", "aria-hidden": true },
+            h("img", { src: "/laurel.svg", alt: "", width: 340, height: 232 }),
+          ),
+          h(
+            "div",
+            { className: "laurel-heading" },
+            h(
+              "time",
+              { className: "laurel-date", dateTime: day },
+              new Date(day + "T12:00:00").toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              }),
+            ),
+            h("h1", { id: "laurel-title" }, "Goal reached"),
+            h(
+              "p",
+              { id: "laurel-message" },
+              title
+                ? h(
+                    React.Fragment,
+                    null,
+                    "You earned today’s laurel by finishing ",
+                    h("em", null, title),
+                    ".",
+                  )
+                : "You earned today’s laurel.",
+            ),
           ),
           h(
             "div",
