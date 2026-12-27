@@ -1169,3 +1169,114 @@
     color: #fff4df;
   }
 }
+
+/* Reserve the same two rows for titles and controls on every tab. */
+.persona > header, header.section-banner {
+  height: 164px;
+  padding: 16px 24px;
+  display: grid;
+  grid-template-rows: 54px minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+  gap: 6px;
+  align-items: center;
+  background-position: right 18px top 8px,center;
+  background-size: auto 58px,cover;
+}
+.section-banner .banner-tools, .persona > header dl,
+.folio-banner .goal-progress {
+  margin:0;
+  border-top:1px solid #ffffff35;
+  padding-top:10px;
+  max-width:none;
+}
+.folio-banner .banner-title {display:flex;align-items:center;gap:16px;padding-right:64px}
+.section-banner .banner-tools input {min-width:0;flex:1 1 0}
+.section-banner .banner-tools > div {flex-wrap:nowrap}
+.passage-options {margin:-12px 0 18px}
+.persona > header dd {font-size:25px;line-height:1.2}
+@media(max-width:600px),(max-height:599px) {
+  .persona > header, header.section-banner {
+    height:144px;
+    padding:10px 14px;
+    grid-template-rows:46px minmax(0,1fr);
+    background-size:auto 42px,cover;
+    background-position:right 12px top 10px,center;
+  }
+  .persona > header h1, header.section-banner h1, header.section-banner:not(.folio-banner) h1 {font-size:30px}
+  .persona > header dt {font-size:12px}
+  .persona > header dd {font-size:21px}
+  .section-banner .banner-tools input {font-size:16px;padding-inline:8px}
+  .folio-banner .banner-title span {display:none}
+}
+[role="tablist"]:has([role="tab"]),
+[role="tablist"]:has([role="tab"]) [role="tab"] {
+  touch-action:pan-y;
+}
+
+.journal-heading, .journal-tabs {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.journal-heading button,.journal-tabs button {
+  cursor:pointer;
+  color:#dec497;
+  background:none;
+  border:0;
+  padding:8px;
+  font:18px Georgia,serif;
+}
+.journal-heading button {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:#10282066;
+  font-size:26px;
+}
+.reading-settings {
+  color:#eadfc9;
+  background:#28211c;
+  border:1px solid #786044;
+  border-radius:20px;
+  width:min(400px,82vw);
+  padding:20px;
+  max-height:75dvh;
+}
+.reading-settings::backdrop {background:#0b0907bb}
+.reading-settings .journal-heading {justify-content:space-between}
+.reading-settings h2,.journal-content h2 {
+  margin:0;
+  color:#fff4df;
+  font:normal 24px/1.25 Georgia,serif;
+}
+.journal-tabs {border-bottom:var(--edge)}
+.journal-tabs button {padding:10px 4px;border-bottom:2px solid transparent}
+.journal-tabs button[aria-pressed=true] {border-color:#d6b57d;color:#fff4df}
+.saved-search .banner-tools {display:contents}
+.saved-search input {flex:1;min-width:0}
+.journal-work {
+  display:grid;
+  grid-template-columns:138px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+  padding:20px 0;
+  border-top:var(--edge);
+}
+.journal-cover {
+  position:sticky;top:12px;
+  border:0;padding:0;
+  cursor:pointer;
+  background:none;
+  box-shadow:0 4px #866943,0 10px 18px #09060466;
+}
+.journal-content {min-width:0;overflow-wrap:anywhere}
+.journal-content > span {color:#d6b57d;font-size:15px}
+.journal-stars {margin:6px 0}
+.journal-stars [aria-label^="Rate "]{width:clamp(28px,8vw,44px)!important}
+@media(max-width:560px) {
+  .journal-work {grid-template-columns:clamp(76px,24vw,120px) minmax(0,1fr);gap:12px}
+  .journal-cover {width:100%;aspect-ratio:1/1.43}
+  .journal-content h2 {font-size:20px}
+}

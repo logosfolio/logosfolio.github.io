@@ -1,6 +1,6 @@
 // Web reader for the existing Metro PageTurn component. The reader owns
 // pagination, progress and notes. Only commit a turn once the sheet lands.
-window.createLogosReader = function createLogosReader(React) {
+window.createLogosReader = function createLogosReader(React, WorkCover) {
   const {
     createElement: h,
     forwardRef,
@@ -29,7 +29,26 @@ window.createLogosReader = function createLogosReader(React) {
     });
 
     useLayoutEffect(() => {
-      revealFolioPage(book.current, props.slug);
+      const el = book.current;
+      const source = openingBook?.slug === props.slug ? openingBook : null;
+      const fallback = el.querySelector(".reader-cover");
+      revealFolioPage(el, props.slug);
+      return () => {
+        if (motion.matches || !el.animate) return;
+        // A direct reader link has no source card. Close to a centered copy.
+        const width = fallback.offsetWidth;
+        const rect = source?.rect ?? {
+          width,
+          height: width * 1.43,
+          left: (innerWidth - width) / 2,
+          top: (innerHeight - width * 1.43) / 2,
+        };
+        const lid = (source?.lid ?? fallback).cloneNode(true);
+        requestAnimationFrame(() => {
+          if (!el.isConnected && !document.querySelector(".logos-book"))
+            closeBook(lid, rect, source?.fromBack);
+        });
+      };
     }, [props.slug]);
 
     // The next sheet is already underneath. On a backward turn it is the
@@ -42,8 +61,7 @@ window.createLogosReader = function createLogosReader(React) {
       const forward = direction === 1;
       const exposed = forward ? distance : 1 - distance;
       el.dataset.turn = forward ? "next" : "previous";
-      el.style.setProperty("--sheet-x", -100 * exposed + "%");
-      el.style.setProperty("--base-x", 7 * (1 - exposed) + "%");
+      el.style.setProperty("--fold", 100 * exposed + "%");
       el.style.setProperty("--lift", Math.sin(distance * Math.PI));
     }
 
@@ -75,7 +93,7 @@ window.createLogosReader = function createLogosReader(React) {
       const target = commit ? 1 : 0;
       const duration = Math.max(
         125,
-        (commit ? 410 : 245) * Math.sqrt(Math.abs(target - start)) -
+        (commit ? 560 : 245) * Math.sqrt(Math.abs(target - start)) -
           Math.min(speed * 70, 125),
       );
       const origin = performance.now();
@@ -240,6 +258,15 @@ window.createLogosReader = function createLogosReader(React) {
           }
         },
       },
+      h(
+        "div",
+        { className: "reader-cover", inert: true },
+        h(WorkCover, {
+          work: props.work,
+          width: Math.min(300, innerWidth * 0.65, innerHeight * 0.44),
+        }),
+      ),
+      h("div", { className: "page-curl" }),
       page > 0 && sheet("previous", preview(page - 1)),
       page + 1 < count && sheet("next", preview(page + 1)),
       sheet("current", children),
@@ -294,14 +321,54 @@ function openFolioBook(element, slug, navigate, input = {}) {
     if (openingBook?.layer === layer) openingBook = null;
   };
   const timeout = setTimeout(remove, 4000);
-  openingBook = { layer, slug, remove };
+  openingBook = { layer, slug, remove, lid, rect, fromBack };
+  const zoom = animateBinding(layer, page, lid, rect, fromBack, false);
+  zoom.onfinish = zoom.oncancel = () => {
+    if (openingBook?.layer === layer) navigate();
+  };
+}
+
+function closeBook(lid, rect, fromBack) {
+  const layer = document.createElement("div");
+  layer.className = "folio-opening closing";
+  layer.inert = true;
+  const page = document.createElement("div");
+  page.className = "folio-paper";
+  for (const k of ["left", "top", "width", "height"])
+    page.style[k] = rect[k] + "px";
+  lid.className = "folio-lid";
+  page.append(lid);
+  layer.append(page);
+  document.body.append(layer);
+  animateBinding(layer, page, lid, rect, fromBack, true);
+  const fade = layer.animate([{ opacity: 1 }, { opacity: 0 }], {
+    delay: 900,
+    duration: 180,
+    fill: "forwards",
+  });
+  fade.onfinish = fade.oncancel = () => layer.remove();
+}
+
+function animateBinding(layer, page, lid, rect, fromBack, closing) {
+  // Mirror the hinge and rotation so the back lifts at its left edge.
+  if (fromBack) lid.style.transformOrigin = "right center";
+  const timing = (duration, delay, easing) => ({
+    duration,
+    delay: closing ? 900 - duration - delay : delay,
+    direction: closing ? "reverse" : "normal",
+    easing,
+    fill: "both",
+  });
   layer.animate(
     [{ backgroundColor: "transparent" }, { backgroundColor: "#16130f" }],
-    { duration: 410, fill: "forwards" },
+    timing(410, 0, "linear"),
   );
   lid.animate(
-    [{ transform: "rotateY(0)" }, { transform: "rotateY(-165deg)" }],
-    { duration: 620, easing: "cubic-bezier(.42,0,.16,1)", fill: "forwards" },
+    [
+      { transform: "rotateY(0)" },
+      { transform: fromBack ? "rotateY(165deg)" : "rotateY(-165deg)" },
+    ],
+    timing(620, 0, "cubic-bezier(.42,0,.16,1)"),
   );
   const zoom = page.animate(
     [
@@ -319,17 +386,9 @@ function openFolioBook(element, slug, navigate, input = {}) {
           ")",
       },
     ],
-    {
-      delay: 370,
-      duration: 530,
-      easing: "cubic-bezier(.56,0,.22,1)",
-      fill: "forwards",
-    },
+    timing(530, 370, "cubic-bezier(.56,0,.22,1)"),
   );
-  // Wait until the paper covers the viewport before changing the screen.
-  zoom.onfinish = zoom.oncancel = () => {
-    if (openingBook?.layer === layer) navigate();
-  };
+  return zoom;
 }
 
 function revealFolioPage(el, slug) {

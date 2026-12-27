@@ -51,7 +51,7 @@ body,
   pointer-events: auto;
 }
 .logos-book[data-turn] .logos-sheet {
-  will-change: transform;
+  will-change: clip-path;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -59,53 +59,58 @@ body,
 .logos-book[data-turn="next"] .next,
 .logos-book[data-turn="previous"] .current {
   visibility: visible;
-  transform: translate3d(var(--base-x), 0, 0);
 }
 .logos-book[data-turn="next"] .current,
 .logos-book[data-turn="previous"] .previous {
   z-index: 1;
   visibility: visible;
-  transform: translate3d(var(--sheet-x), 0, 0);
+  clip-path: inset(0 var(--fold) 0 0);
 }
-/* A curved highlight along the traveling edge and a soft cast shadow on
-   the exposed sheet. Keep the text opaque, sharp and undistorted. */
-.logos-book[data-turn="next"] .current::after,
-.logos-book[data-turn="previous"] .previous::after {
-  content: "";
+.reader-cover {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: clamp(36px, 13%, 90px);
+  visibility: hidden;
   pointer-events: none;
-  opacity: var(--lift);
+  width: max-content;
+}
+.page-curl {
+  display: none;
+}
+.logos-book[data-turn] .page-curl {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: -1%;
+  bottom: -1%;
+  right: var(--fold);
+  width: calc(var(--lift) * min(32%, 184px));
+  transform-origin: right center;
+  transform: skewY(calc(var(--lift) * -4deg));
+  border-radius: 38% 0 0 36% / 4% 0 0 4%;
   background: linear-gradient(
     90deg,
-    transparent,
-    rgba(70, 45, 22, 0.045) 36%,
-    rgba(255, 252, 231, 0.22) 79%,
-    rgba(93, 63, 34, 0.11) 97%,
-    rgba(60, 35, 12, 0.2)
+    #b09a79,
+    #e4d5b9 4%,
+    #fff9ea 24%,
+    var(--paper) 47%,
+    #dfcfb2 80%,
+    #a68c69 98%,
+    #806b51
   );
+  opacity: min(1, calc(6 * var(--lift)));
   box-shadow:
-    inset -1px 0 rgba(255, 255, 255, 0.45),
-    3px 0 4px -2px rgba(22, 13, 7, 0.26),
-    12px 0 19px -6px rgba(26, 17, 8, 0.29),
-    29px 0 42px -12px rgba(26, 17, 8, 0.21);
+    -9px 1px 18px #34200947,
+    8px 0 15px #38241140;
 }
-@media (prefers-color-scheme: dark) {
-  .logos-book[data-turn="next"] .current::after,
-  .logos-book[data-turn="previous"] .previous::after {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(0, 0, 0, 0.2) 42%,
-      rgba(255, 235, 187, 0.09) 86%,
-      rgba(0, 0, 0, 0.25)
-    );
-    box-shadow:
-      inset -1px 0 rgba(255, 236, 206, 0.2),
-      4px 0 5px -2px #0008,
-      18px 0 32px -7px #000b;
-  }
+.closing {
+  pointer-events: none;
+}
+.closing .folio-paper::before {
+  animation-direction: reverse;
+  animation-delay: 0s;
+}
+.folio-lid[style*="right"]::after {
+  background: linear-gradient(270deg, #eee3cc, #f6efdf 85%, #caba9f);
 }
 
 .logos-rank {
@@ -255,7 +260,7 @@ body,
   position: absolute;
   transform-origin: left top;
   transform-style: preserve-3d;
-  background: #fffefa;
+  background: #f6efdf;
   box-shadow:
     0 2px #dcc8a3,
     0 4px #92764a,
@@ -276,7 +281,7 @@ body,
 .folio-lid::after {
   transform: rotateY(180deg) translateZ(1px);
   backface-visibility: hidden;
-  background: linear-gradient(90deg, #eee3cc, #fffefa 85%, #caba9f);
+  background: linear-gradient(90deg, #eee3cc, #f6efdf 85%, #caba9f);
   box-shadow: inset 0 0 0 4px #8e7049;
 }
 @media (prefers-reduced-motion: reduce) {

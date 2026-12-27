@@ -349,7 +349,7 @@ window.logosGoals = (() => {
       );
     }
 
-    return function Progress({ details, compact }) {
+    return function Progress({ details, compact, settingsOnly }) {
       const { journal, day, update } = useShelf();
       const [replay, setReplay] = useState(false);
       const [calendar, setCalendar] = useState(false);
@@ -359,6 +359,7 @@ window.logosGoals = (() => {
       const goal = entry?.goal ?? saved;
       const days = dates.streak(journal.days, day);
       const done = qualified(entry);
+      if (settingsOnly) return h(Settings, { saved, done, update, key: day });
       const summary = done ? "Daily goal met" : "Or finish a work under 1,000 words.";
       return h(
         "div",
@@ -607,7 +608,7 @@ window.logosGoals = (() => {
     const list = Array.from(document.querySelectorAll('[role="tablist"]')).find(
       (element) => {
         const tabs = element.querySelectorAll('[role="tab"]');
-        return tabs.length >= 4 && /Atlas/.test(element.textContent) &&
+        return tabs.length >= 3 && /Atlas/.test(element.textContent) &&
           /Folio/.test(element.textContent);
       },
     );
@@ -717,4 +718,67 @@ window.logosGoals = (() => {
   } else {
     start();
   }
+})();
+
+// Keep navbar gestures separate from Folio's cover and the reader's pages.
+(() => {
+  let drag, blockedUntil = 0, wheel;
+  function navbar(target) {
+    const list = target.closest?.('[role="tablist"]');
+    return list && /Folio/.test(list.textContent) && /Atlas/.test(list.textContent) ? list : null;
+  }
+  function switchTab(list, dx) {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const index = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+    if (index < 0 || tabs.length !== 3) return;
+    const direction = dx < 0 ? 1 : -1;
+    const next = (index + direction + tabs.length) % tabs.length;
+    tabs[next].click();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bar = list.parentElement;
+    const screen = [...bar.parentElement.children].find(child => child !== bar && child.clientHeight > bar.clientHeight);
+    screen?.animate?.([{transform:"translateX("+direction*18+"%)",opacity:.4},{transform:"none",opacity:1}],
+      {duration:290,easing:"ease-out"});
+  }
+  document.addEventListener("pointerdown", e => {
+    const list = navbar(e.target);
+    blockedUntil = 0;
+    drag = list && e.isPrimary && !e.button ? {list,id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+  }, true);
+  document.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id || drag.active) return;
+    const x = Math.abs(e.clientX-drag.x), y = Math.abs(e.clientY-drag.y);
+    if (Math.max(x,y)<9) return;
+    if (x < y*1.3) {drag=null;return}
+    drag.active = true;
+    drag.list.setPointerCapture(e.pointerId);
+  }, true);
+  document.addEventListener("pointercancel", () => {drag=null}, true);
+  document.addEventListener("pointerup", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const start = drag;
+    drag = null;
+    if (!start.active) return;
+    blockedUntil = performance.now()+400;
+    const dx = e.clientX-start.x;
+    if (Math.abs(dx)>=36) switchTab(start.list,dx);
+  }, true);
+  document.addEventListener("click", e => {
+    if (e.detail && performance.now()<blockedUntil && navbar(e.target)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  },true);
+  document.addEventListener("wheel", e => {
+    const list = navbar(e.target);
+    if (!list || e.ctrlKey || Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    if (!wheel || e.timeStamp-wheel.time>180) wheel={dx:0};
+    wheel.time=e.timeStamp;
+    wheel.dx-=e.deltaX*(e.deltaMode?16:1);
+    if (!wheel.used && Math.abs(wheel.dx)>=45) {
+      wheel.used=true;
+      switchTab(list,Math.sign(wheel.dx)*45);
+    }
+  },{passive:false});
 })();

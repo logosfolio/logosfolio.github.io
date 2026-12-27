@@ -214,3 +214,16 @@ test("the cover opens before navigation and only the matching reader reveals the
   assert.equal(mounted,null);
   assert.equal(input.opening,false);
 });
+
+test("back cover lifts from the left and closing reverses the complete timeline", () => {
+  const src=fs.readFileSync(__dirname+"/../reader.js","utf8");
+  const animate=Function("window","innerWidth","innerHeight",src+";return animateBinding")({},390,844);
+  const node=()=>({style:{},animate(frames,timing){this.frames=frames;this.timing=timing}});
+  const layer=node(),page=node(),lid=node();
+  animate(layer,page,lid,{left:12,top:48,width:320,height:458},true,true);
+  assert.equal(lid.style.transformOrigin,"right center");
+  assert.equal(lid.frames[1].transform,"rotateY(165deg)");
+  for (const part of [page,lid,layer]) assert.equal(part.timing.direction,"reverse");
+  assert.equal(page.timing.delay,0);
+  assert.equal(lid.timing.delay+lid.timing.duration,900);
+});

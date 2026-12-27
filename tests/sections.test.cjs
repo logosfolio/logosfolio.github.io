@@ -7,7 +7,7 @@ const app = fs.readFileSync(dir + fs.readdirSync(dir).find(n => /^entry-.*\.js$/
 
 test("Expo screens, GitHub Pages entry points and installed app agree", () => {
   const page = fs.readFileSync(root + "folio.html", "utf8");
-  for (const route of ["atlas", "folio", "logos", "persona"]) {
+  for (const route of ["atlas", "folio", "logos"]) {
     assert.ok(app.includes("./(tabs)/" + route + ".tsx"));
     assert.ok(app.includes('name:"' + route + '",options:{title:"' +
       route[0].toUpperCase() + route.slice(1) + '"'));
@@ -73,4 +73,74 @@ test("Folio skips opened titles, advances to the next unread work and wraps", ()
   positions.a = {};
   assert.deepEqual(unstarted(picks,positions),{date:"day",slugs:[],index:0});
   assert.equal(picks.slugs.length,4);
+});
+
+test("navbar swipes cycle through Folio, Atlas and Logos once per gesture", () => {
+  const source = fs.readFileSync(root+"goals.js","utf8");
+  const handlers = {};
+  Function("document","matchMedia",source.slice(source.indexOf("// Keep navbar gestures")))(
+    {addEventListener:(name,fn)=>handlers[name]=fn},()=>({matches:true}));
+  let current = 0;
+  const tabs = [0,1,2].map(i=>({
+    getAttribute:()=>String(current===i),click:()=>current=i
+  }));
+  const list = {textContent:"Folio Atlas Logos",clientWidth:400,
+    querySelectorAll:()=>tabs,setPointerCapture(){}};
+  const target = {closest:()=>list};
+  const swipe = dx => {
+    const e = {target, isPrimary:true, button:0, pointerId:1, clientX:200, clientY:10};
+    handlers.pointerdown(e);
+    handlers.pointermove({...e,clientX:200+dx});
+    handlers.pointerup({...e,clientX:200+dx});
+    return current;
+  };
+  assert.deepEqual([-80,-80,-80,-80,80,190,-190].map(swipe),[1,2,0,1,0,2,0]);
+  for(let i=0;i<10;i++) handlers.wheel({target,deltaX:60,deltaY:2,timeStamp:i*30,preventDefault(){}});
+  assert.equal(current,1);
+});
+
+test("Logos keeps its sort choices behind a filter toggle", () => {
+  const start = app.indexOf("function PassageHeader(");
+  const factory = Function("s","x","n","f",app.slice(start,app.indexOf("function p(e)",start))+";return PassageHeader");
+  let expanded=false;
+  const header = factory({createElement:(tag,props,...children)=>({tag,props,children}),
+    useState:()=>[expanded,value=>expanded=value]}, {styles:{},Action:"button"},{},["Latest"]);
+  const render = ()=>header({sort:"Latest",options:"choices"});
+  const tree=render();
+  assert.equal(tree.children[1],false);
+  const button=tree.children[0].children[1].children[0].children[1];
+  assert.equal(button.children[0],"Filters");
+  button.props.onPress();
+  assert.equal(render().children[1].children[0],"choices");
+});
+
+test("Logos groups notes by work and offers stars for every finished work", () => {
+  const end = app.indexOf("},1335,");
+  const source = app.slice(app.lastIndexOf("__d(",end),app.indexOf("]);",end)+3);
+  const journal = {days:{today:{words:100}},positions:{a:{finished:true},b:{finished:false},c:{finished:true}},
+    notes:["a","a","b"].map((slug,id)=>({slug,id,updated:id,text:"Saved"}))};
+  let ratings=false;
+  const react={createElement:(tag,props,...children)=>({tag,props,children}),
+    useRef:()=>({}),useState:v=>[v===false?ratings:v,()=>{}],useEffect:()=>{}};
+  const modules={3:react,779:{styles:{}},475:{useRouter:()=>({})},781:{useShelf:()=>({journal})},
+    784:{languages:{},loadWork:slug=>({slug,englishTitle:slug})},1334:{fold:s=>s.toLowerCase()},
+    988:{canRate:pos=>pos?.finished},1308:{WorkCover:"cover"},1337:{RatingPicker:"stars"}};
+  const screen={};
+  Function("__d","innerWidth",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),390);
+  function rows(){
+    const tree=screen.default();
+    return tree.children[0].children.at(-1).map(article=>{
+      const content=article.children[1].children;
+      return [article.props.key,!!content[2],content[3].length];
+    });
+  }
+  assert.deepEqual(rows(),[["b",false,1],["a",true,2]]);
+  ratings=true;
+  assert.deepEqual(rows(),[["a",true,2],["c",true,0]]);
+});
+
+test("Atlas no longer offers theme or new arrival filters",()=>{
+  assert.doesNotMatch(app,/\["theme","Theme"|New additions/);
+  assert.match(app,/name:"persona",options:\{href:null\}/);
+  assert.match(app,/Redirect,\{href:"\/logos"\}/);
 });
