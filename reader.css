@@ -50,6 +50,12 @@ body,
   visibility: visible;
   pointer-events: auto;
 }
+/* Justify the reading text while keeping the final line of each paragraph natural. */
+.logos-sheet p {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: auto;
+}
 .logos-book[data-turn] .logos-sheet {
   will-change: clip-path;
   pointer-events: none;
