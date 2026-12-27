@@ -761,6 +761,28 @@ window.logosGoals = (() => {
       e.stopImmediatePropagation();
     }
   },true);
+  document.addEventListener("click", e => {
+    if (!e.detail || e.defaultPrevented ||
+        !matchMedia("(min-width: 768px) and (pointer: fine) and (hover: hover)").matches ||
+        !/^\/(?:atlas|folio|logos|persona)?\/?$/.test(location.pathname) ||
+        e.target.closest?.("a, button, input, select, textarea, [role='button'], [role='tab'], dialog")) return;
+    const list = [...document.querySelectorAll('[role="tablist"]')]
+      .find(el=>/Atlas/.test(el.textContent) && /Folio/.test(el.textContent));
+    const selected = list?.querySelector('[role="tab"][aria-selected="true"]');
+    if (!selected) return;
+    const name = selected.textContent;
+    const section = /Atlas/.test(name) ? "atlas" : /Folio/.test(name) ? "folio" : "logos";
+    const selector = section === "logos" ? ".persona.journal > header" : "."+section+"-banner";
+    const header = document.querySelector(selector);
+    const rect = header?.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const contentWidth = section === "logos" ? Math.min(740,width)-72
+      : section === "folio" ? Math.min(1192,width)-72 : Math.min(1120,width-72);
+    const left = rect?.width > 0 ? rect.left : (width-contentWidth)/2;
+    const right = rect?.width > 0 ? rect.right : (width+contentWidth)/2;
+    if (e.clientX < left) switchTab(list,45);
+    else if (e.clientX > right) switchTab(list,-45);
+  });
   document.addEventListener("wheel", e => {
     const list = navbar(e.target);
     if (!list || e.ctrlKey || Math.abs(e.deltaX)<=Math.abs(e.deltaY)) return;

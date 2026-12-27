@@ -9,18 +9,52 @@ window.logosLibrary = (() => {
     );
   }
   function heading(React, count) {
-    if (!rank.size) return count;
+    return count;
+  }
+
+  function timeSlider(React, selected, change) {
     const h = React.createElement;
-    return h(
-      "details",
-      { className: "logos-rank" },
-      h("summary", null, count, h("span", null, "By popularity")),
-      h(
-        "p",
-        null,
-        "Ranked by Open Library editions, readership and ratings, plus Wikipedia views. Related works count less when a title has no listing.",
-      ),
-    );
+    const value = Math.min(61, Math.max(1, ...[selected].flat().map(Number).filter(Boolean), selected ? 1 : 61));
+    const label = value === 61 ? "60+ min" : "Up to " + value + " min";
+    return h("label", {className:"time-slider"},
+      h("span", null, label),
+      h("input", {type:"range", min:1, max:61, step:1, value,
+        "aria-label":"Maximum reading time", "aria-valuetext":label,
+        onChange:event=>change(Number(event.target.value))}));
+  }
+
+  function yearSlider(React, filters, setFilters, works) {
+    const h = React.createElement;
+    const min = Math.min(...works.map(work=>work.year));
+    const max = Math.max(...works.map(work=>work.yearEnd ?? work.year));
+    const clamp = value=>Math.max(min, Math.min(max, value));
+    const read = (field, era, fallback)=>filters[field]
+      ? clamp(Number(filters[field]) * (filters[era] === "BCE" ? -1 : 1)) : fallback;
+    const low = read("yearMin","fromEra",min);
+    const high = read("yearMax","throughEra",max);
+    const label = year=>Math.abs(year || 1) + (year < 0 ? " BCE" : " CE");
+    function change(lower, year) {
+      const value = lower ? Math.min(year, high) : Math.max(year, low);
+      const field = lower ? "yearMin" : "yearMax";
+      const era = lower ? "fromEra" : "throughEra";
+      const atEdge = lower ? value === min : value === max;
+      setFilters(previous=>({...previous, [field]:atEdge ? "" : String(Math.abs(value || 1)),
+        [era]:!atEdge && value < 0 ? "BCE" : ""}));
+    }
+    const percent = year=>(year-min)/(max-min)*100 + "%";
+    return h("div", {className:"year-slider"},
+      h("span", null, label(low), " – ", label(high)),
+      h("div", {className:"year-track", style:{"--year-start":percent(low),"--year-end":percent(high)},
+        onPointerDown:event=>{
+          if (event.target !== event.currentTarget) return;
+          const rect=event.currentTarget.getBoundingClientRect();
+          const value=clamp(Math.round(min+(event.clientX-rect.left)/rect.width*(max-min)));
+          change(Math.abs(value-low)<=Math.abs(value-high), value);
+        }},
+        [true,false].map(lower=>h("input", {key:String(lower), type:"range", min, max, step:1,
+          value:lower ? low : high, "aria-label":lower ? "Earliest year" : "Latest year",
+          "aria-valuetext":label(lower ? low : high),
+          onChange:event=>change(lower, Number(event.target.value))}))));
   }
   // The flag follows the catalog country. The translation badge represents
   // English regardless of the translator's nationality.
@@ -221,5 +255,5 @@ window.logosLibrary = (() => {
     };
   }
 
-  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField };
+  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField, timeSlider, yearSlider };
 })();
