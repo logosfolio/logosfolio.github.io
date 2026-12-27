@@ -34,7 +34,11 @@ window.createLogosReader = function createLogosReader(React, WorkCover) {
       const fallback = el.querySelector(".reader-cover");
       revealFolioPage(el, props.slug);
       return () => {
-        if (motion.matches || !el.animate) return;
+        const done = props.afterClose?.current;
+        if (motion.matches || !el.animate) {
+          if (done) requestAnimationFrame(done);
+          return;
+        }
         // A direct reader link has no source card. Close to a centered copy.
         const width = fallback.offsetWidth;
         const rect = source?.rect ?? {
@@ -46,7 +50,7 @@ window.createLogosReader = function createLogosReader(React, WorkCover) {
         const lid = (source?.lid ?? fallback).cloneNode(true);
         requestAnimationFrame(() => {
           if (!el.isConnected && !document.querySelector(".logos-book"))
-            closeBook(lid, rect, source?.fromBack);
+            closeBook(lid, rect, source?.fromBack, done);
         });
       };
     }, [props.slug]);
@@ -57,7 +61,11 @@ window.createLogosReader = function createLogosReader(React, WorkCover) {
       const el = book.current;
       const turn = state.current;
       turn.distance = distance;
-      if (motion.matches) return;
+      if (
+        motion.matches ||
+        (direction === 1 && latest.current.page === latest.current.count - 1)
+      )
+        return;
       const forward = direction === 1;
       const exposed = forward ? distance : 1 - distance;
       el.dataset.turn = forward ? "next" : "previous";
@@ -89,6 +97,12 @@ window.createLogosReader = function createLogosReader(React, WorkCover) {
 
     function settle(direction, commit, speed = 0) {
       const turn = state.current;
+      // At the end the cover closes instead of turning onto a blank sheet.
+      if (direction === 1 && latest.current.page === latest.current.count - 1) {
+        reset();
+        if (commit && allowed(1)) latest.current.onForward();
+        return;
+      }
       const start = turn.distance;
       const target = commit ? 1 : 0;
       const duration = Math.max(
@@ -231,6 +245,9 @@ window.createLogosReader = function createLogosReader(React, WorkCover) {
           "aria-hidden": hidden || undefined,
         },
         content,
+        props.footer(
+          page + (face === "next" ? 1 : face === "previous" ? -1 : 0),
+        ),
       );
     }
     return h(
@@ -328,12 +345,13 @@ function openFolioBook(element, slug, navigate, input = {}) {
   };
 }
 
-function closeBook(lid, rect, fromBack) {
+function closeBook(lid, rect, fromBack, done) {
   const layer = document.createElement("div");
   layer.className = "folio-opening closing";
   // Leave the restored tab bar outside the full-screen paper layer.
   const nav = [...document.querySelectorAll('[role="tablist"]')].find(
-    list => list.textContent.includes("Folio") && list.getBoundingClientRect().height
+    (list) =>
+      list.textContent.includes("Folio") && list.getBoundingClientRect().height,
   );
   if (nav) {
     const top = nav.getBoundingClientRect().top;
@@ -355,7 +373,10 @@ function closeBook(lid, rect, fromBack) {
     duration: 180,
     fill: "forwards",
   });
-  fade.onfinish = fade.oncancel = () => layer.remove();
+  fade.onfinish = fade.oncancel = () => {
+    layer.remove();
+    done?.();
+  };
 }
 
 function animateBinding(layer, page, lid, rect, fromBack, closing) {
@@ -585,4 +606,46 @@ window.createFolioBook = function (React) {
       ),
     );
   };
+};
+
+// Lives above the tab screens so the prompt survives the reader being popped.
+window.ReaderRating = function ReaderRating({ React, work, rate, close }) {
+  const h = React.createElement;
+  const ref = React.useRef(null);
+  React.useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+  return h(
+    "dialog",
+    {
+      ref,
+      className: "reader-rating",
+      "aria-labelledby": "rate-heading",
+      onCancel: close,
+    },
+    h("h2", { id: "rate-heading" }, "How would you rate this work?"),
+    h("p", null, work.englishTitle),
+    h(
+      "div",
+      null,
+      [1, 2, 3, 4, 5].map((n) =>
+        h(
+          "button",
+          {
+            type: "button",
+            key: n,
+            "aria-label": n + " out of 5 stars",
+            onClick: () => {
+              rate(n);
+              close();
+            },
+          },
+          "★",
+        ),
+      ),
+    ),
+    h("button", { type: "button", onClick: close }, "Not now"),
+  );
 };

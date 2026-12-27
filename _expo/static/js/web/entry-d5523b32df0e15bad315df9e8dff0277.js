@@ -862,7 +862,7 @@ __d(function(g, require, i, a, module, exports, deps) {
               h(Inline,{onPress:()=>router.push(folioFilters?"/logos":"/atlas")},folioFilters?"Go to Logos": "Browse Atlas")))));
   };
 },780,[1525,3,242,188,267,109,1519,475,781,784,988,783,989,1331,779,2]);
-__d(function(g,r,i,_a,m,_e,d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),_e.useShelf=function(){const e=(0,t.useContext)(y);if(!e)throw Error("Missing reading journal");return e},_e.ShelfProvider=function({children:e}){const[award,setAward]=t.useState(null),[k,p]=(0,t.useState)(()=>(0,h.localDay)()),[j,x]=(0,t.useState)(),[J,S]=(0,t.useState)(""),[C,w]=(0,t.useState)(0),E=(0,t.useRef)(void 0),P=(0,t.useRef)([]),T=(0,t.useCallback)(e=>{if(!E.current)return;P.current.push(e);const t=()=>S("Changes could not be saved. Check available storage.");try{const e=(0,o.currentWebJournal)(),n=void 0===e?E.current:(0,h.decodeJournal)(e),u=P.current.slice(),c=u.reduce((e,t)=>t(e),n);E.current=c,x(c);const day=h.localDay();if(window.logosGoals.newlyEarned(n,c,day))setAward(day);const s=()=>(0,o.writeJournal)(JSON.stringify(c));void 0!==e?b=s().then(()=>{P.current=P.current.filter(e=>!u.includes(e)),S("")}).catch(t):(P.current=[],b=b.then(s).then(()=>S("")).catch(t))}catch{t()}},[]);(0,t.useEffect)(()=>(0,o.observeWebJournal)(()=>{if(!P.current.length)try{const e=(0,o.currentWebJournal)();if(void 0===e)return;E.current=(0,h.decodeJournal)(e),x(E.current)}catch{S("Unable to read the latest saved data. The original was kept.")}}),[]),(0,t.useEffect)(()=>{let e=!0;return b.then(()=>(0,o.readJournal)()).then(t=>{if(!e)return;const n=(0,h.decodeJournal)(t);E.current=n,x(n)}).catch(()=>{e&&S("Unable to load reading data. Your saved copy has been kept.")}),()=>{e=!1}},[C]),(0,t.useEffect)(()=>{let e;const t=()=>{clearTimeout(e);const n=new Date;p((0,h.localDay)(n));const u=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);e=setTimeout(t,Math.min(6e4,u.getTime()-n.getTime()+50))};t();const n=u.default.addEventListener("change",t);return()=>{n.remove(),clearTimeout(e)}},[]);const W=!!j;return(0,t.useEffect)(()=>{let e=!0;const t=E.current?.picks,n=(0,f.loadWorks)(),u=t?.date===k;if(!(!W||u&&t.slugs.length===n.length&&t.slugs.every(e=>(0,f.loadWork)(e))))return(0,o.recentlyOpenedSlugs)(8).catch(()=>[]).then(c=>{if(!e)return;const s=u?t.slugs.filter(e=>(0,f.loadWork)(e)):[],a=u?[]:t?.slugs.slice(0,4)??[],o=(0,l.dailyPicks)(n,1,k,c,a),h=[...new Set([...s,...o.map(e=>e.slug)])];T(e=>({...e,picks:{date:k,slugs:h,current:u?t.current??t.slugs[t.index??0]:void 0}}))}),()=>{e=!1}},[k,W,T]),(0,v.jsxs)(a.default,{style:{flex:1,backgroundColor:"#faf6ec",justifyContent:"center"},children:[!!J&&(0,v.jsx)(c.default,{accessibilityRole:"button",onPress:()=>{j?T(e=>e):w(e=>e+1)},style:{padding:16,backgroundColor:"#ffe1c1"},children:(0,v.jsxs)(s.default,{children:[J," Retry"]})}),j?(0,v.jsxs)(y.Provider,{value:{journal:j,day:k,update:T},children:[e,award===k&&j.days[k]&&(0,v.jsx)(Reward,{journal:j,day:k,close:()=>setAward(null)})]}):!J&&(0,v.jsx)(n.default,{})]})};var t=r(d[0]),n=e(r(d[1])),u=e(r(d[2])),c=e(r(d[3])),s=e(r(d[4])),a=e(r(d[5])),o=r(d[6]),l=r(d[7]),f=r(d[8]),h=r(d[9]),v=r(d[10]);const y=(0,t.createContext)(null),Reward=window.logosGoals.createReward(t,h,f);let b=Promise.resolve()},781,[3,227,213,242,188,109,782,783,784,988,2]);
+__d(function(g,r,i,_a,m,_e,d){"use strict";function e(e){return e&&e.__esModule?e:{default:e}}Object.defineProperty(_e,'__esModule',{value:!0}),_e.useShelf=function(){const e=(0,t.useContext)(y);if(!e)throw Error("Missing reading journal");return e},_e.ShelfProvider=function({children:e}){const[rating,askRating]=t.useState(null),[award,setAward]=t.useState(null),[k,p]=(0,t.useState)(()=>(0,h.localDay)()),[j,x]=(0,t.useState)(),[J,S]=(0,t.useState)(""),[C,w]=(0,t.useState)(0),E=(0,t.useRef)(void 0),P=(0,t.useRef)([]),T=(0,t.useCallback)(e=>{if(!E.current)return;P.current.push(e);const t=()=>S("Changes could not be saved. Check available storage.");try{const e=(0,o.currentWebJournal)(),n=void 0===e?E.current:(0,h.decodeJournal)(e),u=P.current.slice(),c=u.reduce((e,t)=>t(e),n);E.current=c,x(c);const day=h.localDay();if(window.logosGoals.newlyEarned(n,c,day))setAward(day);const s=()=>(0,o.writeJournal)(JSON.stringify(c));void 0!==e?b=s().then(()=>{P.current=P.current.filter(e=>!u.includes(e)),S("")}).catch(t):(P.current=[],b=b.then(s).then(()=>S("")).catch(t))}catch{t()}},[]);(0,t.useEffect)(()=>(0,o.observeWebJournal)(()=>{if(!P.current.length)try{const e=(0,o.currentWebJournal)();if(void 0===e)return;E.current=(0,h.decodeJournal)(e),x(E.current)}catch{S("Unable to read the latest saved data. The original was kept.")}}),[]),(0,t.useEffect)(()=>{let e=!0;return b.then(()=>(0,o.readJournal)()).then(t=>{if(!e)return;const n=(0,h.decodeJournal)(t);E.current=n,x(n)}).catch(()=>{e&&S("Unable to load reading data. Your saved copy has been kept.")}),()=>{e=!1}},[C]),(0,t.useEffect)(()=>{let e;const t=()=>{clearTimeout(e);const n=new Date;p((0,h.localDay)(n));const u=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);e=setTimeout(t,Math.min(6e4,u.getTime()-n.getTime()+50))};t();const n=u.default.addEventListener("change",t);return()=>{n.remove(),clearTimeout(e)}},[]);const W=!!j;return(0,t.useEffect)(()=>{let e=!0;const t=E.current?.picks,n=(0,f.loadWorks)(),u=t?.date===k;if(!(!W||u&&t.slugs.length===n.length&&t.slugs.every(e=>(0,f.loadWork)(e))))return(0,o.recentlyOpenedSlugs)(8).catch(()=>[]).then(c=>{if(!e)return;const s=u?t.slugs.filter(e=>(0,f.loadWork)(e)):[],a=u?[]:t?.slugs.slice(0,4)??[],o=(0,l.dailyPicks)(n,1,k,c,a),h=[...new Set([...s,...o.map(e=>e.slug)])];T(e=>({...e,picks:{date:k,slugs:h,current:u?t.current??t.slugs[t.index??0]:void 0}}))}),()=>{e=!1}},[k,W,T]),(0,v.jsxs)(a.default,{style:{flex:1,backgroundColor:"#faf6ec",justifyContent:"center"},children:[!!J&&(0,v.jsx)(c.default,{accessibilityRole:"button",onPress:()=>{j?T(e=>e):w(e=>e+1)},style:{padding:16,backgroundColor:"#ffe1c1"},children:(0,v.jsxs)(s.default,{children:[J," Retry"]})}),j?(0,v.jsxs)(y.Provider,{value:{journal:j,day:k,update:T,askRating},children:[e,rating&&award!==k&&h.canRate(j.positions[rating.slug])&&t.createElement(window.ReaderRating,{React:t,work:rating,close:()=>askRating(null),rate:value=>T(state=>h.setRating(state,rating.slug,value))}),award===k&&j.days[k]&&(0,v.jsx)(Reward,{journal:j,day:k,close:()=>setAward(null)})]}):!J&&(0,v.jsx)(n.default,{})]})};var t=r(d[0]),n=e(r(d[1])),u=e(r(d[2])),c=e(r(d[3])),s=e(r(d[4])),a=e(r(d[5])),o=r(d[6]),l=r(d[7]),f=r(d[8]),h=r(d[9]),v=r(d[10]);const y=(0,t.createContext)(null),Reward=window.logosGoals.createReward(t,h,f);let b=Promise.resolve()},781,[3,227,213,242,188,109,782,783,784,988,2]);
 __d(function(g,r,i,_a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),e.readJournal=async function(){return a(),"undefined"==typeof localStorage?null:localStorage.getItem(t)},e.writeJournal=async function(o){a(),localStorage.setItem(t,o)},e.recordOpen=async function(t){a();const n=l(o,[]);localStorage.setItem(o,JSON.stringify([t,...n.filter(o=>o!==t)]))},e.recentlyOpenedSlugs=async function(t=10){return a(),l(o,[]).slice(0,t)},e.currentWebJournal=function(){return"undefined"==typeof localStorage?void 0:(a(),localStorage.getItem(t))},e.observeWebJournal=function(o){if("undefined"==typeof window)return;const n=n=>{n.key!==t&&null!==n.key||o()};return window.addEventListener("storage",n),()=>window.removeEventListener("storage",n)};const t="logos.web.reader.journal",o="logos.web.reader.activity",n="logos.web.reader.initialized";function l(t,o){const n=localStorage.getItem(t);return null===n?o:JSON.parse(n)}function a(){if("undefined"==typeof localStorage||localStorage.getItem(n))return;const a=l("logos.web.users",[]),s=localStorage.getItem("logos.session.username"),c=a.find(t=>t.username===s)??a[0];if(c){const n=localStorage.getItem("logos.web.journal."+c.id);null!==n&&null===localStorage.getItem(t)&&localStorage.setItem(t,n);const a=l("logos.web.activity",[]).filter(t=>t.userId===c.id).sort((t,o)=>o.openedAt-t.openedAt);null===localStorage.getItem(o)&&localStorage.setItem(o,JSON.stringify([...new Set(a.map(t=>t.workSlug))]))}localStorage.setItem(n,"1")}},782,[]);
 __d(function(g,r,_i,_a,m,e,d){"use strict";function n(n){let t=2166136261;for(let s=0;s<n.length;s++)t=Math.imul(t^n.charCodeAt(s),16777619);return t=Math.imul(t^t>>>16,73244475),(t^t>>>16)>>>0}Object.defineProperty(e,'__esModule',{value:!0}),e.dailyPicks=function(t,s,o,u,l,a=t.length){const c=n=>2*Number(u.includes(n))+Number(l.includes(n)),i=t=>n([o,s,t.slug].join("/")),h=[...t].sort((n,t)=>c(n.slug)-c(t.slug)||i(n)-i(t)),f=[],M=new Set;for(;h.length&&f.length<a;){const n=h.findIndex(n=>c(n.slug)===c(h[0].slug)&&!M.has(n.language));n<0&&M.clear();const[t]=h.splice(n<0?0:n,1);M.add(t.language),f.push(t)}return f},e.personalize=function(t,s,o){const u=new Map(t.map(n=>[n.slug,n])),l=new Map,a=new Map,c=new Map,i=new Map;for(const[x,b]of o){const _=u.get(x);if(!_||!b||3===b)continue;const j=b-3;function S(n,t){n.set(t,(n.get(t)??0)+j)}S(l,_.authorSlug);for(const v of _.themes)S(a,v);S(c,_.kind),S(i,_.language)}const h=(n,t)=>{const s=n.get(t)??0;return Math.sign(s)*Math.log2(1+Math.abs(s))},f=s.slugs.flatMap(n=>{const t=u.get(n);if(!t||o.has(n))return[];const s=4*h(l,t.authorSlug)+3*t.themes.reduce((n,t)=>n+h(a,t),0)+1.5*h(c,t.kind)+.5*h(i,t.language);return[{work:t,score:s}]});f.sort((n,t)=>t.score-n.score);const M=[],p=n(s.date+"/"+s.slugs.join("/"));for(;f.length;){const y=M.length%2==1?Math.floor(n(p+"/"+M.length)/4294967296*f.length):0,[{work:z}]=f.splice(y,1);M.push(z.slug)}const w=s.current??(o.size?void 0:s.slugs[s.index??0]),k=w?Math.max(0,M.indexOf(w)):0;return{date:s.date,slugs:M,index:k}}},783,[]);
 __d(function(g,r,i,_a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"languages",{enumerable:!0,get:function(){return u}}),Object.defineProperty(_e,"loadAuthors",{enumerable:!0,get:function(){return s}}),Object.defineProperty(_e,"loadWorks",{enumerable:!0,get:function(){return l}}),Object.defineProperty(_e,"loadAuthor",{enumerable:!0,get:function(){return f}}),Object.defineProperty(_e,"loadWork",{enumerable:!0,get:function(){return c}}),Object.defineProperty(_e,"loadWorksByAuthor",{enumerable:!0,get:function(){return b}}),_e.loadBook=function(e){return Object.hasOwn(o.editions,e)?o.editions[e]():void 0},_e.searchTexts=function(){return r(d[2])};var e,t=r(d[0]),n=(e=t)&&e.__esModule?e:{default:e},o=r(d[1]);const u={de:"German",ru:"Russian",en:"English",fr:"French",es:"Spanish",la:"Latin",it:"Italian"},a=n.default,s=()=>a.authors,l=()=>a.works,f=e=>a.authors.find(t=>t.slug===e),c=e=>a.works.find(t=>t.slug===e),b=e=>a.works.filter(t=>t.authorSlug===e)},784,[785,786,987]);
@@ -1558,7 +1558,7 @@ __d(function(g, require, i, a, module, exports, deps) {
     const cover = translated ? window.logosLibrary.englishCover(work) : work;
     const onlyOriginal = allowed && !allowed.translation;
     const edition = translated ? "translation" : onlyOriginal ? "original" : undefined;
-    const open = () => router.push({pathname:"/read/[slug]",params:{slug:work.slug,...(edition && {edition})}});
+    const open = () => router.push({pathname:"/read/[slug]",params:{slug:work.slug,from:feature?"folio":"atlas",...(edition && {edition})}});
     const minutes = translated ? (work.translationMinutes??work.readingMinutes)+" min" : work.readingMinutes + (!onlyOriginal && work.translationMinutes && work.translationMinutes!==work.readingMinutes
       ? " / "+work.translationMinutes : "") + " min";
     const action = position?.finished ? "Read again" : position ? "Continue" : "Read";
@@ -1666,7 +1666,7 @@ function p(e){
       date,el("button",{type:"button","aria-label":"Remove passage",title:"Remove passage",
         onClick:()=>setConfirm(true)},"×")),
     available ? el("button",{type:"button",className:"passage-text",title:"Open passage",
-      onClick:()=>router.push({pathname:"/read/[slug]",params:{slug:note.slug,note:note.id}})},note.text)
+      onClick:()=>router.push({pathname:"/read/[slug]",params:{slug:note.slug,note:note.id,from:"logos"}})},note.text)
       : el("div",null,el("p",{className:"passage-text"},note.text),work?"Edition changed.":"Work removed."),
     confirm ? el("div",{role:"alert"},"Remove this passage and its annotation?",
       el(n.default,{style:x.styles.row},el(x.Action,{onPress:onRemove},"Confirm removal"),
@@ -1720,7 +1720,7 @@ function j(){
   function row({slug,work,title,author,notes}){
     return el("article",{key:slug,className:"journal-work"},
       work && el("button",{type:"button",className:"journal-cover","aria-label":"Read "+title,
-        onClick:event=>window.openFolioBook(event.currentTarget,slug,()=>router.push({pathname:"/read/[slug]",params:{slug}}))},
+        onClick:event=>window.openFolioBook(event.currentTarget,slug,()=>router.push({pathname:"/read/[slug]",params:{slug,from:"logos"}}))},
         el(WorkCover,{work,width:coverWidth})),
       el("div",{className:"journal-content",style:work?undefined:{gridColumn:"1/-1"}},
         el("h2",null,title),el("span",null,author),
@@ -1991,7 +1991,10 @@ __d(
       );
     }
     function L({ work: e, book: t, note: R, edition }) {
-      const { journal: C, update: T } = (0, S.useShelf)(),
+      const { journal: C, update: T, askRating } = (0, S.useShelf)(),
+        {from} = x.useLocalSearchParams(),
+        section = from==="atlas"?"Atlas":from==="logos"?"Logos":"Folio",
+        afterClose = l.useRef(null),
         L = (0, x.useRouter)(),
         { width: W, height: I, fontScale: N } = (0, g.default)(),
         Y = "#000",
@@ -2069,6 +2072,21 @@ __d(
               "No reliable match here. Select a nearby sentence to switch languages.",
             );
       }
+      function exitReader() {
+        if (L.canGoBack()) L.back();
+        else L.replace("/"+section.toLowerCase());
+      }
+      function sectionIcon(color) {
+        return section==="Logos"
+          ? l.createElement(r(d[25]).LaurelIcon,{size:24,color})
+          : l.createElement(p.MaterialCommunityIcons,{name:section==="Atlas"?"pillar":"script-outline",size:24,color});
+      }
+      l.useEffect(()=>{
+        if(re && K?.finished && !afterClose.current){
+          afterClose.current=()=>askRating(e);
+          exitReader();
+        }
+      },[re,K?.finished]);
       function Ce() {
         re ||
           X ||
@@ -2112,6 +2130,9 @@ __d(
           (0, F.jsx)(x.Stack.Screen, {
             options: {
               title: je,
+              headerBackVisible:false,
+              headerLeft:()=>l.createElement("button",{type:"button",className:"reader-return",
+                "aria-label":"Return to "+section,title:"Return to "+section,onClick:exitReader},sectionIcon(k.paper)),
               headerTitle: () =>
                 (0, F.jsx)(u.default, {
                   numberOfLines: 1,
@@ -2144,7 +2165,23 @@ __d(
             width: W,
             background: E,
             enabled: Te,
-            canForward: Te && !!xe && !de,
+            canForward: Te && !de,
+            afterClose,
+            footer: (index) => {
+              const h=l.createElement, current=index===pe, last=index===ye.length-1;
+              const more=current && de;
+              if(current && re && !K?.finished)
+                return h("footer",{className:"page-controls"},
+                  h("span",null,"Some pages are still unread."),
+                  h("button",{onClick:()=>ze(q,ve?ve[q][0]:t[q][0].id)},"First unread page"));
+              return h("footer",{className:"page-controls"},
+                current && le && h("small",{role:"status"},le),
+                h("button",{type:"button",disabled:index===0,onClick:Le,"aria-label":"Previous page"},"←"),
+                h("span",{"aria-label":"Page "+(index+1)+" of "+ye.length},index+1," / ",ye.length),
+                h("button",{type:"button",onClick:Be,
+                  "aria-label":more?"More text":last?"Finish reading and return to "+section:"Next page"},
+                  more?"↓":last?sectionIcon(Y):"→"));
+            },
             canBackward: Te && pe > 0,
             onForward: Ce,
             onBackward: function () {
@@ -2215,150 +2252,6 @@ __d(
               Se,
             ),
           }),
-          (0, F.jsx)(f.default, {
-            style: {
-              alignSelf: "center",
-              width: "100%",
-              maxWidth: 744,
-
-              paddingHorizontal: 18,
-              paddingVertical: 7,
-            },
-            children: re
-              ? (0, F.jsxs)(f.default, {
-                  style: { gap: 6 },
-                  children: [
-                    (0, F.jsx)(u.default, {
-                      accessibilityLiveRegion: "polite",
-                      style: { fontFamily: k.serif, color: Y, fontSize: 18 },
-                      children: K?.finished
-                        ? "Reading complete."
-                        : "Some pages are still unread.",
-                    }),
-                    K?.finished &&
-                      (0, F.jsx)(P.RatingPicker, { work: e, color: _ }),
-                    (0, F.jsxs)(f.default, {
-                      style: [
-                        k.styles.row,
-                        { justifyContent: "space-between" },
-                      ],
-                      children: [
-                        !K?.finished && (0, F.jsx)(o.default, {
-                          accessibilityRole: "button",
-                          style: { paddingVertical: 12 },
-                          onPress: () => ze(q, ve ? ve[q][0] : t[q][0].id),
-                          children: (0, F.jsx)(u.default, {
-                            style: {
-                              fontFamily: k.serif,
-                              color: _,
-                              fontSize: 17,
-                            },
-                            children: "First unread page",
-                          }),
-                        }),
-                        (0, F.jsx)(o.default, {
-                          accessibilityRole: "button",
-                          style: { paddingVertical: 12 },
-                          onPress: () => L.replace("/folio"),
-                          children: (0, F.jsx)(u.default, {
-                            style: {
-                              fontFamily: k.serif,
-                              color: _,
-                              fontSize: 17,
-                            },
-                            children: "Folio \u2192",
-                          }),
-                        }),
-                      ],
-                    }),
-                  ],
-                })
-              : (0, F.jsxs)(F.Fragment, {
-                  children: [
-                    (0, F.jsx)(u.default, {
-                      accessibilityLiveRegion: "polite",
-                      style: {
-                        fontFamily: k.serif,
-                        color: _,
-                        fontSize: 14,
-                        textAlign: "center",
-                      },
-                      children:
-                        le ||
-                        (e.translator
-                          ? "Select a sentence to compare or save it."
-                          : "Select a sentence to save it."),
-                    }),
-                    (0, F.jsxs)(f.default, {
-                      style: [
-                        k.styles.row,
-                        { justifyContent: "space-between" },
-                      ],
-                      children: [
-                        (0, F.jsx)(o.default, {
-                          accessibilityRole: "button",
-                          accessibilityLabel: "Previous page",
-                          accessibilityState: { disabled: !pe },
-                          disabled: !pe,
-                          onPress: Le,
-                          style: ({ pressed: e }) => ({
-                            width: 48,
-                            height: 44,
-                            alignItems: "center",
-                            justifyContent: "center",
-                            opacity: pe ? (e ? 0.6 : 1) : 0.4,
-                          }),
-                          children: (0, F.jsx)(p.MaterialCommunityIcons, {
-                            name: "arrow-left",
-                            size: 24,
-                            color: Y,
-                          }),
-                        }),
-                        (0, F.jsxs)(u.default, {
-                          accessibilityLabel:
-                            "Page " + (pe + 1) + " of " + ye.length,
-                          style: {
-                            fontFamily: k.serif,
-                            fontSize: 15,
-                            color: _,
-                          },
-                          children: [pe + 1, " / ", ye.length],
-                        }),
-                        (0, F.jsx)(o.default, {
-                          accessibilityRole: "button",
-                          accessibilityLabel: de
-                            ? "More text"
-                            : xe
-                              ? "Next page"
-                              : "Finish reading",
-                          onPress: Be,
-                          style: {
-                            minHeight: 44,
-                            minWidth: 48,
-                            justifyContent: "center",
-                            alignItems: "center",
-                          },
-                          children:
-                            xe && !de
-                              ? (0, F.jsx)(p.MaterialCommunityIcons, {
-                                  name: "arrow-right",
-                                  size: 24,
-                                  color: Y,
-                                })
-                              : (0, F.jsx)(u.default, {
-                                  style: {
-                                    fontFamily: k.serif,
-                                    fontSize: 17,
-                                    color: Y,
-                                  },
-                                  children: de ? "More \u2193" : "Finish",
-                                }),
-                        }),
-                      ],
-                    }),
-                  ],
-                }),
-          }),
           se &&
             (0, F.jsx)(z.Panel, {
               title: "Edition details",
@@ -2388,7 +2281,7 @@ __d(
   1474,
   [
     1525, 1305, 1475, 3, 104, 242, 133, 188, 109, 265, 267, 1519, 1559, 475,
-    784, 782, 781, 988, 1476, 779, 1477, 1478, 1337, 1481, 2,
+    784, 782, 781, 988, 1476, 779, 1477, 1478, 1337, 1481, 2, 1332,
   ],
 );
 

@@ -318,3 +318,83 @@ body,
   left: -7px;
   background: var(--cloth);
 }
+
+.logos-book {
+  max-width: none;
+}
+.page-controls {
+  flex: none;
+  align-self: center;
+  width: 100%;
+  max-width: 744px;
+  box-sizing: border-box;
+  padding: 0 14px 6px;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  color: black;
+  font:
+    19px/31px Georgia,
+    "Times New Roman",
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.page-controls small {
+  width: 100%;
+  text-align: center;
+}
+.page-controls button,
+.reader-return,
+.reader-rating button {
+  display: inline-grid;
+  place-items: center;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+.page-controls button:disabled {
+  visibility: hidden;
+}
+.reader-rating {
+  max-width: min(320px, 82vw);
+  border: 1px solid #8a724c;
+  background: #24201b;
+  color: #fff4df;
+  text-align: center;
+  padding: 24px 18px 10px;
+  border-radius: 18px;
+  font:
+    16px/1.4 Georgia,
+    serif;
+}
+.reader-rating::backdrop {
+  background: #0e0c0999;
+}
+.reader-rating h2 {
+  font:
+    normal 22px/1.3 Georgia,
+    serif;
+  margin: 0;
+}
+.reader-rating p {
+  margin: 8px 0;
+  color: #dfceb5;
+}
+.reader-rating div button {
+  font-size: 30px;
+  color: #e9c377;
+  min-width: min(44px, 15vw);
+}
+.reader-rating div button:is(:hover, :focus-visible) ~ button {
+  color: #75644b;
+}
+.reader-rating > button {
+  color: #d4c3ac;
+}

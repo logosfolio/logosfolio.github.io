@@ -227,3 +227,42 @@ test("back cover lifts from the left and closing reverses the complete timeline"
   assert.equal(page.timing.delay,0);
   assert.equal(lid.timing.delay+lid.timing.duration,900);
 });
+
+test("the footer belongs to each sheet and only a committed final swipe finishes",()=>{
+  const src=fs.readFileSync(__dirname+"/../reader.js","utf8");
+  const window={matchMedia:()=>({matches:false})};
+  Function("window","innerWidth","innerHeight","cancelAnimationFrame",src)(window,390,844,()=>{});
+  const react={createElement:(tag,props,...children)=>({tag,props,children}),
+    forwardRef:f=>f,useRef:current=>({current}),useLayoutEffect(){},useImperativeHandle(){}};
+  let finishes=0;
+  const render=window.createLogosReader(react,"cover");
+  const view=render({page:1,count:2,enabled:true,canForward:true,canBackward:true,
+    onForward:()=>finishes++,preview:()=>"preview",children:"text",footer:i=>"footer "+i});
+  assert.deepEqual(view.children.at(-1).children,["text","footer 1"]);
+  assert.deepEqual(view.children.at(-3).children,["preview","footer 0"]);
+  const el={clientWidth:390,dataset:{},setPointerCapture(){}};
+  view.props.ref.current=el;
+  const start={pointerType:"touch",isPrimary:true,pointerId:1,clientX:310,clientY:20,timeStamp:1,currentTarget:el};
+  const end={...start,clientX:90,timeStamp:160};
+  for(const release of ["onPointerCancel","onPointerUp"]){
+    view.props.onPointerDown(start);
+    view.props.onPointerMove(end);
+    assert.equal(finishes,0);
+    view.props[release](end);
+  }
+  assert.equal(finishes,1);
+});
+
+test("the rating prompt waits until the closing cover disappears",()=>{
+  const src=fs.readFileSync(__dirname+"/../reader.js","utf8");
+  const events=[],animations=[];
+  const node=()=>({style:{},append(){},remove(){events.push("closed")},animate(){
+    const anim={};animations.push(anim);return anim;
+  }});
+  const doc={createElement:node,querySelectorAll:()=>[],body:node()};
+  const close=Function("window","document","innerWidth","innerHeight",src+";return closeBook")({},doc,390,844);
+  close(node(),{width:200,height:286,top:40,left:20},false,()=>events.push("rate"));
+  assert.deepEqual(events,[]);
+  animations.at(-1).onfinish();
+  assert.deepEqual(events,["closed","rate"]);
+});
