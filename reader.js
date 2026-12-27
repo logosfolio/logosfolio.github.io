@@ -616,7 +616,8 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
   const bookUrl = "https://logosfolio.github.io/read/" + encodeURIComponent(work.slug);
   const message = "I read “" + work.englishTitle + "” and really want to recommend it to you to read!";
   async function shareBook() {
-    const data = { title: work.englishTitle, text: message, url: bookUrl };
+    // Some share targets discard text when a separate URL is supplied.
+    const data = { text: message + "\n" + bookUrl };
     if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
       try {
         await navigator.share(data);

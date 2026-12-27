@@ -864,6 +864,7 @@ __d(function(g, require, i, a, module, exports, deps) {
           onClick:window.logosLibrary.dismissBackdrop},
           h("div",{className:"journal-heading"},h("h2",null,"Settings"),
             h("button",{type:"button","aria-label":"Close settings",onClick:()=>settings.current.close()},"×")),
+          h(Progress,{settingsOnly:true}),
           h(window.logosLibrary.FolioSettings,{React,works:loadWorks(),languages,journal,update})),
         visible && (visible.slugs.length
           ? h(RecommendationReel,{key:day,picks:{...visible,

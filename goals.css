@@ -1501,7 +1501,7 @@ header.section-banner .goal-progress {border-top:0; margin:0; padding-top:10px}
 .ratings-sort select {font:inherit;color:#ffe3aa;background:#28211c;border:1px solid #786044;border-radius:16px;padding:8px 12px}
 .journal-stars small {display:block;text-align:left;color:#c6b79e;font:14px/1.6 Georgia,serif}
 
-/* The green header meets the edges of the viewport. */
+/* Headers meet the edges of the viewport. */
 :root {
   --gold-divider:linear-gradient(90deg,#71502d 0%,#b88b4a 22%,
     #f6d99a 50%,#b88b4a 78%,#71502d 100%);
@@ -1521,7 +1521,8 @@ header.section-banner, .persona.journal > header {
   border:0;
   border-radius:0;
   background:url(/laurel.svg) right 18px top 8px / auto 58px no-repeat,
-    linear-gradient(115deg,#285647,#1f4036 62%,#30483a);
+    #100e0c;
+  color:#e5d7be;
   box-shadow:none;
 }
 .persona.journal > header {
@@ -1573,4 +1574,20 @@ header.section-banner::after, .persona.journal > header::after {
   header.folio-banner {
     --header-top:12px;
   }
+}
+.section-banner .banner-tools input {
+  background:#211b16;
+  border-color:#786044;
+}
+.section-banner .banner-tools input::placeholder {
+  color:#bcac92;
+}
+.section-banner .banner-tools [role="button"]:not([aria-selected="true"]) {
+  border-color:#786044;
+}
+.folio-banner .goal-progress {
+  color:#e5d7be;
+}
+.section-banner .goal-track div {
+  background:linear-gradient(90deg,#9b7237,#fada9e);
 }
