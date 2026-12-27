@@ -385,7 +385,7 @@ window.logosGoals = (() => {
               "aria-haspopup": "dialog",
               onClick: () => setCalendar(true),
             },
-            h(LaurelIcon, { size: 23, color: "#d6b57d" }),
+            h(LaurelIcon, { size: 27, color: "#d6b57d" }),
             h("span", null, days, days === 1 ? " day" : " days", " in a row"),
           ),
           h("span", null, format(words), " / ", wordCount(goal.words)),
@@ -489,7 +489,7 @@ window.logosGoals = (() => {
           h(
             "div",
             { className: "laurel-crest", "aria-hidden": true },
-            h("img", { src: "/laurel.svg", alt: "", width: 340, height: 232 }),
+            h("img", { src: "/laurel.svg?v=crest2", alt: "", width: 240, height: 240 }),
           ),
           h(
             "div",

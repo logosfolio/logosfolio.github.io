@@ -209,7 +209,7 @@
 }
 .laurel-crest {
   flex: none;
-  width: min(88%, clamp(205px, 38dvh, 340px));
+  width: min(75%, clamp(140px, 28dvh, 245px));
   position: relative;
   margin-bottom: clamp(12px, 2.8dvh, 30px);
 }
@@ -370,8 +370,8 @@
         transparent 57%
       )
       100% 50% / 320% 100% no-repeat;
-    -webkit-mask: url("/laurel.svg") center / contain no-repeat;
-    mask: url("/laurel.svg") center / contain no-repeat;
+    -webkit-mask: url("/laurel.svg?v=crest2") center / contain no-repeat;
+    mask: url("/laurel.svg?v=crest2") center / contain no-repeat;
     animation: laurel-light 1.55s 0.26s ease-in-out both;
   }
   .laurel-heading {
@@ -415,7 +415,7 @@
       max(18px, env(safe-area-inset-bottom));
   }
   .laurel-crest {
-    width: min(78%, 34dvh);
+    width: min(70%, 28dvh);
     margin-bottom: 12px;
   }
   .laurel h1 {
@@ -845,8 +845,7 @@
   padding: clamp(16px, 4vw, 28px);
 }
 .persona > header, .section-banner {
-  background: url(/laurel.svg) right 20px top 10px / auto 78px no-repeat,
-    linear-gradient(115deg, #214940, #1d3431 64%, #2d3930);
+  background: linear-gradient(115deg, #214940, #1d3431 64%, #2d3930);
   border-color: #526050;
   box-shadow: 0 8px 24px #130e0a44;
 }
@@ -1520,8 +1519,7 @@ header.section-banner, .persona.journal > header {
   padding:16px var(--header-inset);
   border:0;
   border-radius:0;
-  background:url(/laurel.svg) right 18px top 8px / auto 58px no-repeat,
-    #100e0c;
+  background:#100e0c;
   color:#e5d7be;
   box-shadow:none;
 }
@@ -1682,15 +1680,9 @@ header.section-banner::after, .persona.journal > header::after {
   .folio-filter-chips {gap:6px}
 }
 
-/* The section seal combines the three section emblems in one gold medallion. */
+/* Keep the section headers free of a decorative insignia. */
 header.section-banner, .persona.journal > header {
-  background-image: url(/assets/section-icons/crest.svg);
-  background-size: auto 62px, cover;
-  background-position: right 18px top 8px, center;
+  background-image: none;
 }
-@media (max-width:600px), (max-height:599px) {
-  header.section-banner, .persona.journal > header {
-    background-size: auto 46px, cover;
-    background-position: right 12px top 8px, center;
-  }
-}
+.folio-banner .banner-title, [data-testid="atlas-title"] {padding-right:0;}
+.goal-history img {display:block;object-fit:contain;flex:none;}

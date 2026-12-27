@@ -263,14 +263,27 @@ test("Folio settings contain no goal editor; Logos settings retain it",()=>{
   assert.match(app,/el\(Progress,\{settingsOnly:true\}\)/);
 });
 
-test("All section illustrations are available and the header references the combined crest",()=>{
-  for(const name of ["atlas","folio","logos","crest"]){
+test("Navigation icons remain separate from the achievement and website crest",()=>{
+  for(const name of ["atlas","folio","logos"]){
     assert.match(fs.readFileSync(root+"assets/section-icons/"+name+".svg","utf8"),/<svg[^>]*viewBox=/);
   }
   assert.match(app,/sectionIcon\(o,"atlas"\)/);
   assert.match(app,/sectionIcon\(o,"folio"\)/);
   assert.match(app,/sectionIcon\(o,"logos"\)/);
-  assert.match(fs.readFileSync(root+"goals.css","utf8"),/section-icons\/crest\.svg/);
+  assert.match(app,/LaurelIcon=function\(e\).*?src:"\/laurel\.svg\?v=crest2"/);
+  const css=fs.readFileSync(root+"goals.css","utf8");
+  assert.doesNotMatch(css,/section-icons\/crest\.svg|background:\s*url\(\/laurel\.svg/);
+  assert.match(css,/mask: url\("\/laurel\.svg\?v=crest2"\)/);
+  assert.match(fs.readFileSync(root+"goals.js","utf8"),/src: "\/laurel\.svg\?v=crest2"/);
+  const paths=file=>[...fs.readFileSync(root+file,"utf8").matchAll(/\bd="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(paths("favicon.svg"),paths("laurel.svg"));
+  assert.notDeepEqual(paths("assets/section-icons/logos.svg"),paths("laurel.svg"));
+  for(const [filename,size] of [["logos-icon.png",512],["logos-icon-192.png",192],["apple-touch-icon.png",180]]){
+    const png=fs.readFileSync(root+filename);
+    assert.equal(png.readUInt32BE(16),size);
+    assert.equal(png.readUInt32BE(20),size);
+  }
+  assert.equal(fs.readFileSync(root+"favicon.ico").readUInt16LE(4),4);
 });
 
 test("New cover vignettes distinguish previously repeated cover themes",()=>{
