@@ -393,14 +393,42 @@ body,
   margin: 8px 0;
   color: #dfceb5;
 }
-.reader-rating div button {
+.reader-rating .reader-stars button {
   font-size: 30px;
   color: #e9c377;
   min-width: min(44px, 15vw);
 }
-.reader-rating div button:is(:hover, :focus-visible) ~ button {
+.reader-rating .reader-stars button:is(:hover, :focus-visible) ~ button {
   color: #75644b;
 }
 .reader-rating > button {
   color: #d4c3ac;
+}
+.reader-share {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #dfceb5;
+  font-size: 14px;
+}
+.reader-share button {
+  border: 1px solid #8a724c;
+  border-radius: 12px;
+  padding: 8px 16px;
+  color: #ffe3aa;
+}
+.reader-share label {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+.reader-share input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #8a724c;
+  border-radius: 8px;
+  color: #fff4df;
+  background: #24201b;
 }

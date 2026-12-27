@@ -612,6 +612,27 @@ window.createFolioBook = function (React) {
 window.ReaderRating = function ReaderRating({ React, work, value, rate, close }) {
   const h = React.createElement;
   const ref = React.useRef(null);
+  const [shareStatus, setShareStatus] = React.useState("");
+  const bookUrl = "https://logosfolio.github.io/read/" + encodeURIComponent(work.slug);
+  async function shareBook() {
+    const data = { title: work.englishTitle, url: bookUrl };
+    if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+      try {
+        await navigator.share(data);
+        setShareStatus("");
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(bookUrl);
+      setShareStatus("copied");
+    } catch {
+      setShareStatus("manual");
+    }
+  }
   React.useLayoutEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
@@ -630,7 +651,7 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
     h("p", null, work.englishTitle),
     h(
       "div",
-      null,
+      { className: "reader-stars" },
       [1, 2, 3, 4, 5].map((n) =>
         h(
           "button",
@@ -645,6 +666,12 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
         ),
       ),
     ),
+    h("div", { className: "reader-share" },
+      h("button", { type: "button", onClick: shareBook }, "Share book"),
+      shareStatus === "copied" && h("span", { role: "status" }, "Link copied."),
+      shareStatus === "manual" && h("label", null, "Copy this book link",
+        h("input", { type: "text", readOnly: true, value: bookUrl,
+          onFocus: event => event.target.select() }))),
     h("button", { type: "button", onClick: close }, "Not now"),
   );
 };
