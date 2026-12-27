@@ -1248,6 +1248,39 @@
 .journal-tabs button[aria-pressed=true] {border-color:#d6b57d;color:#fff4df}
 .saved-search .banner-tools {display:contents}
 .saved-search input {flex:1;min-width:0}
+.search-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 130px;
+  min-width: 0;
+}
+.search-field input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-right: 42px !important;
+}
+.search-field .search-clear {
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #daeadf;
+  font: 24px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.search-field .search-clear:focus-visible {
+  outline: 2px solid #edcf91;
+  outline-offset: -3px;
+}
+.reader-tools button[aria-label="Edition details"] {
+  font: 24px/1 Georgia, serif;
+}
 .journal-work {
   display:grid;
   grid-template-columns:138px minmax(0,1fr);

@@ -87,6 +87,17 @@ window.logosLibrary = (() => {
     return h("span", {className:"atlas-author"}, badge(h, country, country), name);
   }
 
+  function searchField(React, Input, props) {
+    const h = React.createElement;
+    return h("div", {className:"search-field"},
+      h(Input, props),
+      !!props.value && h("button", {
+        type:"button", className:"search-clear", "aria-label":"Clear search",
+        title:"Clear search", onMouseDown:event=>event.preventDefault(),
+        onClick:()=>props.onChangeText("")
+      }, "×"));
+  }
+
   // Omitted fields mean all options. An empty selection means none.
   function edition(work, prefs = {}) {
     const accepts = (key,value) => !prefs[key] || prefs[key].includes(value);
@@ -210,5 +221,5 @@ window.logosLibrary = (() => {
     };
   }
 
-  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author };
+  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField };
 })();
