@@ -1395,3 +1395,6 @@ header.section-banner .goal-progress {border-top:0; margin:0; padding-top:10px}
   max-width:55%;color:#fff4df;background:#211c17;padding:8px;border:var(--edge);border-radius:8px;
 }
 .folio-preferences details > label {margin-top:10px}
+.ratings-sort {display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.ratings-sort select {font:inherit;color:#ffe3aa;background:#28211c;border:1px solid #786044;border-radius:16px;padding:8px 12px}
+.journal-stars small {display:block;text-align:left;color:#c6b79e;font:14px/1.6 Georgia,serif}

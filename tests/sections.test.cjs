@@ -200,3 +200,43 @@ test("Folio combines reading status, years, author and edition length",()=>{
   assert.deepEqual(match({}),[]);
   assert.deepEqual(match({a:{finished:true}}),["a"]);
 });
+
+test("Atlas combines multiple countries with other tag groups",()=>{
+  const end=app.indexOf("},1334,[]);"), filters={};
+  Function("__d","window",app.slice(app.lastIndexOf("__d(",end),end+11))(
+    factory=>factory(null,null,null,null,null,filters),{logosLibrary:library()});
+  const works=["Germany","United States","Spain","Germany"].map((country,i)=>({
+    country,kind:i===3?"Play":"Poem",slug:String(i),readingMinutes:7
+  }));
+  const selected={...filters.EMPTY_FILTERS,country:["Germany","United States"],kind:["Poem"],minutes:["5","10"]};
+  assert.deepEqual(filters.applyFilters(works,selected).map(w=>w.slug),["0","1"]);
+});
+
+test("ratings sort by read date or stars, leaving unrated works last",()=>{
+  const api=library();
+  const positions={a:{rating:5,finishedOn:"2026-01-01",updated:Date.now()},b:{rating:2},c:{}};
+  const dates=api.readDates({positions,days:{"2026-02-01":{short:["b"]}}});
+  const sorted=order=>Object.entries(positions).sort(api.ratingOrder(dates,order)).map(([slug])=>slug);
+  assert.deepEqual(sorted("recent"),["b","a","c"]);
+  assert.deepEqual(sorted("oldest"),["a","b","c"]);
+  assert.deepEqual(sorted("high"),["a","b","c"]);
+  assert.deepEqual(sorted("low"),["b","a","c"]);
+});
+
+test("stars can be adjusted twice and an outside click only closes the dialog",()=>{
+  const window={logosLibrary:library()};
+  Function("window",fs.readFileSync(root+"reader.js","utf8"))(window);
+  const React={useRef:()=>({}),useLayoutEffect(){},createElement:(tag,props,...children)=>({tag,props,children})};
+  const values=[];
+  const ui=window.ReaderRating({React,work:{},rate:n=>values.push(n),close:()=>assert.fail("auto closed")});
+  const stars=ui.children[2].children[0];
+  stars[2].props.onClick();stars[1].props.onClick();
+  let closed=0;
+  const dialog={getBoundingClientRect:()=>({left:20,right:300,top:20,bottom:200}),close:()=>closed++};
+  const click=clientX=>ui.props.onClick({target:dialog,currentTarget:dialog,clientX,clientY:80});
+  click(25);
+  assert.equal(closed,0);
+  click(310);
+  assert.equal(closed,1);
+  assert.deepEqual(values,[3,2]);
+});

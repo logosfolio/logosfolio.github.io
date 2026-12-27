@@ -609,7 +609,7 @@ window.createFolioBook = function (React) {
 };
 
 // Lives above the tab screens so the prompt survives the reader being popped.
-window.ReaderRating = function ReaderRating({ React, work, rate, close }) {
+window.ReaderRating = function ReaderRating({ React, work, value, rate, close }) {
   const h = React.createElement;
   const ref = React.useRef(null);
   React.useLayoutEffect(() => {
@@ -623,7 +623,8 @@ window.ReaderRating = function ReaderRating({ React, work, rate, close }) {
       ref,
       className: "reader-rating",
       "aria-labelledby": "rate-heading",
-      onCancel: close,
+      onClose: close,
+      onClick: window.logosLibrary.dismissBackdrop,
     },
     h("h2", { id: "rate-heading" }, "How would you rate this work?"),
     h("p", null, work.englishTitle),
@@ -637,12 +638,10 @@ window.ReaderRating = function ReaderRating({ React, work, rate, close }) {
             type: "button",
             key: n,
             "aria-label": n + " out of 5 stars",
-            onClick: () => {
-              rate(n);
-              close();
-            },
+            "aria-pressed": value === n,
+            onClick: () => rate(n),
           },
-          "★",
+          n <= (value || 0) ? "★" : "☆",
         ),
       ),
     ),

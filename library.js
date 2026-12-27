@@ -176,5 +176,39 @@ window.logosLibrary = (() => {
       h("small",null,"Filters save automatically and only affect Folio."));
   }
 
-  return { englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author };
+  function dismissBackdrop(event) {
+    const dialog=event.currentTarget;
+    if(event.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)
+      dialog.close();
+  }
+
+  function readDates(journal) {
+    const completed={};
+    for(const [date,day] of Object.entries(journal.days))
+      for(const slug of day.short||[]) if(!completed[slug] || date>completed[slug]) completed[slug]=date;
+    const dates={};
+    for(const [slug,pos] of Object.entries(journal.positions)){
+      const day=pos.finishedOn||completed[slug];
+      const date=new Date(day?day+"T12:00:00":pos.updated);
+      dates[slug]={time:date.getTime()||0,label:isNaN(date)?"Date unavailable":
+        (day?"Read ":"Last active ")+date.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+    }
+    return dates;
+  }
+
+  function ratingOrder(dates,order){
+    return ([a,left],[b,right])=>{
+      if(order==="high"||order==="low"){
+        if(!!left.rating!==!!right.rating) return left.rating?-1:1;
+        if(left.rating!==right.rating) return (left.rating-right.rating)*(order==="high"?-1:1);
+      }
+      const x=dates[a].time,y=dates[b].time;
+      if(!x||!y) return y-x;
+      return (x-y)*(order==="oldest"?1:-1);
+    };
+  }
+
+  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author };
 })();
