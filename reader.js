@@ -331,6 +331,15 @@ function openFolioBook(element, slug, navigate, input = {}) {
 function closeBook(lid, rect, fromBack) {
   const layer = document.createElement("div");
   layer.className = "folio-opening closing";
+  // Leave the restored tab bar outside the full-screen paper layer.
+  const nav = [...document.querySelectorAll('[role="tablist"]')].find(
+    list => list.textContent.includes("Folio") && list.getBoundingClientRect().height
+  );
+  if (nav) {
+    const top = nav.getBoundingClientRect().top;
+    if (top > innerHeight / 2 && top < innerHeight)
+      layer.style.clipPath = "inset(0 0 " + (innerHeight - top) + "px)";
+  }
   layer.inert = true;
   const page = document.createElement("div");
   page.className = "folio-paper";

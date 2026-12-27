@@ -123,10 +123,10 @@ test("Logos groups notes by work and offers stars for every finished work", () =
   const react={createElement:(tag,props,...children)=>({tag,props,children}),
     useRef:()=>({}),useState:v=>[v===false?ratings:v,()=>{}],useEffect:()=>{}};
   const modules={3:react,779:{styles:{}},475:{useRouter:()=>({})},781:{useShelf:()=>({journal})},
-    784:{languages:{},loadWork:slug=>({slug,englishTitle:slug})},1334:{fold:s=>s.toLowerCase()},
+    784:{languages:{},loadWorks:()=>[],loadWork:slug=>({slug,englishTitle:slug})},1334:{fold:s=>s.toLowerCase()},
     988:{canRate:pos=>pos?.finished},1308:{WorkCover:"cover"},1337:{RatingPicker:"stars"}};
   const screen={};
-  Function("__d","innerWidth",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),390);
+  Function("__d","innerWidth","window",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),390,{logosLibrary:library()});
   function rows(){
     const tree=screen.default();
     return tree.children[0].children.at(-1).map(article=>{
@@ -143,4 +143,60 @@ test("Atlas no longer offers theme or new arrival filters",()=>{
   assert.doesNotMatch(app,/\["theme","Theme"|New additions/);
   assert.match(app,/name:"persona",options:\{href:null\}/);
   assert.match(app,/Redirect,\{href:"\/logos"\}/);
+});
+
+test("Folio holds the open cover until the reader browses away",()=>{
+  const end=app.indexOf("},780,");
+  const source=app.slice(app.lastIndexOf("__d(",end),app.indexOf("]);",end)+3);
+  const picks={date:"today",slugs:["a","b"],index:0};
+  const positions={};
+  let retained=null;
+  const react={useMemo:fn=>fn(), useState:()=>[retained,value=>retained=value],
+    createElement:(tag,props,...children)=>({tag,props,children})};
+  const modules={3:react,267:()=>({width:390,height:800}),475:{useRouter:()=>({})},
+    781:{useShelf:()=>({journal:{picks,positions},day:"2026-12-27"})},
+    784:{loadWorks:()=>[]},988:{completedRatings:()=>[]},783:{personalize:(_,p)=>p},779:{styles:{}}};
+  picks.date="2026-12-27";
+  const screen={};
+  Function("__d","window",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),
+    {logosLibrary:library()});
+  const current=()=>screen.default().children[0].children[1].props.picks;
+  current().retain();
+  positions.a={finished:true};
+  assert.equal(current().slugs[current().index],"a");
+  current().release();
+  assert.deepEqual(current().slugs,["b"]);
+});
+
+test("Folio selects English editions independently from country of origin across the catalog",()=>{
+  const end=app.indexOf("},785,[]);"), catalog={};
+  Function("__d",app.slice(app.lastIndexOf("__d(",end),end+10))(factory=>factory(null,null,null,null,catalog));
+  const works=catalog.exports.works;
+  const {edition,recommendations,englishCover}=library();
+  const spanish=works.filter(w=>w.language==="es");
+  assert.ok(spanish.length>0);
+  for(const work of spanish){
+    assert.deepEqual(edition(work,{language:["en"]}),work.translator?{original:false,translation:true}:null);
+    assert.equal(edition(work,{language:["en"],country:["Germany"]}),null);
+    assert.equal(edition(work,{language:["es"],country:["Germany"]}),null);
+    if(work.summaryLanguage!=="en") assert.notEqual(englishCover(work).summary,work.summary);
+  }
+  const picks={slugs:works.map(w=>w.slug),index:0};
+  const matches=recommendations(picks,{},works,{language:["en"],country:["Spain"],kind:["Fable"]});
+  assert.ok(matches.slugs.length>0);
+  assert.deepEqual(matches.slugs,works.filter(w=>w.country==="Spain"&&w.kind==="Fable"&&w.translator).map(w=>w.slug));
+  assert.deepEqual(recommendations(picks,{},works,{language:[]}).slugs,[]);
+});
+
+test("Folio combines reading status, years, author and edition length",()=>{
+  const {edition,recommendations}=library();
+  const w={slug:"a",authorSlug:"writer",year:1782,language:"es",translator:{},readingMinutes:9,translationMinutes:4};
+  const prefs={minutes:5,status:["read"],from:1700,to:1800,authorSlug:["writer"]};
+  assert.deepEqual(edition(w,prefs),{original:false,translation:true});
+  assert.equal(edition(w,{...prefs,language:["es"]}),null);
+  assert.equal(edition(w,{...prefs,from:1800}),null);
+  assert.equal(edition(w,{...prefs,authorSlug:[]}),null);
+  const match=positions=>recommendations({slugs:["a"],index:0},positions,[w],prefs).slugs;
+  assert.deepEqual(match({}),[]);
+  assert.deepEqual(match({a:{finished:true}}),["a"]);
 });

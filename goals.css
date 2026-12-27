@@ -41,14 +41,6 @@
   font: inherit;
   cursor: pointer;
 }
-.goal-replay {
-  border: none;
-  background: none;
-  color: #d6b57d;
-  text-decoration: underline;
-  padding: 0;
-  margin-left: 10px;
-}
 .goal-settings {
   margin-top: 12px;
   border-top: 1px solid #594b39;
@@ -877,7 +869,7 @@
 .persona dd { margin: 0; font-size: clamp(21px,4vw,32px); color: #fada9e; overflow-wrap: anywhere; }
 .persona > .detailed { max-width: none; gap: 12px; }
 .persona details { border-top: var(--edge); padding-top: 12px; }
-.persona summary, .shelf button, .goal-replay, .logos-rank summary span {
+.persona summary, .shelf button, .logos-rank summary span {
   display: inline-flex;
   align-items: center;
   background: #403427;
@@ -917,7 +909,7 @@
 }
 [role="tab"][aria-selected="true"] { background: #d6b57d14; border-radius: 14px; }
 @media (hover:hover) {
-  .persona summary:hover, .shelf button:hover, .goal-replay:hover,
+  .persona summary:hover, .shelf button:hover,
   .logos-rank summary:hover span { background: #58452f; }
   [role="button"]:hover:not([aria-disabled="true"]) { filter: brightness(1.15); }
 }
@@ -1280,3 +1272,126 @@
   .journal-cover {width:100%;aspect-ratio:1/1.43}
   .journal-content h2 {font-size:20px}
 }
+
+/* Keep the navigation surface independent of the reader's paper. */
+[role="tablist"]:has([role="tab"]), .mobile-tabs-host > .mobile-tabs-bar {
+  background-color:#100e0c !important;
+}
+.mobile-tabs-host {background-color:#100e0c}
+.folio-banner .earned-goal {
+  justify-self:start;
+  border:0;
+  background:none;
+  padding:0;
+  color:#ffdc81;
+  font-weight:600;
+  text-shadow:0 0 9px #ffc54e66;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .folio-banner .earned-goal {
+    background:linear-gradient(108deg,#f6c55c 35%,#fff8ce 48%,#ffda78 60%) 100% 0 / 300% 100%;
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:reward-shine 4s ease-in-out infinite;
+  }
+  @keyframes reward-shine {
+    0%,30% {background-position:100% 0}
+    75%,100% {background-position:0 0}
+  }
+}
+.saved-passage {
+  border-top:var(--edge);
+  margin-top:16px;
+  padding-top:10px;
+  overflow-wrap:anywhere;
+}
+.saved-passage button:not([role]) {
+  padding:0;
+  background:none;
+  border:0;
+  cursor:pointer;
+  text-align:left;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.passage-meta {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font:13px system-ui,sans-serif;
+  color:#d6b57d;
+}
+.passage-meta button:not([role]) {
+  margin-left:auto;
+  color:#cebea6;
+  font:24px Georgia,serif;
+  width:36px;
+  height:36px;
+  text-align:center;
+}
+.passage-text {
+  display:block;
+  margin:8px 0 15px;
+  font:italic 19px/1.48 Georgia,serif;
+  color:#fff4df;
+}
+.passage-note {
+  display:grid;
+  gap:6px;
+  padding:10px 12px;
+  border-left:2px solid #ba955a;
+  background:#d6b57d0d;
+}
+.passage-note > span {
+  cursor:pointer;
+  color:#d6b57d;
+  font:600 11px system-ui,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+}
+.passage-note > button {
+  font:15px/1.5 system-ui,sans-serif;
+  color:#e7decd;
+}
+.saved-passage button:hover {color:#ffdc81}
+
+/* Anchor the rule and laurel to the header, independent of the second row. */
+.persona.journal > header, header.section-banner:is(.atlas-banner,.logos-banner,.folio-banner) {
+  position:relative;
+  background-size:auto 58px,cover;
+  background-position:right 18px top 8px,center;
+}
+.persona.journal > header::after, header.section-banner::after {
+  content:"";
+  position:absolute;
+  inset:76px 24px auto;
+  height:1px;
+  background:#ffffff35;
+  pointer-events:none;
+}
+.persona.journal > header dl, header.section-banner .banner-tools,
+header.section-banner .goal-progress {border-top:0; margin:0; padding-top:10px}
+@media(max-width:600px),(max-height:599px){
+  .persona.journal > header, header.section-banner:is(.atlas-banner,.logos-banner,.folio-banner){
+    background-size:auto 42px,cover;
+    background-position:right 12px top 10px,center;
+  }
+  .persona.journal > header::after, header.section-banner::after {inset:62px 14px auto}
+}
+.folio-preferences {margin-top:22px;border-top:var(--edge);padding-top:18px}
+.folio-preferences h3 {margin:0;font:22px Georgia,serif;color:#fff4df}
+.folio-preferences p,.folio-preferences small {color:#cfbea6;font:14px/1.45 system-ui}
+.folio-preferences details,.folio-preferences > label {padding:12px 0;border-top:var(--edge)}
+.folio-preferences .choice-actions,.folio-preferences label {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.folio-preferences .choice-actions {margin:12px 0;color:#e9d8bb}
+.folio-preferences button {background:none;border:none;color:#ffdb94;font:15px Georgia;cursor:pointer;padding:6px}
+.choice-list {display:grid;gap:4px;max-height:230px;overflow:auto;overscroll-behavior:contain}
+.choice-list label {justify-content:start;padding:5px;cursor:pointer}
+.choice-list input {accent-color:#dec18a;width:18px;height:18px}
+.folio-preferences select,.folio-preferences input[type=number] {
+  max-width:55%;color:#fff4df;background:#211c17;padding:8px;border:var(--edge);border-radius:8px;
+}
+.folio-preferences details > label {margin-top:10px}

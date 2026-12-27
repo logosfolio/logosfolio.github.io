@@ -87,5 +87,94 @@ window.logosLibrary = (() => {
     return h("span", {className:"atlas-author"}, badge(h, country, country), name);
   }
 
-  return { sorted, heading, editions, badge, status, unstarted, author };
+  // Omitted fields mean all options. An empty selection means none.
+  function edition(work, prefs = {}) {
+    const accepts = (key,value) => !prefs[key] || prefs[key].includes(value);
+    if (!accepts("country",work.country) || !accepts("kind",work.kind) ||
+        !accepts("authorSlug",work.authorSlug) ||
+        (prefs.from && (work.yearEnd ?? work.year) < Number(prefs.from)) ||
+        (prefs.to && work.year > Number(prefs.to))) return null;
+    const fits = minutes => !prefs.minutes || minutes <= Number(prefs.minutes);
+    const original = accepts("language",work.language) && fits(work.readingMinutes);
+    const translation = !!work.translator && accepts("language","en") &&
+      fits(work.translationMinutes ?? work.readingMinutes);
+    if (!original && !translation) return null;
+    return {original,translation};
+  }
+
+  const englishSummaries = {
+    "es-elefante":"No one should take a general remark as a personal insult.",
+    "es-gusano":"Judge a work by its quality, not by the time it took to make.",
+    "es-oso":"Nothing casts more doubt on a work than the applause of fools.",
+    "es-zanganos":"It is easy to impress others by quoting and praising the great figures of antiquity. The real merit lies in following their example.",
+    "es-campana":"Many earn a reputation for greatness by speaking little and sounding solemn.",
+    "es-flautista":"Without knowing the rules of an art, any success is a matter of chance.",
+    "es-hormiga":"Some people would rather call a fine work easy to make than give it praise.",
+    "es-conejos":"A quarrel over trifles can make us forget what matters most.",
+    "es-pato":"Better to know one thing well than many things poorly.",
+    "es-cuclillo":"Variety is essential to a work of art.",
+    "es-cancion-del-pirata":"In this poem of Spanish Romanticism, a pirate scorns wealth and society’s rules. He prizes freedom above all else."
+  };
+  function englishCover(work) {
+    return {...work,title:work.englishTitle,summaryLanguage:"en",
+      summary:englishSummaries[work.slug] ?? work.summary};
+  }
+
+  function recommendations(picks,positions,works,prefs) {
+    if (!prefs) return unstarted(picks,positions);
+    const bySlug = new Map(works.map(work=>[work.slug,work]));
+    const eligible = slug => {
+      const work=bySlug.get(slug);
+      return work && (prefs.status ?? ["new"]).includes(status(positions[slug])) &&
+        edition(work,prefs);
+    };
+    const slugs=picks.slugs.filter(eligible);
+    const current=picks.slugs.slice(picks.index).find(eligible);
+    return {...picks,slugs,index:Math.max(0,slugs.indexOf(current))};
+  }
+
+  function FolioSettings({React,works,languages,journal,update}) {
+    const h=React.createElement;
+    const prefs=journal.folioFilters ?? {};
+    const set=(field,value)=>update(j=>{
+      const next={...j.folioFilters,[field]:value};
+      if(value===undefined) delete next[field];
+      return {...j,folioFilters:next};
+    });
+    const values=(field,label=field)=>[...new Map(works.map(w=>[w[field],w[label]]))]
+      .sort((a,b)=>a[1].localeCompare(b[1]));
+    function choices(field,title,options) {
+      const all=options.map(([id])=>id);
+      const checked=prefs[field] ?? (field==="status"?["new"]:all);
+      const choose=ids=>set(field,ids.length===all.length && field!=="status"?undefined:ids);
+      return h("details",{key:field},
+        h("summary",null,title," · ",checked.length===all.length?"All":checked.length+" / "+all.length),
+        h("div",{className:"choice-actions"},["All","None"].map(label=>
+          h("button",{type:"button",key:label,onClick:()=>choose(label==="All"?all:[])},label))),
+        h("div",{className:"choice-list"},options.map(([id,name])=>
+          h("label",{key:id},h("input",{type:"checkbox",checked:checked.includes(id),
+            onChange:e=>choose(e.target.checked?[...checked,id]:checked.filter(v=>v!==id))}),name))));
+    }
+    const count=works.filter(w=>(prefs.status??["new"]).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;
+    return h("section",{className:"folio-preferences"},
+      h("h3",null,"Folio recommendations"),
+      h("p",null,"Languages apply to editions. Excluding a country hides all its works, including translations."),
+      h("div",{className:"choice-actions"},
+        h("span",{"aria-live":"polite"},count," matching ",count===1?"work":"works"),
+        h("button",{type:"button",onClick:()=>update(j=>({...j,folioFilters:undefined}))},"Reset filters")),
+      choices("language","Languages",Object.entries(languages).filter(([id])=>works.some(w=>w.language===id))),
+      choices("country","Countries of origin",values("country")),
+      choices("kind","Kinds",values("kind")),
+      choices("authorSlug","Authors",values("authorSlug","authorName")),
+      choices("status","Reading status",[["new","Not started yet"],["started","Started"],["read","Read"]]),
+      h("label",null,"Reading time",h("select",{value:prefs.minutes||"",onChange:e=>set("minutes",e.target.value)},
+        h("option",{value:""},"Any length"),[5,10,15,30,60].map(n=>h("option",{key:n,value:n},"Up to "+n+" min")))),
+      h("details",null,h("summary",null,"Year range"),
+        ["from","to"].map(key=>h("label",{key},key==="from"?"From":"Through",
+          h("input",{type:"number",placeholder:"Any year",value:prefs[key]??"",onChange:e=>set(key,e.target.value)}))),
+        h("small",null,"Use negative years for BCE.")),
+      h("small",null,"Filters save automatically and only affect Folio."));
+  }
+
+  return { englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author };
 })();

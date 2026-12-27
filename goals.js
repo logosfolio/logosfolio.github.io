@@ -407,18 +407,10 @@ window.logosGoals = (() => {
             style: { width: (done ? 100 : (100 * words) / goal.words) + "%" },
           }),
         ),
-        (done || (!compact && goal.short)) &&
-          h(
-            "div",
-            null,
-            summary,
-            done &&
-              h(
-                "button",
-                { className: "goal-replay", onClick: () => setReplay(true) },
-                "View reward",
-              ),
-          ),
+        done ? h("button", {
+          type:"button",className:"earned-goal","aria-haspopup":"dialog",
+          title:"See your reward",onClick:()=>setReplay(true)
+        },summary) : !compact && goal.short && h("div",null,summary),
         calendar &&
           h(Calendar, {
             entries: journal.days,
