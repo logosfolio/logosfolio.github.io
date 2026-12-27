@@ -418,6 +418,12 @@ body,
   padding: 8px 16px;
   color: #ffe3aa;
 }
+.reader-share .share-actions {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+}
 .reader-share label {
   display: grid;
   gap: 4px;

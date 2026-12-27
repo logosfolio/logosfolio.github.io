@@ -615,6 +615,15 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
   const [shareStatus, setShareStatus] = React.useState("");
   const bookUrl = "https://logosfolio.github.io/read/" + encodeURIComponent(work.slug);
   const message = "I read “" + work.englishTitle + "” and really want to recommend it to you to read!";
+  async function copyMessage() {
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(message + "\n" + bookUrl);
+      setShareStatus("copied");
+    } catch {
+      setShareStatus("manual");
+    }
+  }
   async function shareBook() {
     // Some share targets discard text when a separate URL is supplied.
     const data = { text: message + "\n" + bookUrl };
@@ -627,13 +636,7 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
         if (error.name === "AbortError") return;
       }
     }
-    try {
-      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(message + "\n" + bookUrl);
-      setShareStatus("copied");
-    } catch {
-      setShareStatus("manual");
-    }
+    await copyMessage();
   }
   React.useLayoutEffect(() => {
     const dialog = ref.current;
@@ -669,7 +672,9 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
       ),
     ),
     h("div", { className: "reader-share" },
-      h("button", { type: "button", onClick: shareBook }, "Share book"),
+      h("div", { className: "share-actions" },
+        h("button", { type: "button", onClick: shareBook }, "Share book"),
+        h("button", { type: "button", onClick: copyMessage }, "Copy message")),
       shareStatus === "copied" && h("span", { role: "status" }, "Message and link copied."),
       shareStatus === "manual" && h("label", null, "Copy this message and link",
         h("textarea", { readOnly: true, value: message + "\n" + bookUrl,
