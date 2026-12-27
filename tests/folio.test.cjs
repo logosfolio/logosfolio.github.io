@@ -5,7 +5,7 @@ const test = require("node:test");
 const dir = __dirname + "/../_expo/static/js/web/";
 const app = fs.readFileSync(dir + fs.readdirSync(dir).find(n => /^entry-.*\.js$/.test(n)), "utf8");
 const useReelInput = Function(app.slice(app.indexOf("function useReelInput("),
-  app.indexOf("const {move:D, pan:K}")) + "\nreturn useReelInput")();
+  app.indexOf("const {move:D, pan:K,")) + "\nreturn useReelInput")();
 
 function reel(reduced = false) {
   const slugs = ["a","b","c","d","e"];
@@ -51,6 +51,7 @@ function reel(reduced = false) {
     swipe(dy) { input.pan.onPanResponderRelease(null,{dy,vy:0}); },
     reject(value) { reject = value; },
     current: () => journal.picks.current,
+    onTurn(fn) { input.input.turn = fn; },
     idle: () => !animation && !ref.current.moving
   };
 }
@@ -92,4 +93,124 @@ test("reduced motion, momentum, fresh flick, zoom and horizontal input", () => {
   assert.equal(r.current(),"c");
   r.wheel(-3,560,{deltaMode:1});
   assert.equal(r.current(),"b");
+});
+
+test("each trackpad gesture chooses just one axis and one cover action", () => {
+  const r = reel(), turns = [];
+  r.onTurn(direction => turns.push(direction));
+  r.wheel(2, 0, {deltaX:18});
+  r.wheel(3, 15, {deltaX:19});
+  r.wheel(60, 50, {deltaX:10});
+  r.wheel(0, 80, {deltaX:60});
+  assert.deepEqual(turns, [-1]);
+  assert.ok(r.idle());
+  r.wheel(0, 330, {deltaX:-65});
+  r.wheel(0, 350, {deltaX:-120});
+  assert.deepEqual(turns, [-1, 1]);
+  r.wheel(80, 650);
+  r.wheel(1, 670, {deltaX:-45});
+  assert.equal(r.finish(), "b");
+  assert.deepEqual(turns, [-1, 1]);
+});
+
+// Mount the active cover's input effect without requiring a DOM or Metro.
+function cover() {
+  const handlers = {}, input = {}, effects = [];
+  let back = false, opens = 0;
+  const target = {
+    addEventListener(name, fn) { handlers[name] = fn; },
+    removeEventListener(name) { delete handlers[name]; },
+    setPointerCapture() {},
+  };
+  const el = {style:{setProperty(){}}, closest:()=>target, querySelector:()=>({})};
+  const react = {
+    createElement:()=>null,
+    useLayoutEffect:fn=>effects.push(fn),
+    useRef:value=>({current:value === null ? el : value}),
+    useState:()=>[back, value=>back=value],
+  };
+  const window = {};
+  const src = fs.readFileSync(__dirname + "/../reader.js", "utf8");
+  Function("window","document","matchMedia","getComputedStyle",src)(
+    window, target, ()=>({matches:true}), ()=>({}));
+  window.createFolioBook(react)({input,work:{slug:"test"},open:()=>opens++});
+  const cleanup = effects[0]();
+  return {
+    swipe(dx, dy = 0, end = "pointerup") {
+      const e = {pointerId:1,isPrimary:true,button:0,clientX:0,clientY:0,timeStamp:0};
+      handlers.pointerdown(e);
+      const release = {...e, clientX:dx, clientY:dy, timeStamp:300};
+      handlers.pointermove(release);
+      handlers[end]({...release, type:end});
+    },
+    back:()=>back, opens:()=>opens, cleanup, handlers, input
+  };
+}
+
+test("swipe left shows the summary, right returns, then right opens the reader", () => {
+  const c = cover();
+  c.swipe(-110);
+  assert.equal(c.back(),true);
+  c.swipe(-90);
+  assert.equal(c.back(),true);
+  c.swipe(120);
+  assert.equal(c.back(),false);
+  assert.equal(c.opens(),0);
+  c.swipe(130);
+  assert.equal(c.opens(),1);
+  c.cleanup();
+  assert.deepEqual(c.handlers,{});
+  assert.equal(c.input.turn,null);
+});
+
+test("cancelled, vertical and short swipes do not open or flip the book", () => {
+  const c = cover();
+  c.swipe(-120,0,"pointercancel");
+  c.swipe(-70,140);
+  c.swipe(-21);
+  assert.equal(c.back(),false);
+  c.swipe(120,0,"pointercancel");
+  c.swipe(70,140);
+  c.swipe(17);
+  assert.equal(c.opens(),0);
+});
+
+test("the cover opens before navigation and only the matching reader reveals the page", () => {
+  const src = fs.readFileSync(__dirname + "/../reader.js", "utf8");
+  const animations = [];
+  let mounted, navigations = 0;
+  function node() {
+    return {
+      style:{}, append(){}, remove(){mounted = null},
+      getBoundingClientRect:()=>({left:60,top:100,width:240,height:343}),
+      querySelector:()=>({cloneNode:node}),
+      animate(frames, timing) {
+        const animation = {frames,timing};
+        animations.push(animation);
+        return animation;
+      }
+    };
+  }
+  const doc = {createElement:node, body:{append(el){mounted=el}}};
+  const [open, reveal] = Function("window","document","matchMedia","innerWidth","innerHeight",
+    src+"\nreturn [openFolioBook, revealFolioPage]")({}, doc, ()=>({matches:false}),390,844);
+  const input = {};
+  const start = ()=>open(node(),"a",()=>navigations++,input);
+  start();
+  start();
+  assert.equal(input.opening,true);
+  assert.equal(navigations,0);
+  assert.equal(animations.length,3);
+  const [,lid,zoom] = animations;
+  assert.match(lid.frames[1].transform,/rotateY/);
+  assert.ok(zoom.timing.delay>0);
+  zoom.onfinish();
+  assert.equal(navigations,1);
+  reveal(node(),"b");
+  assert.equal(animations.length,3);
+  reveal(node(),"a");
+  assert.ok(mounted);
+  animations[3].onfinish();
+  assert.equal(mounted,null);
+  assert.equal(input.opening,false);
 });

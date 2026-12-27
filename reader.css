@@ -146,3 +146,205 @@ body,
   color: #d6b57d;
   text-decoration: underline;
 }
+
+/* Folio's boards sit on either side of a narrow block of gilt pages. */
+.folio-volume {
+  position: relative;
+  flex: none;
+  perspective: 1150px;
+  container-type: inline-size;
+  cursor: grab;
+}
+.folio-binding {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(-8px);
+  transition: transform 660ms cubic-bezier(0.36, 0.02, 0.18, 1);
+}
+.folio-volume[data-back="true"] .folio-binding {
+  transform: translateZ(-8px) rotateY(-180deg);
+}
+.folio-front,
+.folio-back,
+.folio-lid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 3px 6px 6px 3px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-sizing: border-box;
+}
+.folio-volume .folio-front[data-testid] {
+  transform: translateZ(8px);
+  cursor: pointer;
+  transition: none;
+}
+.folio-edge {
+  position: absolute;
+  top: 1%;
+  bottom: 1%;
+  width: 16px;
+  right: -7px;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #ad8658,
+    #fff0cb 1.5px,
+    #c4a373 2px
+  );
+}
+.folio-back {
+  transform: rotateY(180deg) translateZ(8px);
+  display: flex;
+  flex-direction: column;
+  padding: 10% 11% 8% 9%;
+  border-radius: 6px 3px 3px 6px;
+  color: var(--foil);
+  background:
+    linear-gradient(270deg, #0004, #fff2ce28 1.2%, #0004 3%, transparent 7%),
+    repeating-linear-gradient(40deg, #fff1ce08 0 1px, transparent 1px 3px),
+    linear-gradient(140deg, #ffe8ac19, transparent 46%, #07040a22), var(--cloth);
+  box-shadow:
+    inset 0 0 0 1px #ffe4ac33,
+    0 2px #ab9064,
+    0 4px #4e392a,
+    0 12px 18px #08060570;
+}
+.folio-back::before {
+  content: "";
+  position: absolute;
+  inset: 3.5% 7% 3.5% 5%;
+  border: 1px solid;
+  outline: 1px solid;
+  outline-offset: 3px;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.folio-copy {
+  margin-block: auto;
+  min-height: 0;
+  padding-inline: 2%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  font:
+    clamp(14px, 6.2cqw, 20px)/1.42 Georgia,
+    serif;
+}
+.folio-copy::before {
+  content: "❦";
+  display: block;
+  text-align: center;
+  font-size: 10cqw;
+  margin-bottom: 0.5em;
+}
+.folio-return,
+.folio-guide button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.folio-return {
+  margin: 6% auto 0;
+  border-top: 1px solid;
+  font:
+    italic clamp(12px, 5.3cqw, 17px)/1.3 Georgia,
+    serif;
+}
+.folio-guide {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+  font:
+    italic 15px/20px Georgia,
+    serif;
+  color: #d6b57d;
+}
+.folio-guide.stacked {
+  justify-content: center;
+}
+.folio-guide button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:has(> .folio-volume[data-back="true"]) .folio-guide {
+  visibility: hidden;
+}
+.folio-opening {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  overflow: hidden;
+  perspective: 1450px;
+  touch-action: none;
+}
+.folio-paper {
+  position: absolute;
+  transform-origin: left top;
+  transform-style: preserve-3d;
+  background: #fffefa;
+  box-shadow:
+    0 2px #dcc8a3,
+    0 4px #92764a,
+    0 14px 25px #0007;
+}
+.folio-paper::before,
+.folio-lid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #75523152, #9b78391c 3%, transparent 10%);
+}
+.folio-lid {
+  transform-origin: left;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+.folio-lid::after {
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: hidden;
+  background: linear-gradient(90deg, #eee3cc, #fffefa 85%, #caba9f);
+  box-shadow: inset 0 0 0 4px #8e7049;
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio-binding {
+    transition: none;
+  }
+}
+@container (max-width: 150px) {
+  .folio-back {
+    padding: 8% 10%;
+  }
+  .folio-copy::before {
+    display: none;
+  }
+  .folio-return {
+    margin-top: 4px;
+    padding: 3px 0;
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .folio-paper::before {
+    animation: folio-gutter 0.49s 0.41s ease-in-out both;
+  }
+  @keyframes folio-gutter {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}

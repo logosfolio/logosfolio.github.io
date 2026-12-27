@@ -28,6 +28,10 @@ window.createLogosReader = function createLogosReader(React) {
       latest.current = props;
     });
 
+    useLayoutEffect(() => {
+      revealFolioPage(book.current, props.slug);
+    }, [props.slug]);
+
     // The next sheet is already underneath. On a backward turn it is the
     // previous sheet that comes back over the current one, from the left.
     function draw(direction, distance) {
@@ -241,4 +245,260 @@ window.createLogosReader = function createLogosReader(React) {
       sheet("current", children),
     );
   });
+};
+
+// Folio lives inside a transformed, clipped reel. Lift the binding into a
+// viewport layer before navigating so it survives the recommendation change.
+let openingBook = null;
+function openFolioBook(element, slug, navigate, input) {
+  if (openingBook) return;
+  if (
+    matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !element.animate
+  )
+    return navigate();
+
+  const rect = element.getBoundingClientRect();
+  const layer = document.createElement("div");
+  layer.className = "folio-opening";
+  layer.ariaHidden = "true";
+  input.opening = true;
+  const page = document.createElement("div");
+  page.className = "folio-paper";
+  Object.assign(page.style, {
+    left: rect.left + "px",
+    top: rect.top + "px",
+    width: rect.width + "px",
+    height: rect.height + "px",
+  });
+  const lid = document.createElement("div");
+  lid.append(
+    element.querySelector('[data-testid="cloth-binding"]').cloneNode(true),
+  );
+  lid.className = "folio-lid";
+  page.append(lid);
+  layer.append(page);
+  document.body.append(layer);
+  const remove = () => {
+    clearTimeout(timeout);
+    layer.remove();
+    input.opening = false;
+    if (openingBook?.layer === layer) openingBook = null;
+  };
+  const timeout = setTimeout(remove, 4000);
+  openingBook = { layer, slug, remove };
+  layer.animate(
+    [{ backgroundColor: "transparent" }, { backgroundColor: "#16130f" }],
+    { duration: 410, fill: "forwards" },
+  );
+  lid.animate(
+    [{ transform: "rotateY(0)" }, { transform: "rotateY(-165deg)" }],
+    { duration: 620, easing: "cubic-bezier(.42,0,.16,1)", fill: "forwards" },
+  );
+  const zoom = page.animate(
+    [
+      { transform: "none" },
+      {
+        transform:
+          "translate(" +
+          -rect.left +
+          "px," +
+          -rect.top +
+          "px) scale(" +
+          innerWidth / rect.width +
+          "," +
+          innerHeight / rect.height +
+          ")",
+      },
+    ],
+    {
+      delay: 370,
+      duration: 530,
+      easing: "cubic-bezier(.56,0,.22,1)",
+      fill: "forwards",
+    },
+  );
+  // Wait until the paper covers the viewport before changing the screen.
+  zoom.onfinish = zoom.oncancel = () => {
+    if (openingBook?.layer === layer) navigate();
+  };
+}
+
+function revealFolioPage(el, slug) {
+  if (!openingBook || openingBook.slug !== slug) return;
+  const { layer, remove } = openingBook;
+  layer.animate([{ opacity: 1 }, { opacity: 0 }], {
+    delay: 70,
+    duration: 310,
+    fill: "forwards",
+  }).onfinish = remove;
+  el.animate([{ transform: "scale(.96)" }, { transform: "none" }], {
+    delay: 70,
+    duration: 440,
+    easing: "ease-out",
+    fill: "backwards",
+  });
+}
+
+window.createFolioBook = function (React) {
+  const { createElement: h, useLayoutEffect, useState, useRef } = React;
+  return function FolioBook({ work, input, open, width, children }) {
+    const book = useRef(null);
+    const [back, setBack] = useState(false);
+    const face = useRef(false);
+
+    function turn(direction) {
+      if (!input || input.moving || openingBook) return;
+      if (direction > 0 && !face.current) {
+        openFolioBook(book.current, work.slug, open, input);
+        return;
+      }
+      if (direction < 0 && !face.current)
+        book.current.querySelector(".folio-copy").scrollTop = 0;
+      face.current = direction < 0;
+      setBack(face.current);
+    }
+
+    useLayoutEffect(() => {
+      const el = book.current;
+      const cloth = el.querySelector('[data-testid="cloth-binding"]');
+      el.style.setProperty("--cloth", getComputedStyle(cloth).backgroundColor);
+      el.style.setProperty(
+        "--foil",
+        getComputedStyle(cloth.firstElementChild).borderLeftColor,
+      );
+      if (!input) return;
+      const reel = el.closest('[data-testid="recommendation-reel"]');
+      const copy = el.querySelector(".folio-copy");
+      let drag;
+      input.turn = turn;
+      input.scrollSummary = (target) =>
+        face.current &&
+        target instanceof Node &&
+        copy.contains(target) &&
+        copy.scrollHeight > copy.clientHeight;
+
+      function down(e) {
+        if (!e.isPrimary || e.button !== 0 || input.moving) return;
+        input.horizontal = false;
+        input.dragged = false;
+        drag = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          start: e.timeStamp,
+        };
+      }
+      function move(e) {
+        if (!drag || drag.id !== e.pointerId || input.horizontal) return;
+        const dx = Math.abs(e.clientX - drag.x);
+        const dy = Math.abs(e.clientY - drag.y);
+        if (Math.max(dx, dy) < 8) return;
+        if (dy >= dx || input.dragged) {
+          drag = null;
+          return;
+        }
+        input.horizontal = input.dragged = true;
+        reel.setPointerCapture(e.pointerId);
+      }
+      function release(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x;
+        const elapsed = e.timeStamp - drag.start;
+        if (
+          input.horizontal &&
+          e.type === "pointerup" &&
+          (Math.abs(dx) >= 48 || (Math.abs(dx) >= 23 && elapsed < 230))
+        )
+          turn(Math.sign(dx));
+        drag = null;
+        input.horizontal = false;
+      }
+      function key(e) {
+        if (
+          document.querySelector("dialog[open],[aria-modal=true]") ||
+          e.defaultPrevented ||
+          e.metaKey ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.target.closest(
+            "input,textarea,select,dialog,[contenteditable=true]",
+          )
+        )
+          return;
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        if (!e.repeat) turn(e.key === "ArrowLeft" ? -1 : 1);
+      }
+      const handlers = {
+        pointerdown: down,
+        pointermove: move,
+        pointerup: release,
+        pointercancel: release,
+        lostpointercapture: (e) => {
+          if (e.target === reel) release(e);
+        },
+      };
+      for (const [name, fn] of Object.entries(handlers))
+        reel.addEventListener(name, fn, true);
+      document.addEventListener("keydown", key);
+      return () => {
+        for (const [name, fn] of Object.entries(handlers))
+          reel.removeEventListener(name, fn, true);
+        document.removeEventListener("keydown", key);
+        input.turn = input.scrollSummary = null;
+        input.horizontal = false;
+      };
+    }, [input, work.slug]);
+
+    return h(
+      "div",
+      {
+        ref: book,
+        className: "folio-volume",
+        "data-back": back,
+        style: { width, height: width * 1.43 },
+      },
+      h(
+        "div",
+        { className: "folio-binding" },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "folio-front",
+            "data-testid": "book-cover",
+            inert: back,
+            "aria-label": "Read " + work.englishTitle,
+            onClick: () => turn(1),
+          },
+          children,
+        ),
+        h("div", { className: "folio-edge" }),
+        h(
+          "div",
+          { className: "folio-back", inert: !back },
+          h(
+            "div",
+            {
+              className: "folio-copy",
+              tabIndex: 0,
+              lang:
+                work.summaryLanguage ?? (work.language === "es" ? "es" : "en"),
+            },
+            work.summary,
+          ),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "folio-return",
+              onClick: () => turn(1),
+            },
+            "Front cover →",
+          ),
+        ),
+      ),
+    );
+  };
 };
