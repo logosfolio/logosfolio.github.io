@@ -250,11 +250,11 @@ window.createLogosReader = function createLogosReader(React) {
 // Folio lives inside a transformed, clipped reel. Lift the binding into a
 // viewport layer before navigating so it survives the recommendation change.
 let openingBook = null;
-function openFolioBook(element, slug, navigate, input) {
+function openFolioBook(element, slug, navigate, input = {}) {
   if (openingBook) return;
   if (
     matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    !element.animate
+    !element?.animate
   )
     return navigate();
 
@@ -272,9 +272,17 @@ function openFolioBook(element, slug, navigate, input) {
     height: rect.height + "px",
   });
   const lid = document.createElement("div");
-  lid.append(
-    element.querySelector('[data-testid="cloth-binding"]').cloneNode(true),
-  );
+  const fromBack = element.dataset?.back === "true";
+  const cover = element
+    .querySelector(fromBack ? ".folio-back" : '[data-testid="cloth-binding"]')
+    .cloneNode(true);
+  if (fromBack) {
+    cover.style.transform = "none";
+    lid.style.cssText = element.style.cssText;
+    lid.style.containerType = "inline-size";
+    cover.inert = true;
+  }
+  lid.append(cover);
   lid.className = "folio-lid";
   page.append(lid);
   layer.append(page);
@@ -347,15 +355,18 @@ window.createFolioBook = function (React) {
     const [back, setBack] = useState(false);
     const face = useRef(false);
 
+    const angle = useRef(0);
+    function read() {
+      if (input && !input.moving)
+        openFolioBook(book.current, work.slug, open, input);
+    }
     function turn(direction) {
       if (!input || input.moving || openingBook) return;
-      if (direction > 0 && !face.current) {
-        openFolioBook(book.current, work.slug, open, input);
-        return;
-      }
-      if (direction < 0 && !face.current)
+      if (!face.current)
         book.current.querySelector(".folio-copy").scrollTop = 0;
-      face.current = direction < 0;
+      angle.current += direction * 180;
+      book.current.style.setProperty("--rotation", angle.current + "deg");
+      face.current = !face.current;
       setBack(face.current);
     }
 
@@ -470,14 +481,28 @@ window.createFolioBook = function (React) {
             "data-testid": "book-cover",
             inert: back,
             "aria-label": "Read " + work.englishTitle,
-            onClick: () => turn(1),
+            onClick: read,
           },
           children,
         ),
         h("div", { className: "folio-edge" }),
+        h("div", { className: "folio-edge spine" }),
         h(
           "div",
-          { className: "folio-back", inert: !back },
+          {
+            className: "folio-back",
+            inert: !back,
+            role: "button",
+            tabIndex: back ? 0 : -1,
+            "aria-label": "Read " + work.englishTitle,
+            onClick: read,
+            onKeyDown: (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                read();
+              }
+            },
+          },
           h(
             "div",
             {
@@ -487,15 +512,6 @@ window.createFolioBook = function (React) {
                 work.summaryLanguage ?? (work.language === "es" ? "es" : "en"),
             },
             work.summary,
-          ),
-          h(
-            "button",
-            {
-              type: "button",
-              className: "folio-return",
-              onClick: () => turn(1),
-            },
-            "Front cover →",
           ),
         ),
       ),

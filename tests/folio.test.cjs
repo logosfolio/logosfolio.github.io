@@ -122,9 +122,10 @@ function cover() {
     removeEventListener(name) { delete handlers[name]; },
     setPointerCapture() {},
   };
-  const el = {style:{setProperty(){}}, closest:()=>target, querySelector:()=>({})};
+  let angle, tap;
+  const el = {style:{setProperty(k,v){if(k==="--rotation") angle=v}}, closest:()=>target, querySelector:()=>({})};
   const react = {
-    createElement:()=>null,
+    createElement:(tag,props)=>{if(props.className==="folio-front") tap=props.onClick},
     useLayoutEffect:fn=>effects.push(fn),
     useRef:value=>({current:value === null ? el : value}),
     useState:()=>[back, value=>back=value],
@@ -143,20 +144,19 @@ function cover() {
       handlers.pointermove(release);
       handlers[end]({...release, type:end});
     },
-    back:()=>back, opens:()=>opens, cleanup, handlers, input
+    angle:()=>angle, tap, back:()=>back, opens:()=>opens, cleanup, handlers, input
   };
 }
 
-test("swipe left shows the summary, right returns, then right opens the reader", () => {
+test("both directions rotate continuously and only a press opens the reader", () => {
   const c = cover();
-  c.swipe(-110);
-  assert.equal(c.back(),true);
-  c.swipe(-90);
-  assert.equal(c.back(),true);
-  c.swipe(120);
-  assert.equal(c.back(),false);
+  for (const [dx, angle, back] of [[-110,-180,true],[-90,-360,false],[120,-180,true],[130,0,false],[90,180,true]]) {
+    c.swipe(dx);
+    assert.equal(c.back(),back);
+    assert.equal(c.angle(),angle+"deg");
+  }
   assert.equal(c.opens(),0);
-  c.swipe(130);
+  c.tap();
   assert.equal(c.opens(),1);
   c.cleanup();
   assert.deepEqual(c.handlers,{});

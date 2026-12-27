@@ -1534,8 +1534,8 @@ __d(function(g, require, i, a, module, exports, deps) {
     const compact = feature && featureHeight < 205;
     const gap = wide ? 48 : 16;
     const size = !feature ? Math.max(96,Math.min(138,width*.31))
-      : stacked ? Math.min(304,width*.77,(featureHeight-182)/1.43)
-      : Math.max(32,Math.min(wide?350:240,width*.46,(featureHeight-18)/1.43));
+      : stacked ? Math.min(440,width*.94,(featureHeight-116)/1.43)
+      : Math.max(32,Math.min(wide?480:280,width*.55,(featureHeight-18)/1.43));
     const open = () => router.push({pathname:"/read/[slug]",params:{slug:work.slug}});
     const minutes = work.readingMinutes + (work.translationMinutes && work.translationMinutes!==work.readingMinutes
       ? " / "+work.translationMinutes : "") + " min";
@@ -1547,9 +1547,7 @@ __d(function(g, require, i, a, module, exports, deps) {
         !!position?.rating && h(Text,{style:[styles.dim,{color:gold}]},"★ "+position.rating+"/5")),
       h(Text,{numberOfLines:compact?1:feature?2:undefined,
         style:[styles.heading,{marginTop:wide?12:6},wide&&{fontSize:36,lineHeight:42},stacked&&{textAlign:"center"}]},work.englishTitle),
-      showAuthor && (!compact || featureHeight>116) && (feature
-        ? h(Text,{style:[styles.dim,{color:gold,marginTop:6}]},work.authorName)
-        : h(Inline,{onPress:()=>router.push({pathname:"/authors/[slug]",params:{slug:work.authorSlug}})},work.authorName))
+      !feature && showAuthor && h(Inline,{onPress:()=>router.push({pathname:"/authors/[slug]",params:{slug:work.authorSlug}})},work.authorName)
     );
     return h(View,{style:{width,height:featureHeight,gap,flexDirection:stacked?"column":"row",
         alignItems:feature?"center":"flex-start"}},
@@ -1557,14 +1555,11 @@ __d(function(g, require, i, a, module, exports, deps) {
         h(WorkCover,{work,width:size})) :
       h(Pressable,{accessibilityRole:"button",accessibilityLabel:action+" "+work.englishTitle,
         testID:"book-cover",style:({pressed})=>({opacity:pressed?.8:1}),
-        onPress:open},
+        onPress:event=>window.openFolioBook(event.currentTarget,work.slug,open)},
         h(WorkCover,{work,width:size})),
       h(View,{style:stacked?{width:"100%"}:{flex:1,minWidth:0}},
         heading,
-        feature ? !compact && h("div",{className:"folio-guide"+(stacked?" stacked":"")},
-          h("button",{type:"button",onClick:()=>folioInput?.turn?.(-1)},"← Summary"),
-          h("button",{type:"button",onClick:()=>folioInput?.turn?.(1)},"Read →"))
-          : h(Summary,{work,spaced:true})));
+        !feature && h(Summary,{work,spaced:true})));
   };
 },1306,[3,1307,242,188,109,475,784,781,779,1308]);
 __d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),_e.EditorialText=c,_e.Summary=function(n){const s=(0,e.c)(5),{work:l,spaced:t,lines:o}=n,y=l.summaryLanguage??("es"===l.language?"es":"en");let f;s[0]!==y||s[1]!==o||s[2]!==t||s[3]!==l.summary?(f=(0,u.jsx)(c,{language:y,spaced:t,lines:o,children:l.summary}),s[0]=y,s[1]=o,s[2]=t,s[3]=l.summary,s[4]=f):f=s[4];return f};var e=r(d[0]);r(d[1]);var n,s=r(d[2]),l=(n=s)&&n.__esModule?n:{default:n},t=r(d[3]),u=r(d[4]);function c(n){const s=(0,e.c)(13),{language:c,children:o,spaced:y,selectable:f,lines:_}=n,b=void 0===c?"en":c;let p,x,h,j;return s[0]!==y?(p=y&&{marginVertical:8},s[0]=y,s[1]=p):p=s[1],s[2]!==p?(x=[t.styles.text,p],s[2]=p,s[3]=x):x=s[3],s[4]!==o||s[5]!==b?(h=(0,u.jsx)("span",{lang:b,children:o}),s[4]=o,s[5]=b,s[6]=h):h=s[6],s[7]!==b||s[8]!==_||s[9]!==f||s[10]!==x||s[11]!==h?(j=(0,u.jsx)(l.default,{accessibilityLanguage:b,selectable:f,numberOfLines:_,style:x,children:h}),s[7]=b,s[8]=_,s[9]=f,s[10]=x,s[11]=h,s[12]=j):j=s[12],j}},1307,[1525,104,188,779,2]);
@@ -1575,11 +1570,36 @@ __d(function(g,r,_i,a,m,_e,d){"use strict";function t(t){return t&&t.__esModule?
   ["#b5cdd1","#213750"],["#552335","#ffdb95"],["#e7b393","#532a22"]
 ];
 const engravings = [
-  [/sail|captain|fisher|fish$|diver|lorelei|poseidon|ironsides|inchcape|casabianca|annabel|ship|sea-|voyage|hermits|ulysses|odysse/,
+  // Fine-line plates share the original arch, ink and stroke weight.
+  [/rapunzel|blue-beard|briar-rose|notre-dame|sorcerer/,
+    "M21 67Q42 56 60 62T99 66M42 62L45 31H69L72 64M40 31L57 9L74 31ZM50 30L57 9L64 30M57 9V4L71 7L57 9M44 35H70M53 49V42Q57 34 61 42V49ZM49 49H65M46 54h7M62 58h8M63 46Q77 49 74 57T91 65M63 49Q74 51 71 57T83 67"],
+  [/cinder|twenty-years|dream-of-an-hour|odes-1-11|idleness/,
+    "M40 14H80V19H40ZM40 61H80V66H40ZM44 19V61M76 19V61M49 19C49 36 57 34 58 40C57 46 49 44 49 61M71 19C71 36 63 34 62 40C63 46 71 44 71 61M51 28H69L60 37ZM60 43v2m0 4v1M50 60L60 53L70 60M33 31v10m-5 -5h10M87 43v10m-5 -5h10"],
+  [/frog-king|king-thrushbeard|happy-prince|snow-white|riquet|thule/,
+    "M32 30L42 55H78L88 30L72 41L60 20L48 41ZM42 55V61H78V55M41 51H79M60 31L55 41L60 48L65 41ZM57 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M29 27a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M85 27a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M47 58h4m7 0h4m7 0h4"],
+  [/queen-bee|zanganos|hormiga|formigas|grasshopper|dove-and-ant/,
+    "M56 28Q53 19 60 18Q67 19 64 28M58 19Q55 12 49 13M62 19Q65 12 71 13M60 26C46 26 47 53 60 64C73 53 74 26 60 26ZM50 36C27 1 16 51 50 41C27 43 38 67 52 45M70 36C93 1 104 51 70 41C93 43 82 67 68 45M51 37H69M51 43H69M52 49H68M55 55H65M33 32L48 39M87 32L72 39"],
+  [/winter-evening|vision|dream-within|blynken|christmas|morada-del-cielo|clouds|orphan/,
+    "M63 13A26 26 0 1 0 86 49A24 24 0 0 1 63 13ZM46 24Q28 51 60 61M77 18L79 26L86 28L79 30L77 38L75 30L68 28L75 26ZM91 39v8m-4 -4h8M57 37v8m-4 -4h8M29 49v10m-5 -5h10"],
+  [/oak-and-reed|daphne|eclogue|egloga|hansel|red-cap|riding-hood|huntsman/,
+    "M22 66Q60 57 98 66M49 63Q58 57 56 39L43 30M71 63Q62 57 64 40L77 27M60 60V22M60 33L52 24M60 47L47 40M60 38L68 29M54 46Q41 54 38 44Q21 42 33 29Q30 18 46 19Q52 6 62 14Q76 8 79 23Q95 23 89 36Q96 47 79 48Q70 55 64 47M38 34l4 3m28 6l8 -6M33 64l-4 -7m4 7l4 -9M84 64l-3 -7l5 3"],
+  [/necklace|treasure|piedras|fairy|magi/,
+    "M30 32L45 17H75L90 32L60 64ZM30 32H90M45 17L50 32L60 64L70 32L75 17M50 32L60 17L70 32M37 31L46 23M29 46v10m-5 -5h10M91 46v10m-5 -5h10M60 8v5"],
+  [/masque|fear|corps[e]|dance-of-death/,
+    "M29 24Q47 16 60 30Q73 16 91 24Q90 57 69 50L60 59L51 50Q30 57 29 24ZM36 32Q46 29 54 40Q40 45 36 32ZM84 32Q74 29 66 40Q80 45 84 32ZM60 36V51M60 21L55 15L60 9L65 15ZM32 44Q18 50 28 63Q28 54 40 52M88 44Q102 50 92 63Q92 54 80 52"],
+  [/campana|requiem|churchyard|death-of-a-government/,
+    "M32 55Q43 50 43 35C43 11 77 11 77 35Q77 50 88 55V59H32ZM39 50H81M48 44Q46 27 55 24M56 18V14A4 4 0 0 1 64 14V18M54 59A6 6 0 0 0 66 59M32 27l5 5m-11 5l9 2m53 -12l-5 5m11 5l-9 2"],
+  [/letter|message|vanka|correspondences|good-news|proposal/,
+    "M28 27H92V65H28ZM28 27L54 45M92 27L66 45M28 65L52 44M92 65L68 44M52 46a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M56 46l4 -4l4 4l-4 4ZM39 27L60 12L81 27M47 26L60 17L73 26"],
+  [/grenadier|brigade|sennacherib|glove|amores-1-9/,
+    "M60 12Q69 24 85 23Q85 54 60 66Q35 54 35 23Q51 24 60 12ZM60 19Q69 27 80 28Q79 50 60 60Q41 50 40 28Q51 27 60 19ZM60 26V55M47 38H73M50 46l4 4m16 -4l-4 4"],
+  [/swan|pato/,
+    "M23 60Q33 55 43 60T63 60T83 60T103 60M36 64H48M59 66H83M39 57Q28 51 27 38Q41 47 54 40Q72 35 73 54Q84 42 70 31C52 11 86 6 84 25L92 30L80 28Q80 17 73 21C64 26 104 47 77 58M33 43Q50 57 66 46M43 52Q54 58 66 51M79 19h1"],
+  [/pirata|sail|captain|fisher|fish$|diver|lorelei|poseidon|ironsides|inchcape|casabianca|annabel|ship|sea-|voyage|hermits|ulysses|odysse/,
     "M60 10V59M61 11l13 4-13 4M56 19Q36 32 33 53Q46 49 56 53ZM64 23Q79 40 85 54L64 51ZM29 57Q60 63 90 57L80 65H39ZM42 47Q45 37 51 31M70 36l9 13M15 63q5-5 10 0t10 0M85 63q5-5 10 0t10 0M24 34q6-3 9 2 1-5 7-6M78 25q7-1 8 4 4-4 9-2"],
-  [/raven|nightingale|cranes|bird|owl|swallow|thrush|eagle|dove/,
+  [/cuervo|golondrina|cuclillo|perdizes|stork|chichibio|raven|nightingale|cranes|bird|owl|swallow|thrush|eagle|dove/,
     "M24 63L95 57M48 60l4-8M58 60l2-8M27 58L46 39Q65 37 68 25Q73 11 85 23L96 28L85 29Q81 51 61 53L48 52L28 66M81 23l1 1M40 50Q55 48 70 33Q63 47 47 48M46 43l-17-3 13 8M70 30Q74 33 83 33M77 57Q79 45 95 43Q90 53 77 57Z"],
-  [/rose|briar|flower|garden|spring|narciss|hyacinth|daffodil|lonely-as-a-cloud|queen-bee/,
+  [/flor-de|rose|briar|flower|garden|spring|narciss|hyacinth|daffodil|lonely-as-a-cloud|queen-bee/,
     "M59 66Q53 50 61 39M57 59Q40 60 32 44Q50 41 57 59ZM59 52Q69 34 88 42Q79 55 59 52ZM37 47l16 10M65 49l17-6M60 40Q45 38 42 20Q53 19 61 31Q69 20 80 20Q76 40 60 40ZM48 20Q47 12 56 14Q61 7 67 14Q76 12 74 21M53 22Q53 14 62 16Q72 17 65 25Q55 30 57 20Q62 16 64 21M60 40L61 31"],
   [/cat-|black-cat|pussy-cat|fox|wolf|mouse|dog|chameleon|tikki|mowgli/,
     "M42 64Q31 51 36 36L30 14L49 27Q60 23 71 27L90 14L84 36Q89 51 78 64M41 37Q51 36 54 44Q46 46 41 37ZM79 37Q69 36 66 44Q74 46 79 37ZM48 39v4M72 39v4M55 48h10l-5 5ZM60 53Q52 61 48 55M60 53Q68 61 72 55M51 51L22 47M51 54L21 57M69 51L98 47M69 54L99 57M37 24l4 10 5-4ZM83 24l-4 10-5-4Z"],
@@ -1587,7 +1607,7 @@ const engravings = [
     "M28 31L60 12L92 31ZM40 28L60 17L80 28ZM26 34H94M23 64H97M28 60H92M32 37H88M34 40V57M41 40V57M49 40V57M56 40V57M64 40V57M71 40V57M79 40V57M86 40V57M37 41V56M52 41V56M67 41V56M82 41V56"],
   [/love|heart|bride|marriage|cupid|desiree|friend|magi|ganymede/,
     "M60 63C46 48 27 41 31 27C35 12 53 13 60 26C67 13 85 12 89 27C93 41 74 48 60 63ZM60 56C50 46 33 36 36 27Q42 14 55 26M80 28L98 12M90 13l8-1-1 8M29 65l21-20M32 62l-10 1 8-8 10-1M46 30v10m-5-5h10"],
-  [/music|quartette|chorus|singing|song|lyre|dance|ballad/,
+  [/flautista|music|quartette|chorus|singing|song|lyre|dance|ballad/,
     "M51 51V24L80 16V44M51 30l29-8M51 51a9 6 -25 1 1 -1 -3M80 44a9 6 -25 1 1 -1 -3M20 38Q40 29 60 38T100 38M20 44Q40 35 60 44T100 44M20 50Q40 41 60 50T100 50M20 56Q40 47 60 56T100 56"]
 ];
 function engraving(slug) {
@@ -1916,11 +1936,10 @@ __d(
       const { journal: C, update: T } = (0, S.useShelf)(),
         L = (0, x.useRouter)(),
         { width: W, height: I, fontScale: N } = (0, g.default)(),
-        O = "dark" === (0, h.default)(),
-        Y = O ? k.paper : k.ink,
-        _ = O ? k.gold : "#794e28",
-        E = O ? k.ink : "#fffefa",
-        A = O ? "#73562b" : "#f2d38d",
+        Y = "#000",
+        _ = "#794e28",
+        E = "#fffefa",
+        A = "#f2d38d",
         H = (0, l.useMemo)(() => (0, w.indexBook)(t), [t]),
         V = C.positions[t.slug],
         K = V?.version === t.version ? V : void 0,
@@ -2143,7 +2162,7 @@ __d(
               width: "100%",
               maxWidth: 744,
               borderTopWidth: 1,
-              borderColor: O ? "#614f3b" : "#d7c6a9",
+              borderColor: "#d7c6a9",
               paddingHorizontal: 18,
               paddingVertical: 7,
             },

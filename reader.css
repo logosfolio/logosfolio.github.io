@@ -159,11 +159,8 @@ body,
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translateZ(-8px);
+  transform: translateZ(-8px) rotateY(var(--rotation, 0deg));
   transition: transform 660ms cubic-bezier(0.36, 0.02, 0.18, 1);
-}
-.folio-volume[data-back="true"] .folio-binding {
-  transform: translateZ(-8px) rotateY(-180deg);
 }
 .folio-front,
 .folio-back,
@@ -203,7 +200,7 @@ body,
   transform: rotateY(180deg) translateZ(8px);
   display: flex;
   flex-direction: column;
-  padding: 10% 11% 8% 9%;
+  padding: 8% 10% 8% 8%;
   border-radius: 6px 3px 3px 6px;
   color: var(--foil);
   background:
@@ -236,7 +233,7 @@ body,
   scrollbar-width: thin;
   overflow-wrap: anywhere;
   font:
-    clamp(14px, 6.2cqw, 20px)/1.42 Georgia,
+    clamp(14px, 5.4cqw, 19px)/1.38 Georgia,
     serif;
 }
 .folio-copy::before {
@@ -245,41 +242,6 @@ body,
   text-align: center;
   font-size: 10cqw;
   margin-bottom: 0.5em;
-}
-.folio-return,
-.folio-guide button {
-  color: inherit;
-  background: transparent;
-  border: 0;
-  font: inherit;
-  padding: 6px 0;
-  cursor: pointer;
-}
-.folio-return {
-  margin: 6% auto 0;
-  border-top: 1px solid;
-  font:
-    italic clamp(12px, 5.3cqw, 17px)/1.3 Georgia,
-    serif;
-}
-.folio-guide {
-  display: flex;
-  gap: 24px;
-  margin-top: 8px;
-  font:
-    italic 15px/20px Georgia,
-    serif;
-  color: #d6b57d;
-}
-.folio-guide.stacked {
-  justify-content: center;
-}
-.folio-guide button:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-:has(> .folio-volume[data-back="true"]) .folio-guide {
-  visibility: hidden;
 }
 .folio-opening {
   position: fixed;
@@ -329,11 +291,6 @@ body,
   .folio-copy::before {
     display: none;
   }
-  .folio-return {
-    margin-top: 4px;
-    padding: 3px 0;
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .folio-paper::before {
@@ -347,4 +304,12 @@ body,
       opacity: 0;
     }
   }
+}
+
+.folio-back {
+  cursor: pointer;
+}
+.folio-edge.spine {
+  left: -7px;
+  background: var(--cloth);
 }
