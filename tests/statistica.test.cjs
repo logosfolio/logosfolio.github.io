@@ -85,3 +85,75 @@ test("Folio default choices include every option and empty selection is respecte
   assert.deepEqual(journal.folioFilters.language,[]);
   assert.equal(window.logosLibrary.edition(works[1],journal.folioFilters),null);
 });
+
+test("editing and deleting manual entries preserves catalog credits and recomputes totals",()=>{
+  const oldDay={words:850,credited:{"x@1":[1]},short:[],activity:{x:{words:350,pages:1}},goal:{words:1000,short:false}};
+  const base={...empty(),days:{"2026-12-26":oldDay},positions:{x:{finished:true,finishedOn:"2026-12-26"}}};
+  const id="manual:book", other="manual:other";
+  let j=api.addReading(base,{id,title:"Original",author:"Old author",pages:9,words:1000,day:"2026-12-26",finished:true,rating:3},date);
+  j=api.addReading(j,{id:other,title:"Other book",pages:6,words:300,day:"2026-12-26",finished:true},date);
+  assert.equal(j.days["2026-12-26"].words,2150);
+  j=api.editBook(j,id,{title:"Corrected",author:"Updated author",finishedOn:"2026-12-26",rating:4},date);
+  assert.equal(j.books[id].title,"Corrected");assert.equal(j.books[id].rating,4);
+  j=api.editReading(j,id,"2026-12-26",{day:date,pages:12,words:1200},date);
+  assert.equal(j.days["2026-12-26"].words,1150);
+  assert.equal(j.days[date].words,1200);
+  assert.equal(j.books[id].finishedOn,date);
+  assert.deepEqual(j.days["2026-12-26"].credited,oldDay.credited);
+  assert.deepEqual(j.positions,base.positions);
+  assert.equal(api.manualEntries(j,id).length,1);
+  const untouched=j;
+  assert.throws(()=>api.editReading(j,id,date,{day:date,pages:-1,words:1000},date));
+  assert.deepEqual(j,untouched);
+  j=api.removeReading(j,id,date);
+  assert.equal(j.days[date],undefined);
+  assert.ok(j.books[id]); // deleting an entry doesn't delete its book
+  assert.equal(api.finishedBooks(j,catalog).find(b=>b.id===id).counts,undefined);
+  j=api.removeBook(j,other);
+  assert.equal(j.books[other],undefined);
+  assert.deepEqual(j.days["2026-12-26"],oldDay);
+  assert.deepEqual(j.positions,base.positions);
+  assert.equal(api.streaks(j.days,date).earned,0);
+  assert.deepEqual(base.days["2026-12-26"],oldDay);
+});
+
+test("manual entry edits merge same-day records, retain the goal and protect native data",()=>{
+  const id="manual:example", item={id,title:"Book",pages:3,words:900,finished:false};
+  let j=api.addReading({...empty(),dailyGoal:{words:600,short:false}},{...item,day:date},date);
+  j=api.editReading(j,id,date,{day:date,pages:4,words:750},date);
+  assert.deepEqual(j.days[date].goal,{words:600,short:false});
+  j=api.addReading(j,{...item,day:"2026-12-26"},date);
+  j=api.editReading(j,id,"2026-12-26",{day:date,pages:5,words:1500},date);
+  assert.deepEqual(j.days[date].activity[id],{pages:9,words:2250});
+  assert.equal(j.days[date].words,2250);
+  assert.equal(j.days["2026-12-26"],undefined);
+  j=api.editBook(j,id,{title:"Book",author:"",finishedOn:date,rating:5},date);
+  j=api.editBook(j,id,{title:"Book",author:"",finishedOn:"",rating:5},date);
+  assert.equal(api.finishedBooks(j,catalog).length,0);
+  assert.equal(j.books[id].rating,undefined);
+  assert.equal(api.removeBook(j,"x"),j);
+  assert.equal(api.removeReading(j,"x",date),j);
+  assert.throws(()=>api.editBook(j,id,{title:"Book",finishedOn:"2026-02-30"},date));
+});
+
+test("calendar selection highlights exactly one chart bucket even outside the trailing period",()=>{
+  for(const period of ["week","month","year"]) for(const selected of [date,"2026-12-20","2026-08-10","2024-01-01"]){
+    const end=api.chartEnd(date,selected,period);
+    assert.ok(end<=date);
+    const selectedBuckets=api.series({},end,period).filter(b=>api.bucketContains(b,selected));
+    assert.equal(selectedBuckets.length,1,period+" "+selected);
+  }
+  assert.equal(api.chartEnd(date,"2026-12-25","week"),date);
+  assert.equal(api.chartEnd(date,"2026-11-10","month"),"2026-11-10");
+});
+
+test("Bibliotheca and Atlas use the same responsive cover sizing",()=>{
+  const {coverWidthForCard,atlasCardWidth}=window.logosLibrary;
+  for(const viewport of [320,390,560,861,920,1440]){
+    const width=Math.min(1120,viewport-(viewport<600?40:72));
+    const columns=width>=860?2:1;
+    assert.equal(coverWidthForCard(atlasCardWidth(viewport)),Math.max(96,Math.min(138,Math.floor((width-36*(columns-1))/columns)*.31)));
+  }
+  assert.match(app,/window\.logosLibrary\.coverWidthForCard\(width\)/);
+  assert.match(fs.readFileSync(root+"statistica.js","utf8"),/coverWidthForCard\(window\.logosLibrary\.atlasCardWidth\(viewport\)\)/);
+});

@@ -40,7 +40,7 @@ window.logosStats = (() => {
     const {id,day,finished,rating}=item;
     const pages=Number(item.pages), words=Number(item.words), previous=journal.books?.[id];
     const title=previous?.title ?? item.title?.trim(), author=previous?.author ?? item.author?.trim() ?? "";
-    if (typeof id!=="string" || !id.startsWith("manual:") || !title ||
+    if (typeof id!=="string" || !id.startsWith("manual:") || !title || title.length>200 || author.length>150 ||
         !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(dateOf(day).getTime()) ||
         localDay(dateOf(day))!==day || day>today ||
         !Number.isSafeInteger(pages) || pages<0 || !Number.isSafeInteger(words) || words<0 ||
@@ -67,6 +67,60 @@ window.logosStats = (() => {
     return {...journal,books:{...journal.books,[id]:book}};
   }
 
+  // Manual entries are stored as one aggregate per book and local date.
+  // Mutations only adjust that aggregate, preserving automatic reader credits.
+  function manualEntries(journal,id) {
+    return Object.entries(journal.days).filter(([,entry])=>entry.activity?.[id])
+      .map(([day,entry])=>({day,...entry.activity[id]})).sort((a,b)=>b.day.localeCompare(a.day));
+  }
+  function validDate(day,today) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(day) && !isNaN(dateOf(day)) && localDay(dateOf(day))===day && day<=today;
+  }
+  function editBook(journal,id,fields,today=localDay()) {
+    if (!id?.startsWith("manual:") || !journal.books?.[id]) throw Error("This manual book no longer exists.");
+    const title=fields.title?.trim(), author=fields.author?.trim() ?? "", finishedOn=fields.finishedOn;
+    if (!title || title.length>200 || author.length>150 || finishedOn && !validDate(finishedOn,today) ||
+      fields.rating!=null && ![1,2,3,4,5].includes(fields.rating)) throw Error("Enter a title and a valid completion date.");
+    const updated={...journal.books[id],title,author};
+    if (finishedOn) {updated.finishedOn=finishedOn;if(fields.rating!=null)updated.rating=fields.rating;else delete updated.rating}
+    else {delete updated.finishedOn;delete updated.rating}
+    return {...journal,books:{...journal.books,[id]:updated}};
+  }
+  function removeReading(journal,id,day) {
+    if (!id?.startsWith("manual:") || !journal.books?.[id]) return journal;
+    const old=journal.days[day], counts=old?.activity?.[id];
+    if (!counts) return journal;
+    const activity={...old.activity};delete activity[id];
+    const entry={...old,activity,words:Math.max(0,old.words-counts.words)};
+    const days={...journal.days};
+    if (!entry.words && !Object.keys(activity).length && !Object.values(entry.credited??{}).some(ids=>ids.length) && !entry.short?.length) delete days[day];
+    else days[day]=entry;
+    return {...journal,days};
+  }
+  function editReading(journal,id,from,item,today=localDay()) {
+    if(!id?.startsWith("manual:") || !journal.books?.[id] || !journal.days[from]?.activity?.[id]) throw Error("This manual reading entry no longer exists.");
+    const oldGoal=journal.days[from].goal;
+    let next=removeReading(journal,id,from);
+    // Preserve the original day's goal while replacing an entry on that day.
+    if(item.day===from && !next.days[from] && oldGoal)
+      next={...next,days:{...next.days,[from]:{...emptyDay(),goal:oldGoal}}};
+    next=addReading(next,{id,day:item.day,pages:item.pages,words:item.words,finished:false},today);
+    if(from!==item.day && journal.books[id].finishedOn===from)
+      next={...next,books:{...next.books,[id]:{...next.books[id],finishedOn:item.day}}};
+    return next;
+  }
+  function removeBook(journal,id) {
+    if (!id?.startsWith("manual:") || !journal.books?.[id]) return journal;
+    let next=journal;
+    for(const {day} of manualEntries(journal,id)) next=removeReading(next,id,day);
+    const books={...next.books};delete books[id];
+    return {...next,books};
+  }
+
+  const periodLength=period=>period==="week"?7:period==="month"?30:365;
+  const chartEnd=(today,selected,period)=>selected<offset(today,1-periodLength(period))?selected:today;
+  const bucketContains=(bucket,day)=>bucket.from<=day&&day<=bucket.to;
+
   function streaks(days,today) {
     let current=0, cursor=qualified(days[today])?today:offset(today,-1);
     while (qualified(days[cursor])) { current++;cursor=offset(cursor,-1); }
@@ -79,7 +133,7 @@ window.logosStats = (() => {
   }
 
   function series(days,today,period) {
-    const length=period==="week"?7:period==="month"?30:365;
+    const length=periodLength(period);
     const size=period==="year"?12:length;
     return Array.from({length:size},(_,i)=>{
       const start=Math.floor(i*length/size), end=Math.floor((i+1)*length/size)-1;
@@ -176,10 +230,10 @@ window.logosStats = (() => {
 
   function laurel(h,props={}) {return h("img",{src:"/laurel.svg?v=crest2",alt:"","aria-hidden":true,...props});}
 
-  function Dashboard({React,journal,day,works}) {
+  function Dashboard({React,journal,day,works,preview,manage}) {
     const h=React.createElement, [selected,select]=React.useState(day), [month,setMonth]=React.useState(day.slice(0,7)+"-01"),
       [period,setPeriod]=React.useState("month"),[metric,setMetric]=React.useState("words");
-    const entries=journal.days, streak=streaks(entries,day), buckets=series(entries,day,period);
+    const entries=journal.days, streak=streaks(entries,day), end=chartEnd(day,selected,period), buckets=series(entries,end,period);
     const sum=key=>buckets.reduce((s,b)=>s+b[key],0);
     const max=Math.max(1,...buckets.map(b=>b[metric]));
     const monthDate=dateOf(month), monthEnd=new Date(monthDate.getFullYear(),monthDate.getMonth()+1,0,12).getDate();
@@ -196,6 +250,7 @@ window.logosStats = (() => {
       h("div",{className:"stats-streaks"},streakCard(streak.current,"Current streak · days"),streakCard(streak.longest,"Longest streak · days"),streakCard(streak.earned,"Laurels earned")),
       h("section",{className:"stats-panel calendar-panel"},
         h("div",{className:"stats-panel-heading"},h("h2",null,"Reading calendar"),h("button",{type:"button",className:"stats-link",onClick:()=>choose(day)},"Today")),
+        h("div",{className:"calendar-content"},h("div",{className:"calendar-grid-block"},
         h("div",{className:"stats-month"},h("button",{type:"button","aria-label":"Previous month",onClick:()=>moveMonth(-1)},"‹"),
           h("strong",null,dateLabel(month,{month:"long",year:"numeric"})),
           h("button",{type:"button","aria-label":"Next month",disabled:month.slice(0,7)>=day.slice(0,7),onClick:()=>moveMonth(1)},"›")),
@@ -206,24 +261,26 @@ window.logosStats = (() => {
             "aria-pressed":key===selected,"aria-current":key===day?"date":undefined,onClick:()=>choose(key)},
               h("span",null,dateOf(key).getDate()),qualified(entries[key])?laurel(h):entries[key]?h("i",null):null)
             :h("span",{key:"blank"+i}))),
-        h("div",{className:"stats-calendar-legend"},h("span",null,laurel(h),"Goal met"),h("span",null,h("i",null),"Reading logged"),h("span",null,h("b",null),"Selected day")),
+        h("div",{className:"stats-calendar-legend"},h("span",null,laurel(h),"Goal met"),h("span",null,h("i",null),"Reading logged"),h("span",null,h("b",null),"Selected day"))),
         h("div",{className:"day-details"},
           h("h3",null,todayActive?"Today · "+dateLabel(selected,{day:"numeric",month:"long"}):dateLabel(selected)),
           h("div",{className:"day-totals"},stat(activityPages(details),"Pages recorded"),stat(details?.words??0,"Words read")),
           worksToday.length?h("ul",{className:"day-books"},...worksToday.map(book=>h("li",{key:book.id},h("div",null,h("strong",null,book.title),h("span",null,book.author)),
-            h("span",null,book.counts?number(book.counts.pages)+" p · "+number(book.counts.words)+" words":"Counts unavailable")))):h("p",{className:"stats-muted"},"No books logged for this day."),
-          legacy&&h("p",{className:"stats-muted"},"Earlier reading records include word totals, but not exact page or per-book counts."))),
+            h("div",{className:"day-book-counts"},h("span",null,book.counts?number(book.counts.pages)+" p · "+number(book.counts.words)+" words":"Counts unavailable"),
+              !preview&&journal.books?.[book.id]&&h("button",{type:"button",className:"stats-link mini-edit","aria-label":"Edit reading entry for "+book.title,onClick:()=>manage(book.id,selected)},"Edit"))))):h("p",{className:"stats-muted"},"No books logged for this day."),
+          legacy&&h("p",{className:"stats-muted"},"Earlier reading records include word totals, but not exact page or per-book counts.")))),
       h("section",{className:"stats-panel"},
         h("div",{className:"stats-panel-heading"},h("h2",null,"Reading activity"),
           h("div",{className:"stats-segments"},...["week","month","year"].map(p=>h("button",{key:p,type:"button","aria-pressed":p===period,onClick:()=>setPeriod(p)},p[0].toUpperCase()+p.slice(1))))),
         h("div",{className:"stats-totals"},stat(sum("words"),"Words"),stat(sum("pages"),"Pages recorded"),stat(sum("laurels"),"Laurels")),
-        h("div",{className:"stats-chart-heading"},h("small",null,dateLabel(buckets[0].from,{day:"numeric",month:"short"})+" – "+dateLabel(day,{day:"numeric",month:"short"})),
+        h("div",{className:"stats-chart-heading"},h("small",null,dateLabel(buckets[0].from,{day:"numeric",month:"short",...period==="year"&&{year:"numeric"}})+" – "+dateLabel(end,{day:"numeric",month:"short",...period==="year"&&{year:"numeric"}})),
           h("div",{className:"stats-segments"},...["words","pages"].map(m=>h("button",{key:m,type:"button","aria-pressed":metric===m,onClick:()=>setMetric(m)},m[0].toUpperCase()+m.slice(1))))),
         h("div",{className:"stats-chart"},
           h("div",{className:"chart-axis","aria-hidden":true},h("span",null,number(max)),h("span",null,number(Math.round(max/2))),h("span",null,"0")),
           h("div",{className:"chart-bars",style:{"--bars":buckets.length}},...buckets.map((b,i)=>{
             const label=(b.from===b.to?dateLabel(b.from):dateLabel(b.from,{day:"numeric",month:"short"})+" – "+dateLabel(b.to,{day:"numeric",month:"short"}))+": "+number(b[metric])+" "+metric+", "+b.laurels+" laurels";
-            return h("button",{key:b.from,type:"button",title:label,"aria-label":label,className:"chart-column",onClick:()=>choose(b.to)},
+            const active=bucketContains(b,selected);
+            return h("button",{key:b.from,type:"button",title:label,"aria-label":label,"aria-pressed":active,className:"chart-column"+(active?" selected":""),onClick:()=>choose(active?selected:b.to)},
               h("div",{className:"chart-track"},h("span",{className:"chart-bar",style:{height:(b[metric]/max*100)+"%"}})),
               h("span",{className:"chart-laurel"},b.laurels?laurel(h):null),
               h("small",null,period==="month"&&i%5!==0&&i!==buckets.length-1?"":b.label));
@@ -261,11 +318,101 @@ window.logosStats = (() => {
         h("button",{type:"submit",className:"stats-primary"},"Save reading")));
   }
 
-  function Bibliotheca({React,journal,works,WorkCover,update,openBook,preview}) {
+  function ManualManager({React,journal,day,update,selection,close}) {
+    const h=React.createElement,ref=React.useRef(null);
+    const [id,setId]=React.useState(selection.id??null);
+    const [entryDay,setEntryDay]=React.useState(selection.day??null);
+    const book=journal.books?.[id];
+    React.useLayoutEffect(()=>{const d=ref.current;d.showModal();return()=>d.close()},[]);
+    const list=()=>{setEntryDay(null);setId(null)};
+    return h("dialog",{ref,className:"reading-settings manual-reading-dialog manual-manager","aria-label":"Manage manual books",onClose:close,onClick:window.logosLibrary.dismissBackdrop},
+      h("div",{className:"journal-heading"},h("h2",null,entryDay&&book?"Edit reading entry":book?"Edit book":"Manage books"),
+        h("button",{type:"button","aria-label":"Close manage books",onClick:close},"×")),
+      book?h(React.Fragment,null,
+        h("div",{className:"manager-navigation"},h("button",{type:"button",className:"stats-link",onClick:entryDay?()=>setEntryDay(null):list},entryDay?"‹ Back to book":"‹ All manual books")),
+        entryDay?h(EntryEditor,{key:id+"@"+entryDay,React,journal,id,from:entryDay,day,update,back:()=>setEntryDay(null)}):
+          h(BookEditor,{key:id,React,journal,id,day,update,openEntry:setEntryDay,back:list})):
+        h("div",{className:"manager-list"},
+          ...Object.entries(journal.books??{}).sort(([,a],[,b])=>a.title.localeCompare(b.title)).map(([key,b])=>{
+            const entries=manualEntries(journal,key);
+            return h("button",{type:"button",className:"manager-book",key,onClick:()=>setId(key)},h("span",null,h("strong",null,b.title),h("small",null,b.author||"Unknown author")),
+              h("span",null,b.finishedOn?"Finished":"In progress",h("small",null,entries.length+" reading "+(entries.length===1?"entry":"entries"))),h("i",{"aria-hidden":true},"›"));
+          }),
+          !Object.keys(journal.books??{}).length&&h("p",{className:"stats-muted"},"No manually added books yet. Use Log reading to add one.")));
+  }
+
+  function BookEditor({React,journal,id,day,update,openEntry,back}) {
+    const h=React.createElement,book=journal.books[id],entries=manualEntries(journal,id);
+    const [title,setTitle]=React.useState(book.title),[author,setAuthor]=React.useState(book.author||""),
+      [finishedOn,setFinishedOn]=React.useState(book.finishedOn||""),[rating,setRating]=React.useState(book.rating??null),
+      [error,setError]=React.useState(""),[confirm,setConfirm]=React.useState(false);
+    const [saved,setSaved]=React.useState(false);
+    const field=(label,props)=>h("label",null,label,h("input",props));
+    function submit(e){
+      e.preventDefault();
+      try {
+        const fields={title,author,finishedOn,rating};
+        editBook(journal,id,fields,day);
+        update(j=>editBook(j,id,fields,day));setError("");setSaved(true);
+      }catch(err){setSaved(false);setError(err.message)}
+    }
+    return h(React.Fragment,null,
+      h("form",{className:"manual-reading-form",onSubmit:submit},
+        field("Title",{required:true,maxLength:200,value:title,onChange:e=>{setTitle(e.target.value);setSaved(false)}}),
+        field("Author",{maxLength:150,value:author,onChange:e=>{setAuthor(e.target.value);setSaved(false)}}),
+        field("Completion date (optional)",{type:"date",value:finishedOn,max:day,onChange:e=>{setFinishedOn(e.target.value);setSaved(false)}}),
+        finishedOn&&h("div",{className:"manual-rating"},h("span",null,"Rating (optional)"),stars(React,{value:rating,onChange:n=>{setRating(n);setSaved(false)},compact:true}),
+          rating&&h("button",{type:"button",className:"stats-link",onClick:()=>{setRating(null);setSaved(false)}},"Clear")),
+        error&&h("p",{role:"alert"},error),
+        h("div",{className:"manager-actions"},h("button",{type:"submit",className:"stats-primary"},"Save book"),saved&&h("span",{role:"status"},"Saved"))),
+      h("section",{className:"manager-entries"},
+        h("h3",null,"Reading entries"),
+        entries.length?entries.map(e=>h("div",{key:e.day,className:"manager-entry"},
+          h("div",null,h("strong",null,dateLabel(e.day)),h("small",null,number(e.pages)+" pages · "+number(e.words)+" words")),
+          h("button",{type:"button",className:"stats-link",onClick:()=>openEntry(e.day),"aria-label":"Edit entry for "+dateLabel(e.day)},"Edit"))):
+          h("p",{className:"stats-muted"},"No reading entries for this book.")),
+      confirm?h("div",{className:"manager-confirm",role:"alert"},
+        h("p",null,"Delete “"+book.title+"” and all "+entries.length+" reading "+(entries.length===1?"entry":"entries")+"? Its reading totals will be removed from the calendar, graphs and Bibliotheca."),
+        h("div",{className:"manager-actions"},h("button",{type:"button",className:"stats-danger",onClick:()=>{update(j=>removeBook(j,id));back()}},"Delete book and entries"),
+          h("button",{type:"button",className:"stats-link",onClick:()=>setConfirm(false)},"Cancel"))):
+        h("button",{type:"button",className:"stats-danger",onClick:()=>setConfirm(true)},"Delete book"));
+  }
+
+  function EntryEditor({React,journal,id,from,day,update,back}) {
+    const h=React.createElement,original=journal.days[from]?.activity?.[id];
+    const [date,setDate]=React.useState(from),[pages,setPages]=React.useState(original?.pages??0),[words,setWords]=React.useState(original?.words??0),
+      [error,setError]=React.useState(""),[confirm,setConfirm]=React.useState(false);
+    const field=(label,props)=>h("label",null,label,h("input",props));
+    function submit(e){
+      e.preventDefault();
+      try{
+        const item={day:date,pages,words};
+        editReading(journal,id,from,item,day);
+        update(j=>editReading(j,id,from,item,day));back();
+      }catch(err){setError(err.message)}
+    }
+    if(!original)return h("p",{className:"stats-muted"},"This entry no longer exists.");
+    const merge=date!==from&&journal.days[date]?.activity?.[id];
+    return h(React.Fragment,null,
+      h("p",{className:"manager-entry-title"},journal.books[id].title),
+      h("form",{className:"manual-reading-form",onSubmit:submit},
+        field("Reading date",{required:true,type:"date",value:date,max:day,onChange:e=>setDate(e.target.value)}),
+        h("div",{className:"manual-counts"},field("Pages read",{type:"number",min:0,step:1,required:true,value:pages,onChange:e=>setPages(e.target.value)}),
+          field("Words read",{type:"number",min:0,step:1,required:true,value:words,onChange:e=>setWords(e.target.value)})),
+        merge&&h("p",{className:"stats-muted"},"Entries for this book on the same date will be combined."),
+        error&&h("p",{role:"alert"},error),
+        h("button",{type:"submit",className:"stats-primary"},"Save entry")),
+      confirm?h("div",{className:"manager-confirm",role:"alert"},h("p",null,"Delete this reading entry? Its pages and words will be removed; the book itself will remain."),
+        h("div",{className:"manager-actions"},h("button",{type:"button",className:"stats-danger",onClick:()=>{update(j=>removeReading(j,id,from));back()}},"Delete entry"),
+          h("button",{type:"button",className:"stats-link",onClick:()=>setConfirm(false)},"Cancel"))):
+        h("button",{type:"button",className:"stats-danger",onClick:()=>setConfirm(true)},"Delete entry"));
+  }
+
+  function Bibliotheca({React,journal,works,WorkCover,update,openBook,preview,viewport,manage}) {
     const h=React.createElement,[query,setQuery]=React.useState(""),[order,setOrder]=React.useState("recent");
     const books=sortBooks(finishedBooks(journal,works),order);
     const filtered=books.filter(b=>(b.title+" "+b.author).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
-    const coverWidth=typeof innerWidth==="number"&&innerWidth<=560?Math.max(76,Math.min(110,innerWidth*.23)):116;
+    const coverWidth=window.logosLibrary.coverWidthForCard(window.logosLibrary.atlasCardWidth(viewport));
     return h("div",{className:"bibliotheca"},
       h("div",{className:"library-tools"},h("input",{type:"search",placeholder:"Find a finished book","aria-label":"Search Bibliotheca",value:query,onChange:e=>setQuery(e.target.value)}),
         h("label",{className:"ratings-sort"},"Sort by",h("select",{value:order,onChange:e=>setOrder(e.target.value)},...[["recent","Date · newest"],["oldest","Date · oldest"],["high","Rating · highest"],["low","Rating · lowest"]].map(([v,l])=>h("option",{key:v,value:v},l))))),
@@ -273,12 +420,14 @@ window.logosStats = (() => {
       filtered.length?filtered.map(b=>{
         const rate=value=>update(j=>b.external?setBookRating(j,b.id,value):works.setRating(j,b.id,value));
         const cover=h(WorkCover,{work:b.work,width:coverWidth});
-        return h("article",{key:b.id,className:"bibliotheca-book"},
+        return h("article",{key:b.id,className:"bibliotheca-book",style:{"--cover-width":coverWidth+"px","--cover-height":coverWidth*1.43+"px"}},
           b.external||preview?h("div",{className:"library-cover"},cover):h("button",{type:"button",className:"library-cover","aria-label":"Read "+b.title,onClick:e=>openBook(e.currentTarget,b.id)},cover),
           h("div",{className:"library-book-info"},h("h2",null,b.title),h("span",{className:"library-author"},b.author),
             h("time",null,b.date.label),b.counts&&h("small",null,number(b.counts.pages)+" pages · "+number(b.counts.words)+" words"),
             h("div",{className:"library-rating"},stars(React,{value:b.rating,onChange:rate,label:"Rate "+b.title,compact:true,disabled:preview}),
-              b.rating&&!preview&&h("button",{type:"button",className:"stats-link",onClick:()=>rate(undefined)},"Clear"))));
+              h("div",{className:"library-rating-actions"},
+                b.rating&&!preview&&h("button",{type:"button",className:"stats-link",onClick:()=>rate(undefined)},"Clear"),
+                b.external&&!preview&&h("button",{type:"button",className:"stats-link",onClick:()=>manage(b.id),"aria-label":"Edit "+b.title},"Edit book")))));
       }):h("p",{className:"stats-muted"},query?"No matching finished books.":"Finish a book in Logos or log an external book to start your Bibliotheca."));
   }
 
@@ -292,5 +441,5 @@ window.logosStats = (() => {
       ...corners(false,"M0 13V0H13M0 9Q6 6 9 0M2 8Q2 3 8 2M2 5Q5 5 5 2M0 13q3-4 6-3M13 0q-4 3-3 6"),
       ...corners(true,"M0 9V0H9M0 5L5 0M1 4L4 1M2 7L7 2M4 4l1.6-1.6L7.2 4 5.6 5.6Z")));
   }
-  return {creditActivity,activityPages,activityWords,listDay,addReading,setBookRating,streaks,series,finishedBooks,sortBooks,demoJournal,isDemo,persistDemo,stars,Dashboard,AddReading,Bibliotheca,ornaments};
+  return {creditActivity,activityPages,activityWords,listDay,addReading,setBookRating,manualEntries,editBook,removeBook,editReading,removeReading,chartEnd,bucketContains,streaks,series,finishedBooks,sortBooks,demoJournal,isDemo,persistDemo,stars,Dashboard,AddReading,ManualManager,Bibliotheca,ornaments};
 })();

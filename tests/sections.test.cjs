@@ -114,14 +114,15 @@ test("Logos keeps its sort choices behind a filter toggle", () => {
   assert.equal(render().children[1].children[0],"choices");
 });
 
-test("Logos exposes Statistica, saved passages and Bibliotheca in order", () => {
+test("Logos exposes Statistica, Bibliotheca and Agenda in order", () => {
   const end = app.indexOf("},1335,");
   const source = app.slice(app.lastIndexOf("__d(",end),app.indexOf("]);",end)+3);
-  assert.match(source,/\["Statistica","Saved passages","Bibliotheca"\]/);
+  assert.match(source,/\["Statistica","Bibliotheca","Agenda"\]/);
   assert.match(source,/Stats\.Dashboard/);
   assert.match(source,/Stats\.Bibliotheca/);
   assert.match(source,/if\(!groups\.has\(note\.slug\)\) groups\.set\(note\.slug,\[\]\)/);
   assert.match(source,/Stats\.AddReading/);
+  assert.match(source,/Stats\.ManualManager/);
 });
 
 test("Atlas no longer offers theme or new arrival filters",()=>{

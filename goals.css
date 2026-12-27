@@ -1797,3 +1797,117 @@ button.library-cover {cursor:pointer}
   .stats-calendar-legend {gap:8px}
   .bibliotheca-book {gap:12px}
 }
+
+/* Compact Statistica: the selected day's details sit beside the calendar on
+   wider screens, with a shorter, consistently sized date grid on mobile. */
+.persona.journal {gap:12px}
+.persona.journal > header {padding-top:11px;padding-bottom:12px}
+.persona.journal > header dl {margin-top:9px;padding-top:10px}
+.persona.journal > header h1 {line-height:1.2}
+.persona.journal > header::after {display:none}
+.journal-tabs button {padding-block:9px}
+.journal-control-area {display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.journal-control-area .journal-controls {justify-content:flex-start;gap:6px}
+.journal-control-area .stats-primary {padding:8px 12px}
+.journal-control-area .demo-notice {flex:1 1 auto;gap:8px;padding:5px 10px;font-size:12px}
+.demo-notice .stats-link {font-size:12px;white-space:nowrap}
+.statistica {gap:12px}
+.stats-streaks {gap:7px}
+.streak-card {padding:8px 10px;gap:7px;border-radius:12px}
+.streak-card img {width:clamp(27px,5vw,40px)}
+.streak-card strong {font-size:clamp(22px,3vw,28px)}
+.streak-card span {font-size:11px}
+.stats-panel {gap:10px;padding:clamp(12px,2.6vw,20px);border-radius:16px}
+.stats-panel h2 {font-size:22px}
+.calendar-panel .stats-panel-heading .stats-link {padding-block:3px}
+.calendar-content {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.calendar-grid-block {display:grid;gap:5px;min-width:0}
+.stats-month {grid-template-columns:30px minmax(0,1fr) 30px;gap:8px;font-size:18px}
+.stats-month button {height:28px;font-size:24px;padding:0 0 3px}
+.stats-calendar {gap:4px}
+.stats-weekday {padding:1px 0;font-size:10px}
+.stats-day {aspect-ratio:auto;min-height:33px;max-height:none;height:33px;flex-direction:row;gap:3px;font-size:14px;border-radius:7px}
+.stats-day img {width:17px;height:17px;max-height:none}
+.stats-calendar-legend {gap:7px;font-size:10px;justify-content:flex-start}
+.stats-calendar-legend img {width:15px;height:15px}
+.stats-calendar-legend b {width:9px;height:9px}
+.day-details {padding:10px;gap:7px;border-radius:10px;min-width:0}
+.day-details h3 {font-size:17px}
+.day-totals {gap:8px}
+.day-totals .stat-number strong {font-size:21px}
+.day-totals .stat-number span {font-size:11px}
+.day-books {max-height:118px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.day-books li {gap:6px;margin-top:5px;padding:6px 0 0}
+.day-books li strong {font-size:14px;line-height:1.15}
+.day-books li span {font-size:11px;line-height:1.2}
+.day-book-counts {flex:none;max-width:48%;text-align:right;justify-items:end}
+.day-book-counts .mini-edit {font:11px/1 system-ui;padding:3px 0;min-height:24px}
+.stats-totals {padding-bottom:8px}
+.stats-totals .stat-number strong {font-size:clamp(20px,3.8vw,27px)}
+.stats-chart-heading {gap:6px}
+.chart-column {border-radius:5px;position:relative}
+.chart-column.selected {background:#e7c27b1b;box-shadow:inset 0 0 0 1px #eac57c}
+.chart-column.selected .chart-bar {background:linear-gradient(to top,#c39244,#fff1bf);box-shadow:0 0 7px #f5d39788}
+.chart-column.selected small {color:#fff0be;font-weight:bold}
+.chart-column.selected .chart-laurel {filter:brightness(1.3)}
+.chart-column.selected .chart-track:has(.chart-bar[style="height: 0%;"]) .chart-bar {min-height:2px;background:#f6dca6}
+@media(min-width:640px) {
+  .calendar-content {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px;align-items:stretch}
+  .day-details {align-content:start}
+  .day-books {max-height:143px}
+}
+@media(max-width:480px) {
+  .persona.journal > header {padding-top:8px;padding-bottom:9px}
+  .persona.journal > header dl {margin-top:8px;padding-top:8px}
+  .streak-card {flex-direction:row;text-align:left;gap:4px;padding:8px 5px}
+  .streak-card img {width:25px}
+  .streak-card strong {font-size:21px}
+  .streak-card span {font-size:10px}
+  .stats-day {font-size:13px;gap:2px;height:32px;min-height:32px}
+  .stats-day img {width:15px;height:15px}
+  .day-books {max-height:90px}
+}
+@media(max-width:340px) {
+  .streak-card {flex-direction:column;text-align:center}
+  .stats-day {gap:1px}
+  .stats-day img {width:13px;height:13px}
+}
+
+/* Match Atlas binding dimensions and anchor the pentagon at the foot of the
+   book. Exceptionally long titles can expand naturally rather than clipping. */
+.bibliotheca-book {gap:clamp(12px,2.8vw,22px);align-items:start}
+.library-book-info {display:flex;flex-direction:column;gap:3px;min-height:var(--cover-height);box-sizing:border-box}
+.bibliotheca .library-rating {margin-top:auto;align-items:end;gap:7px;padding-bottom:0}
+.bibliotheca .library-rating .star-wheel.compact {width:clamp(72px,calc(var(--cover-width) * .70),100px);margin:0;align-self:end}
+.bibliotheca .library-rating .star-wheel.compact button {width:clamp(22px,calc(var(--cover-width) * .205),29px);height:clamp(22px,calc(var(--cover-width) * .205),29px);font-size:clamp(16px,calc(var(--cover-width) * .145),21px)}
+.bibliotheca .star-score {font-size:11px}
+.library-rating-actions {display:flex;flex-direction:column;align-items:start;gap:0}
+.library-rating-actions .stats-link {font-size:12px;padding:5px 4px;white-space:normal}
+.library-book-info h2 {font-size:clamp(18px,3vw,25px)}
+.library-book-info time,.library-book-info small {font-size:12px}
+
+/* Manual book and reading-entry editor. All destructive choices have their
+   own confirmation step; no catalog history can be managed here. */
+.manual-manager {width:min(520px,calc(100vw - 24px));max-height:88dvh}
+.manager-navigation {margin:8px 0 0}
+.manager-navigation .stats-link {padding-left:0}
+.manager-list {display:grid;gap:8px;margin-top:12px}
+.manager-book {display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:10px;width:100%;text-align:left;color:#e5d3ae;border:1px solid #655139;border-radius:10px;background:#211c17;padding:12px;cursor:pointer;font:14px/1.35 Georgia,serif}
+.manager-book:hover {background:#393027}
+.manager-book span,.manager-entry>div {display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.manager-book strong,.manager-entry strong {font:normal 16px/1.25 Georgia,serif;color:#fff0d6}
+.manager-book small,.manager-entry small {font:11px/1.3 system-ui;color:#beae95;text-align:left}
+.manager-book>span:nth-child(2) {text-align:right;font:12px/1.2 system-ui;color:#c8c5a2}
+.manager-book i {font-size:22px;font-style:normal}
+.manager-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.manager-actions [role=status] {font:13px/1.3 system-ui;color:#b8d5a5}
+.manager-entries {margin:16px 0 12px;border-top:1px solid #68563e;padding-top:12px}
+.manager-entries h3 {margin:0 0 8px;color:#f8e2b8;font:normal 18px/1.3 Georgia,serif}
+.manager-entry {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #4f4131}
+.manager-entry-title {color:#ead5ae;margin:12px 0 0}
+.manager-confirm {margin-top:12px;border:1px solid #9f6a56;border-radius:10px;padding:12px;background:#422b24;color:#f6d8c3;font:14px/1.5 system-ui}
+.manager-confirm p {margin:0 0 12px}
+.stats-danger {border:1px solid #b97765;background:#4a2d27;color:#ffd0c4;padding:9px 12px;border-radius:9px;cursor:pointer;font:14px/1.2 Georgia,serif}
+.stats-danger:hover {background:#6b392e}
+.manual-manager > .stats-danger {margin-top:12px}
+.stats-danger:focus-visible,.manager-book:focus-visible {outline:2px solid #e7bf7a;outline-offset:2px}

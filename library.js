@@ -383,5 +383,13 @@ window.logosLibrary = (() => {
     };
   }
 
-  return { dismissBackdrop, readDates, ratingOrder, folioRanges, applyFolioRanges, coverEngraving, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField, timeSlider, yearSlider };
+  // Shared Atlas/Bibliotheca dimensions, including Atlas's wide two-column list.
+  function atlasCardWidth(viewport) {
+    const width=Math.min(1120,viewport-(viewport<600?40:72));
+    const columns=width>=860?2:1;
+    return Math.floor((width-36*(columns-1))/columns);
+  }
+  function coverWidthForCard(width) {return Math.max(96,Math.min(138,width*.31));}
+
+  return { atlasCardWidth, coverWidthForCard, dismissBackdrop, readDates, ratingOrder, folioRanges, applyFolioRanges, coverEngraving, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField, timeSlider, yearSlider };
 })();

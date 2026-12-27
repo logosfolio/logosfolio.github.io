@@ -458,3 +458,9 @@ body,
 .star-score {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:normal 18px/1 Georgia,serif;color:#e9cd98;white-space:nowrap;pointer-events:none}
 .star-wheel.compact .star-score {font-size:12px}
 .reader-rating .rating-hint {font-size:13px;color:#baa98f;margin:0 0 4px}
+
+/* Every awarded star carries the same strong gold ring, not just the last. */
+.star-wheel button.lit,.reader-rating .star-wheel button.lit {
+  border:2px solid #f2d292;box-shadow:0 0 0 1px #f2d292;
+}
+.star-wheel button.lit[aria-pressed=true] {box-shadow:0 0 0 1px #f2d292}
