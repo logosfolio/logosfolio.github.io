@@ -151,16 +151,16 @@ test("Folio holds the open cover until the reader browses away",()=>{
   const picks={date:"today",slugs:["a","b"],index:0};
   const positions={};
   let retained=null;
-  const react={useMemo:fn=>fn(), useState:()=>[retained,value=>retained=value],
+  const react={useMemo:fn=>fn(), useRef:()=>({current:null}), useState:()=>[retained,value=>retained=value],
     createElement:(tag,props,...children)=>({tag,props,children})};
   const modules={3:react,267:()=>({width:390,height:800}),475:{useRouter:()=>({})},
     781:{useShelf:()=>({journal:{picks,positions},day:"2026-12-27"})},
-    784:{loadWorks:()=>[]},988:{completedRatings:()=>[]},783:{personalize:(_,p)=>p},779:{styles:{}}};
+    784:{loadWorks:()=>picks.slugs.map(slug=>({slug,language:"en",readingMinutes:4,year:1900}))},988:{completedRatings:()=>[]},783:{personalize:(_,p)=>p},779:{styles:{}}};
   picks.date="2026-12-27";
   const screen={};
   Function("__d","window",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),
     {logosLibrary:library()});
-  const current=()=>screen.default().children[0].children[1].props.picks;
+  const current=()=>screen.default().children[0].children[2].props.picks;
   current().retain();
   positions.a={finished:true};
   assert.equal(current().slugs[current().index],"a");
@@ -226,7 +226,7 @@ test("ratings sort by read date or stars, leaving unrated works last",()=>{
 test("stars can be adjusted twice and an outside click only closes the dialog",()=>{
   const window={logosLibrary:library()};
   Function("window",fs.readFileSync(root+"reader.js","utf8"))(window);
-  const React={useRef:()=>({}),useLayoutEffect(){},createElement:(tag,props,...children)=>({tag,props,children})};
+  const React={useRef:()=>({}),useState:value=>[value,()=>{}],useLayoutEffect(){},createElement:(tag,props,...children)=>({tag,props,children})};
   const values=[];
   const ui=window.ReaderRating({React,work:{},rate:n=>values.push(n),close:()=>assert.fail("auto closed")});
   const stars=ui.children[2].children[0];
@@ -239,4 +239,46 @@ test("stars can be adjusted twice and an outside click only closes the dialog",(
   click(310);
   assert.equal(closed,1);
   assert.deepEqual(values,[3,2]);
+});
+
+
+test("Folio shares the Atlas range control representation and preserves edition filters",()=>{
+  const api=library();
+  const prefs={country:["Germany","United States"],minutesMin:"4",minutes:"15",from:"-300",to:"1900"};
+  assert.deepEqual(api.folioRanges(prefs),{
+    minutesMin:"4",minutes:["15"],yearMin:"300",fromEra:"BCE",yearMax:"1900",throughEra:""
+  });
+  assert.deepEqual(api.applyFolioRanges(prefs,api.folioRanges(prefs)),prefs);
+  const work={country:"Germany",language:"de",translator:{},year:1800,readingMinutes:18,translationMinutes:6};
+  assert.deepEqual(api.edition(work,prefs),{original:false,translation:true});
+  assert.equal(api.edition(work,{...prefs,minutesMin:"7"}),null);
+  assert.deepEqual(api.applyFolioRanges(prefs,{minutes:"",minutesMin:"",yearMin:"",yearMax:""}),{country:prefs.country});
+});
+
+test("Folio settings contain no goal editor; Logos settings retain it",()=>{
+  const folio=app.slice(app.indexOf("exports.default = function Folio()"),app.indexOf("},780,"));
+  assert.match(folio,/h\(Progress,\{compact\}\)/);
+  assert.doesNotMatch(folio,/settingsOnly/);
+  assert.match(folio,/FolioSettings,\{React,works:loadWorks\(\),languages,journal,update,Action,Inline/);
+  assert.match(app,/el\(Progress,\{settingsOnly:true\}\)/);
+});
+
+test("All section illustrations are available and the header references the combined crest",()=>{
+  for(const name of ["atlas","folio","logos","crest"]){
+    assert.match(fs.readFileSync(root+"assets/section-icons/"+name+".svg","utf8"),/<svg[^>]*viewBox=/);
+  }
+  assert.match(app,/sectionIcon\(o,"atlas"\)/);
+  assert.match(app,/sectionIcon\(o,"folio"\)/);
+  assert.match(app,/sectionIcon\(o,"logos"\)/);
+  assert.match(fs.readFileSync(root+"goals.css","utf8"),/section-icons\/crest\.svg/);
+});
+
+test("New cover vignettes distinguish previously repeated cover themes",()=>{
+  const {coverEngraving}=library();
+  const slugs=["en-gilman-the-yellow-wallpaper","en-bierce-an-occurrence-at-owl-creek-bridge",
+    "en-saki-the-open-window","la-ovid-icarus","de-rumpelstilzchen","en-the-village-blacksmith",
+    "fr-maupassant-the-piece-of-string","fr-fox-and-grapes","fr-hare-and-tortoise","ru-oysters"];
+  const plates=slugs.map(coverEngraving);
+  assert.ok(plates.every(plate=>typeof plate==="string" && plate.startsWith("M")));
+  assert.equal(new Set(plates).size,slugs.length);
 });

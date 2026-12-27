@@ -152,7 +152,8 @@ window.logosLibrary = (() => {
         !accepts("authorSlug",work.authorSlug) ||
         (prefs.from && (work.yearEnd ?? work.year) < Number(prefs.from)) ||
         (prefs.to && work.year > Number(prefs.to))) return null;
-    const fits = minutes => !prefs.minutes || minutes <= Number(prefs.minutes);
+    const fits = minutes => (!prefs.minutesMin || minutes >= Number(prefs.minutesMin)) &&
+      (!prefs.minutes || minutes <= Number(prefs.minutes));
     const original = accepts("language",work.language) && fits(work.readingMinutes);
     const translation = !!work.translator && accepts("language","en") &&
       fits(work.translationMinutes ?? work.readingMinutes);
@@ -191,47 +192,161 @@ window.logosLibrary = (() => {
     return {...picks,slugs,index:Math.max(0,slugs.indexOf(current))};
   }
 
-  function FolioSettings({React,works,languages,journal,update}) {
+  // Adapt Folio's persisted preferences to the shared Atlas range controls.
+  function folioRanges(prefs = {}) {
+    return {
+      minutesMin: prefs.minutesMin || "",
+      minutes: prefs.minutes ? [String(prefs.minutes)] : "",
+      yearMin: prefs.from ? String(Math.abs(Number(prefs.from))) : "",
+      fromEra: Number(prefs.from) < 0 ? "BCE" : "",
+      yearMax: prefs.to ? String(Math.abs(Number(prefs.to))) : "",
+      throughEra: Number(prefs.to) < 0 ? "BCE" : "",
+    };
+  }
+  function applyFolioRanges(prefs, ranges) {
+    const result = {...prefs};
+    const year = (value, era) => value ? String(Number(value) * (era === "BCE" ? -1 : 1)) : undefined;
+    const fields = {minutesMin:ranges.minutesMin || undefined,
+      minutes:ranges.minutes ? String([ranges.minutes].flat()[0]) : undefined,
+      from:year(ranges.yearMin,ranges.fromEra),to:year(ranges.yearMax,ranges.throughEra)};
+    for (const [key,value] of Object.entries(fields)) {
+      if (value === undefined) delete result[key];
+      else result[key]=value;
+    }
+    return result;
+  }
+
+  function FolioSettings({React,works,languages,journal,update,Action,Inline,close}) {
     const h=React.createElement;
     const prefs=journal.folioFilters ?? {};
-    const set=(field,value)=>update(j=>{
-      const next={...j.folioFilters,[field]:value};
-      if(value===undefined) delete next[field];
-      return {...j,folioFilters:next};
+    const [authorsOpen,setAuthorsOpen]=React.useState(false);
+    const [authorQuery,setAuthorQuery]=React.useState("");
+    const change=transform=>update(j=>{
+      const next=transform(j.folioFilters ?? {});
+      return {...j,folioFilters:Object.keys(next).length ? next : undefined};
     });
-    const values=(field,label=field)=>[...new Map(works.map(w=>[w[field],w[label]]))]
+    const set=(field,value)=>change(previous=>{
+      const next={...previous};
+      if(value===undefined) delete next[field]; else next[field]=value;
+      return next;
+    });
+    const ranges=folioRanges(prefs);
+    const setRanges=transform=>change(previous=>applyFolioRanges(previous,transform(folioRanges(previous))));
+    const values=(field,label=field)=>[...new Map(works.map(w=>[w[field],[w[field],w[label],field==="authorSlug"?w.country:null]])).values()]
       .sort((a,b)=>a[1].localeCompare(b[1]));
+    const defaultStatus=["new","started"];
     function choices(field,title,options) {
-      const all=options.map(([id])=>id);
-      const checked=prefs[field] ?? (field==="status"?["new","started"]:all);
-      const choose=ids=>set(field,ids.length===all.length && field!=="status"?undefined:ids);
-      return h("details",{key:field},
-        h("summary",null,title," · ",checked.length===all.length?"All":checked.length+" / "+all.length),
-        h("div",{className:"choice-actions"},["All","None"].map(label=>
-          h("button",{type:"button",key:label,onClick:()=>choose(label==="All"?all:[])},label))),
-        h("div",{className:"choice-list"},options.map(([id,name])=>
-          h("label",{key:id},h("input",{type:"checkbox",checked:checked.includes(id),
-            onChange:e=>choose(e.target.checked?[...checked,id]:checked.filter(v=>v!==id))}),name))));
+      const authors=field==="authorSlug";
+      const active=prefs[field] ?? (field==="status"?defaultStatus:[]);
+      const filtered=authors && authorQuery ? options.filter(([,name])=>name.toLocaleLowerCase().includes(authorQuery.toLocaleLowerCase().trim())):options;
+      return h("div",{key:field,className:"folio-filter-group"},
+        h("div",{className:"folio-filter-label"},
+          h("span",null,title),
+          authors && h(Inline,{expanded:authorsOpen,onPress:()=>setAuthorsOpen(!authorsOpen)},
+            authorsOpen?"Hide choices":active.length?active.length+" selected":"Choose authors · "+options.length),
+          prefs[field]!==undefined && h(Inline,{onPress:()=>set(field,undefined)},"Clear "+title.toLowerCase())),
+        authors && authorsOpen && h("input",{className:"folio-author-search",type:"search",value:authorQuery,
+          placeholder:"Find an author", "aria-label":"Find an author",onChange:e=>setAuthorQuery(e.target.value)}),
+        (!authors||authorsOpen) && h("div",{className:"folio-filter-chips"+(authors?" folio-author-chips":"")},
+          filtered.map(([id,name,country])=>h(Action,{key:id,active:active.includes(id),label:name,compact:true,
+            onPress:()=>{
+              const next=active.includes(id)?active.filter(v=>v!==id):[...active,id];
+              set(field,field==="status"?next:next.length?next:undefined);
+            }},country?author(h,country,name):name)))) ;
     }
-    const count=works.filter(w=>(prefs.status??["new","started"]).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;
+    const count=works.filter(w=>(prefs.status??defaultStatus).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;
     return h("section",{className:"folio-preferences"},
-      h("h3",null,"Folio recommendations"),
-      h("p",null,"Languages apply to editions. Excluding a country hides all its works, including translations."),
-      h("div",{className:"choice-actions"},
+      h("div",{className:"folio-filter-summary"},
         h("span",{"aria-live":"polite"},count," matching ",count===1?"work":"works"),
-        h("button",{type:"button",onClick:()=>update(j=>({...j,folioFilters:undefined}))},"Reset filters")),
-      choices("language","Languages",Object.entries(languages).filter(([id])=>works.some(w=>w.language===id))),
-      choices("country","Countries of origin",values("country")),
-      choices("kind","Kinds",values("kind")),
-      choices("authorSlug","Authors",values("authorSlug","authorName")),
+        h(Inline,{onPress:()=>{update(j=>({...j,folioFilters:undefined}));setAuthorQuery("");}},"Reset filters")),
       choices("status","Reading status",[["new","Not started yet"],["started","Started"],["read","Read"]]),
-      h("label",null,"Reading time",h("select",{value:prefs.minutes||"",onChange:e=>set("minutes",e.target.value)},
-        h("option",{value:""},"Any length"),[5,10,15,30,60].map(n=>h("option",{key:n,value:n},"Up to "+n+" min")))),
-      h("details",null,h("summary",null,"Year range"),
-        ["from","to"].map(key=>h("label",{key},key==="from"?"From":"Through",
-          h("input",{type:"number",placeholder:"Any year",value:prefs[key]??"",onChange:e=>set(key,e.target.value)}))),
-        h("small",null,"Use negative years for BCE.")),
-      h("small",null,"Filters save automatically and only affect Folio."));
+      choices("language","Edition language",Object.entries(languages).filter(([id])=>works.some(w=>w.language===id || id==="en" && w.translator))),
+      choices("country","Country",values("country")),
+      choices("kind","Kind",values("kind")),
+      choices("authorSlug","Author",values("authorSlug","authorName")),
+      h("div",{className:"folio-filter-group"},
+        h("div",{className:"folio-filter-label"},h("span",null,"Reading time"),
+          (prefs.minutes || prefs.minutesMin) && h(Inline,{onPress:()=>setRanges(r=>({...r,minutes:"",minutesMin:""}))},"Clear reading time")),
+        h("div",{className:"folio-filter-chips"},[5,10,15,30,60].map(n=>h(Action,{key:n,compact:true,
+          active:Number(prefs.minutes)===n,onPress:()=>setRanges(r=>({...r,minutes:Number(prefs.minutes)===n?"":[String(n)],
+            minutesMin:Number(r.minutesMin)>n?String(n):r.minutesMin}))},"Up to "+n+" min"))),
+        timeSlider(React,ranges,setRanges)),
+      h("div",{className:"folio-filter-group"},
+        h("div",{className:"folio-filter-label"},h("span",null,"Year"),
+          (prefs.from || prefs.to) && h(Inline,{onPress:()=>setRanges(r=>({...r,yearMin:"",fromEra:"",yearMax:"",throughEra:""}))},"Clear year")),
+        yearSlider(React,ranges,setRanges,works)),
+      h("div",{className:"folio-filter-footer"},
+        h("span",null,"Filters save automatically · Folio only"),
+        h(Action,{active:true,stretch:true,onPress:close},"Show recommendations · "+count)));
+  }
+
+  // Original fine-line vignettes drawn for the binding's 120 × 92 plate.
+  // Specific subjects take precedence over the older broad genre motifs.
+  const coverPlates = [
+    [/oysters/, // scalloped shell
+      "M60 64Q22 60 24 32Q25 18 38 20Q44 7 56 16Q68 8 76 20Q91 16 97 33Q98 60 60 64ZM60 64L30 30M60 64L40 24M60 64L55 18M60 64L70 21M60 64L86 27M60 64L94 41M41 60q19 8 38 0M27 38q10 4 13-6m42 0q3 10 13 6"],
+    [/master-cat/, // a boot with a turned cuff
+      "M43 15H77L75 24H45ZM48 24L50 44Q42 51 28 53Q20 58 28 64H74L77 54L72 47L73 24M28 60H75M51 28h18M50 44q11 5 23 3M60 29v14m-25 9 8 4M21 18l6 5m62 28 9 2"],
+    [/mother-holle/, // falling feathers and snow
+      "M46 12Q72 11 75 32Q70 53 44 61Q53 47 43 35Q36 22 46 12ZM46 61L66 20M50 53l-5-15m11 6 12-13m-16 8-7-13m15 3 10-7M24 26v14m-7-7h14m-12-5 10 10m0-10-10 10M90 41v16m-8-8h16m-14-6 12 12m0-12-12 12M29 55v8m-4-4h8"],
+    [/frog-and-ox/, // frog in reeds
+      "M29 51Q35 38 47 41Q42 22 53 22Q60 22 62 32Q67 22 74 25Q83 28 80 42Q93 47 92 56H72Q63 65 51 57H28ZM50 28h1m22 3h1M52 43q12 8 24 0M43 53l-8 9h15m31-9 9 9H76M21 62V39m0 11-6-7m6 12 7-9M100 62V34m0 16-6-8M18 65h86"],
+
+    [/yellow-wallpaper/, // patterned wallpaper, overlaid with a trailing vine
+      "M32 13H88V65H32ZM40 13V65M80 13V65M34 17h4m44 0h4M46 22q14-16 28 0-14 16-28 0Zm14-10v52M46 42q14-16 28 0-14 16-28 0ZM46 62q14-16 28 0M46 32Q57 30 60 39Q63 30 74 32M46 52Q57 50 60 59Q63 50 74 52M48 18l5 4-5 4m24-8-5 4 5 4M48 38l5 4-5 4m24-8-5 4 5 4"],
+    [/owl-creek-bridge|bridge/, // a stone bridge over a river
+      "M17 41Q60 7 103 41V47Q60 17 17 47ZM17 47V62M103 47V62M32 38V61M88 38V61M40 62V49Q60 29 80 49V62M26 47l-1 13m70-13 1 13M16 64q11-4 22 0t22 0t22 0t22 0M32 67h19m18 0h17M31 36l5 6m9-14 3 7m12-11v8m12-4-3 7m19 1-5 6"],
+    [/open-window/, // casement with a distant landscape
+      "M29 12H91V64H29ZM34 17H86V59H34ZM60 17V59M34 37H86M26 64H94v4H26ZM35 48l10-8 10 9m11-4 9-6 10 11M34 53Q45 49 59 53M61 53Q74 47 86 53M25 15l-8 8v34l12 7M95 15l8 8v34l-12 7M20 28v24m80-24v24M72 26a4 4 0 1 0 8 0a4 4 0 1 0-8 0"],
+    [/telltale-heart/, // heartbeat below the floorboards
+      "M60 54C44 43 32 35 34 24C36 14 48 11 60 24C72 11 84 14 86 24C88 35 76 43 60 54ZM17 36h23l7-7 7 16 6-24 7 22 7-7h29M21 60h78M26 64h68M23 16l6-4m62 4-6-4"],
+    [/icarus/, // wings approaching the rising sun
+      "M60 13a10 10 0 1 0 0 20a10 10 0 1 0 0-20M60 5v4m0 28v4M43 23h-5m44 0h-5M48 11l-4-4m28 4 4-4M56 48Q35 24 17 26Q25 45 51 57M64 48Q85 24 103 26Q95 45 69 57M56 47Q60 44 64 47L66 61L60 67L54 61ZM22 30l21 16M29 43l18 9M98 30L77 46M91 43l-18 9M60 50v12"],
+    [/cinder/, // the glass slipper
+      "M32 46Q46 49 58 35Q67 25 70 17Q82 18 85 30L82 56H75V40Q62 57 39 60Q24 62 26 52ZM29 53q24 4 42-17M72 18l4 8m-20 8 9 7M22 21v12m-6-6h12M94 39v12m-6-6h12M42 18v8m-4-4h8"],
+    [/rumpelstilzchen/, // spinning wheel
+      "M62 39a22 22 0 1 0 44 0a22 22 0 1 0-44 0M66 39h36M84 21v36M71 26l26 26m0-26L71 52M84 39l-5 24M57 66h47M28 63l10-36h12l10 36M34 28h20M44 29v-16M37 13h14M51 38l22-8M51 42l23 7M40 51h9"],
+    [/pygmalion/, // a carved bust on a plinth
+      "M47 64H73V60H47ZM51 59l2-12Q46 43 45 37L43 32 49 28Q47 15 58 12Q71 8 77 21Q80 28 74 40L70 44 69 59M53 25q4-4 8 0m-6 8 4 1M60 39q6 2 10-2M60 44l-6 8m15-3 5 4M46 60H74M43 64H77V68H43ZM49 18q12-6 22 0m-18 2 13-2M26 48l9-9m-15 7 6 6 5-5m55-2 8-10m-11 6 6 6"],
+    [/self-reliance|give-it-up|wanderer/, // compass rose, direction and independence
+      "M60 12a26 26 0 1 0 0 52a26 26 0 1 0 0-52M60 17l5 16 16 5-16 5-5 16-5-16-16-5 16-5ZM60 24v28M46 38h28M38 16l6 6m38-6-6 6M38 60l6-6m38 6-6-6M60 9v5m0 48v5M31 38h4m50 0h4"],
+    [/metamorphoses/, // three stages in flight, from seed to wing
+      "M54 31Q36 7 25 17Q20 29 43 38Q22 33 27 52Q34 62 54 44M66 31Q84 7 95 17Q100 29 77 38Q98 33 93 52Q86 62 66 44M60 23v35M56 29Q52 20 46 20M64 29Q68 20 74 20M54 34Q41 18 32 22M54 42Q40 53 32 48M66 34Q79 18 88 22M66 42Q80 53 88 48M60 11v5M21 61h14m50 0h14"],
+    [/remarkable-rocket/, // firework and falling sparks
+      "M57 53l-2-26L65 17 75 27l-2 18-8 7ZM55 27h20M60 55l-9 12M70 55l8 12M65 55v11M65 17v-8M65 7v-4M45 19l-9-8m49 8 9-8M42 30l-13-1m59 1 13-1M38 46l-9 5m63-5 9 5M27 17v9m-4-4h8M99 15v10m-5-5h10M39 56v8m-4-4h8M91 56v8m-4-4h8"],
+    [/village-blacksmith/, // anvil, hammer and forge
+      "M24 35H94L85 45H69L64 55H75V64H43V55H54L50 45H35ZM35 40H85M43 64H75M33 24l9-12 14 10-8 12ZM50 28l25 20M29 34l5-5M84 17q-6 4-3 9m5-15q8 9 5 17M94 21l7-7m-4 22 6 2M20 59h13m54 0h13"],
+    [/cask-of-amontillado/, // barrel and vaulted cellar
+      "M33 61V36Q33 12 60 12T87 36V61M27 61V36Q27 6 60 6T93 36V61M40 42Q60 36 80 42L76 64Q60 70 44 64ZM43 47Q60 51 77 47M44 60Q60 64 76 60M51 43l2 22m7-22v23m9-23-2 22M34 32h12m30 0h11M28 44h11m42 0h11M43 14l7 10m27-10-7 10"],
+    [/piece-of-string/, // spool, knot and loose strand
+      "M40 23H69V28H40ZM40 56H69V61H40ZM43 28L46 56M66 28L63 56M46 32h18m-18 4h18m-18 4h18m-18 4h18m-18 4h18m-18 4h18M65 44q24-3 17 13c-3 8-21 4-18-4 3-5 12-3 17 1q9 7 20 5M26 18q-7 11 6 16M24 51q-9 7 3 13"],
+    [/grapes|atramuzes/, // vine leaves and fruit
+      "M60 12Q67 22 61 31M60 19Q38 6 27 23Q43 24 54 20M61 21Q79 8 94 22Q78 27 67 22M62 28q16-5 22 7q5 11-8 18M57 35a7 7 0 1 0 0 14a7 7 0 1 0 0-14M69 35a7 7 0 1 0 0 14a7 7 0 1 0 0-14M51 46a7 7 0 1 0 0 14a7 7 0 1 0 0-14M64 47a7 7 0 1 0 0 14a7 7 0 1 0 0-14M57 57a6 6 0 1 0 0 12a6 6 0 1 0 0-12M37 31l9-5m35 4-7-4"],
+    [/hare-and-tortoise/, // a tortoise in motion
+      "M27 52Q30 24 56 24Q80 24 90 52ZM39 51Q43 31 56 24Q70 33 77 51M30 41h54M48 30l-10 11 10 10m17-21 12 11-12 10M86 49Q96 36 103 44L101 52H89M98 44h1M37 52l-6 9h12l4-9m27 0 1 9h12l-6-9M28 51l-10-5 7 10M19 65h85"],
+    [/elephant|elefante/, // elephant, a monumental animal silhouette
+      "M30 54V40Q29 24 45 21H68Q89 19 94 36V55Q91 64 85 59L87 46Q79 51 74 41V63H66l-4-16H46l-4 16H34V45M45 23Q59 26 59 42Q47 51 43 36L45 23M82 33h1M82 42l11 2M23 30q-8 10 7 17M27 66h72"],
+    [/monkey-and-the-spectacles/, // spectacles and the act of seeing
+      "M22 34Q42 24 53 39L67 39Q78 24 98 34L95 47Q92 58 78 57Q66 56 64 45H56Q54 56 42 57Q28 58 25 47ZM22 34l-8-13m84 13 8-13M29 36Q43 29 50 40L48 48Q40 58 32 49ZM91 36Q77 29 70 40L72 48Q80 58 88 49ZM34 41l8-7m36 8 8-8"],
+    [/elegy-written|churchyard|catullus-101/, // memorial and cypress
+      "M47 62V33Q47 20 60 16Q73 20 73 33V62ZM52 56h16M55 38h10m-5-5v10M41 62H79V67H41ZM21 61Q18 44 24 29Q27 19 29 15Q39 33 34 50Q32 59 30 61M29 24v37M89 61Q82 43 90 22Q100 40 97 54L94 61M90 30v31M17 67h85"],
+    [/prometheus|student|emerson|oretta|cavalcanti|on-his-blindness/, // lamp of learning
+      "M38 57Q32 48 42 43L63 39Q76 38 84 47L91 49L84 55H68Q64 63 48 63Q39 63 38 57ZM42 43l-9-10-10 7 6 7 9-1M55 39l5-6 5 6M60 32Q48 23 63 10Q59 20 68 23Q70 29 60 32ZM76 48l9 1M43 57q13 3 21-1M33 67h61"],
+    [/little-girls|boys|children|grisha|ransom/, // a rocking horse
+      "M39 54L44 42Q35 35 44 26L53 19 61 28 56 37H76L86 48 78 54 70 45H55L48 57M54 21l2-8 5 15M45 31h1M37 36l-12-3-3 8 9 2 9-4M49 54l-6 10m30-13 5 12M20 60Q60 77 100 60M22 60l5 7m71-7-5 7M35 66h50"],
+    [/grain-as-big|ilyas|egloga|eclogue/, // wheat in a field
+      "M60 67V18M60 29Q42 10 35 21Q43 34 60 35M60 40Q42 25 35 36Q43 48 60 47M60 52Q42 37 35 49Q43 61 60 60M60 29Q78 10 85 21Q77 34 60 35M60 40Q78 25 85 36Q77 48 60 47M60 52Q78 37 85 49Q77 61 60 60M26 66V34m0 8-7-8m7 17 8-10M94 66V34m0 8 7-8m-7 17-8-10M43 64h34"],
+    [/figado|truhana|officials|small-fry|saltykov|clerk/, // ledger and coinage
+      "M29 21H68V63H29ZM33 26H64V58H33ZM38 27v30m5-25h16m-16 8h16m-16 8h16m-16 8h12M76 47a13 6 0 1 0 26 0a13 6 0 1 0-26 0M76 47v12q13 11 26 0V47M76 53q13 11 26 0M86 45h6m-3-2v4M73 66h32"],
+    [/trishkas-caftan/, // fine tailoring and a spool of thread
+      "M48 15L31 27 36 42 46 37 43 64H77L74 37 84 42 89 27 72 15 60 23ZM48 15L60 34 72 15M60 34v30M53 38h2m11 0h2M53 48h2m11 0h2M53 58h2m11 0h2M45 58h10m10 0h10M28 65h10m44 0h10"],
+    [/gusano|oso|conejos|wolf-and-seven-kids/, // animal tracks
+      "M27 36Q22 27 27 24Q31 23 34 29Q40 21 45 26Q48 31 43 37Q53 43 46 50Q37 55 30 48Q20 47 27 36ZM30 15q0-5 4-5t4 5q-2 6-6 3M42 16q1-5 5-4t3 6q-4 4-7 1M69 42Q64 33 69 30Q73 29 76 35Q82 27 87 32Q90 37 85 43Q95 49 88 56Q79 61 72 54Q62 53 69 42ZM72 21q0-5 4-5t4 5q-2 6-6 3M84 22q1-5 5-4t3 6q-4 4-7 1M24 61h24m24 7h23"],
+    [/soneto|catullus-1$|amores-1-1$|amores-1-15$|modest-proposal|fear|idleness/, // inkpot and quill
+      "M33 54H56V60H33ZM36 54V47Q44 38 53 47V54M39 44V39H50V44M48 47Q62 26 92 11Q91 40 56 49M52 48L84 21M62 38l-1-8m10 2v-8m2 14 11-4M31 64H58M66 59q14-8 31 1M66 64q14-6 30 0"],
+  ];
+  function coverEngraving(slug) {
+    return coverPlates.find(([pattern])=>pattern.test(slug))?.[1];
   }
 
   function dismissBackdrop(event) {
@@ -268,5 +383,5 @@ window.logosLibrary = (() => {
     };
   }
 
-  return { dismissBackdrop, readDates, ratingOrder, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField, timeSlider, yearSlider };
+  return { dismissBackdrop, readDates, ratingOrder, folioRanges, applyFolioRanges, coverEngraving, englishCover, edition, recommendations, FolioSettings, sorted, heading, editions, badge, status, unstarted, author, searchField, timeSlider, yearSlider };
 })();

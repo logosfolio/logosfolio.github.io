@@ -1591,3 +1591,106 @@ header.section-banner::after, .persona.journal > header::after {
 .section-banner .goal-track div {
   background:linear-gradient(90deg,#9b7237,#fada9e);
 }
+
+/* One warm bookish background spans the full viewport, not just Folio's reel. */
+[data-testid="section-surface"],
+[data-testid="paper-sheet"]:has(.persona.journal) {
+  background-image: radial-gradient(ellipse at 32% 50%, #b1753425, transparent 80%) !important;
+  background-color: #1c1814 !important;
+}
+[data-testid="recommendation-reel"] { background: transparent; }
+
+/* Folio uses the same compact gold filter chips and range controls as Atlas. */
+.reading-settings.folio-settings-dialog {
+  box-sizing: border-box;
+  width: min(740px, calc(100vw - 32px));
+  max-height: min(86dvh, 850px);
+  max-width: none;
+  padding: clamp(16px, 3vw, 26px);
+  background: #28211c;
+  border: 1px solid #786044;
+  border-radius: 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #eadfc9;
+}
+.folio-settings-dialog .journal-heading {
+  position: sticky;
+  top: calc(-1 * clamp(16px, 3vw, 26px));
+  z-index: 4;
+  padding: 8px 0 12px;
+  background: #28211c;
+  border-bottom: 1px solid #594b39;
+}
+.folio-settings-dialog .journal-heading h2 { font-size: clamp(20px, 3vw, 26px); }
+.folio-preferences {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  margin: 12px 0 0;
+  border: 0;
+}
+.folio-filter-summary,.folio-filter-label,.folio-filter-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.folio-filter-summary {
+  justify-content: space-between;
+  color: #c6b79e;
+  font: 15px Georgia,serif;
+}
+.folio-filter-group { display:grid; gap:7px; }
+.folio-filter-label > span {
+  font: 500 11px/18px system-ui,sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #d6b57d;
+}
+.folio-filter-chips { gap: 8px; }
+.folio-filter-group .year-slider { width: min(100%, 340px); margin-top: 3px; }
+.folio-author-chips {
+  max-height: 210px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px 2px 8px;
+}
+.folio-author-search {
+  width: min(100%, 340px);
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background: #211b16;
+  border: 1px solid #786044;
+  border-radius: 8px;
+  color: #fff4df;
+  font: 16px Georgia,serif;
+}
+.folio-filter-footer {
+  position: sticky;
+  bottom: calc(-1 * clamp(16px, 3vw, 26px));
+  z-index: 3;
+  display: grid;
+  gap: 10px;
+  padding: 12px 0 6px;
+  background: #28211c;
+  border-top: 1px solid #594b39;
+}
+.folio-filter-footer > span { color:#c6b79e;font:13px/1.4 Georgia,serif;text-align:center; }
+@media(max-width:600px) {
+  .reading-settings.folio-settings-dialog {width:calc(100vw - 20px);max-height:88dvh;border-radius:14px}
+  .folio-filter-chips {gap:6px}
+}
+
+/* The section seal combines the three section emblems in one gold medallion. */
+header.section-banner, .persona.journal > header {
+  background-image: url(/assets/section-icons/crest.svg);
+  background-size: auto 62px, cover;
+  background-position: right 18px top 8px, center;
+}
+@media (max-width:600px), (max-height:599px) {
+  header.section-banner, .persona.journal > header {
+    background-size: auto 46px, cover;
+    background-position: right 12px top 8px, center;
+  }
+}
