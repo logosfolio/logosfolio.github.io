@@ -1,6 +1,6 @@
 /* Atlas – literary geography. No user data is sent to the map provider.
    Natural Earth land, public domain; World Atlas TopoJSON distribution.
-   A coarse offline outline is included so the gazetteer remains usable. */
+   Its reprojected geometry is bundled with the site (assets/atlas-land.js). */
 (function (global) {
   "use strict";
   const W=1000,H=500;
@@ -83,19 +83,6 @@
     }
     return geometry(topo.objects.land);
   }
-  let landPromise;
-  function loadLand() {
-    if(!landPromise)landPromise=(async()=>{
-      for(const url of ["https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json","https://unpkg.com/world-atlas@2.0.2/land-110m.json"]){
-        try {
-          const response=await fetch(url,{signal:AbortSignal.timeout(6500)});
-          if(response.ok){const path=topoPath(await response.json());if(path)return path;}
-        } catch {}
-      }
-      return null;
-    })();
-    return landPromise;
-  }
   const titles={documented:"Documented",approximate:"Approximate",unknown:"Unlocated"};
   function Globe({React}) {
     const h=React.createElement;
@@ -107,7 +94,8 @@
     const h=React.createElement;
     const [highlight,setHighlight]=React.useState(false),[q,setQ]=React.useState(""),
       [selection,select]=React.useState(null),[view,setView]=React.useState({z:1,x:0,y:0}),
-      [land,setLand]=React.useState(null),[mapStatus,setMapStatus]=React.useState("loading"),[pixelScale,setPixelScale]=React.useState(1);
+      [pixelScale,setPixelScale]=React.useState(1);
+    const land=global.logosAtlasLand, mapStatus=land?"ready":"offline";
     const dialog=React.useRef(null),svg=React.useRef(null),pointers=React.useRef(new Map()),moved=React.useRef(false),viewRef=React.useRef(view);
     viewRef.current=view;
     const all=React.useMemo(()=>records(works,positions),[works,positions]);
@@ -128,9 +116,7 @@
       measure();
       const observer=typeof ResizeObserver==="function"?new ResizeObserver(measure):null;
       if(observer&&svg.current)observer.observe(svg.current);
-      let active=true;
-      loadLand().then(p=>{if(active){setLand(p);setMapStatus(p?"ready":"offline");}});
-      return ()=>{active=false;observer?.disconnect();if(element.open)element.close();};
+      return ()=>{observer?.disconnect();if(element.open)element.close();};
     },[]);
     function changeView(fn){
       setView(prev=>{
@@ -213,7 +199,7 @@
         h("header",{className:"origin-header"},
           h("div",{className:"origin-heading"},h(Globe,{React}),h("div",null,h("h2",{id:"origin-map-title"},"Literary atlas"),h("p",null,located+" located · "+all.length+" works · "+read+" read"))),
           h("button",{type:"button",className:"origin-close","aria-label":"Close literary atlas",onClick:close},"×")),
-        h("div",{className:"origin-toolbar"},h("input",{type:"search",placeholder:"Search works, authors or places",value:q,"aria-label":"Search literary atlas",onChange:e=>{setQ(e.target.value);select(null);}}),readBtn),
+        h("div",{className:"origin-toolbar"},h("input",{type:"search",placeholder:"Search works, authors or places",value:q,"aria-label":"Search literary atlas",onChange:e=>{setQ(e.target.value);select(null);setView({z:1,x:0,y:0});}}),readBtn),
         h("div",{className:"origin-content"},
           h("section",{className:"origin-map-panel","aria-label":"Interactive world map"},
             h("div",{className:"origin-map-frame"},

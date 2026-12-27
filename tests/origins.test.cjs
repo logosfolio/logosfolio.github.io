@@ -63,8 +63,25 @@ test("Atlas header opens the map and all entrypoints load dependencies before th
   assert.match(app,/works:x,positions,openBook:slug=>/);
   for(const route of ["folio.html","atlas.html","atlas/index.html","logos.html","read/en-the-raven/index.html"]){
     const html=fs.readFileSync(root+route,"utf8");
-    assert.ok(html.indexOf("/origins.js?v=originmap1")>=0);
+    assert.ok(html.indexOf("/origins.js?v=originmap2")>=0);
     assert.ok(html.indexOf("/origins.js")<html.indexOf("/origin-map.js"));
     assert.ok(html.indexOf("/origin-map.js")<html.indexOf("/_expo/static/js/web/entry-"));
   }
+});
+
+test("bundled Natural Earth geometry has no false cross-world coastlines",()=>{
+  const window={};
+  Function("window",fs.readFileSync(root+"assets/atlas-land.js","utf8"))(window);
+  const d=window.logosAtlasLand;
+  assert.ok(d.length>60000);
+  for(const ring of d.split("Z").filter(Boolean)){
+    const pts=[...ring.matchAll(/[ML]([-\d.]+),([-\d.]+)/g)].map(m=>[+m[1],+m[2]]);
+    for(let i=0;i<pts.length;i++){
+      const a=pts[i],b=pts[(i+1)%pts.length];
+      assert.ok(Math.abs(a[0]-b[0])<=500 || [0,500].includes(a[1]) || [0,500].includes(b[1]));
+      assert.ok(a[0]>=0&&a[0]<=1000&&a[1]>=0&&a[1]<=500);
+    }
+  }
+  const page=fs.readFileSync(root+"atlas.html","utf8");
+  assert.ok(page.indexOf("/assets/atlas-land.js")<page.indexOf("/origin-map.js"));
 });
