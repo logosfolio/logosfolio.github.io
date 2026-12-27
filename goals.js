@@ -772,14 +772,11 @@ window.logosGoals = (() => {
     if (!selected) return;
     const name = selected.textContent;
     const section = /Atlas/.test(name) ? "atlas" : /Folio/.test(name) ? "folio" : "logos";
-    const selector = section === "logos" ? ".persona.journal > header" : "."+section+"-banner";
-    const header = document.querySelector(selector);
-    const rect = header?.getBoundingClientRect();
     const width = document.documentElement.clientWidth;
     const contentWidth = section === "logos" ? Math.min(740,width)-72
       : section === "folio" ? Math.min(1192,width)-72 : Math.min(1120,width-72);
-    const left = rect?.width > 0 ? rect.left : (width-contentWidth)/2;
-    const right = rect?.width > 0 ? rect.right : (width+contentWidth)/2;
+    const left = (width-contentWidth)/2;
+    const right = (width+contentWidth)/2;
     if (e.clientX < left) switchTab(list,45);
     else if (e.clientX > right) switchTab(list,-45);
   });
