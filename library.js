@@ -12,15 +12,39 @@ window.logosLibrary = (() => {
     return count;
   }
 
-  function timeSlider(React, selected, change) {
+  function rangeTrack(React, min, max, low, high, format, names, change) {
     const h = React.createElement;
-    const value = Math.min(61, Math.max(1, ...[selected].flat().map(Number).filter(Boolean), selected ? 1 : 61));
-    const label = value === 61 ? "60+ min" : "Up to " + value + " min";
-    return h("label", {className:"time-slider"},
-      h("span", null, label),
-      h("input", {type:"range", min:1, max:61, step:1, value,
-        "aria-label":"Maximum reading time", "aria-valuetext":label,
-        onChange:event=>change(Number(event.target.value))}));
+    const percent = value => (value-min)/(max-min)*100 + "%";
+    const handles = [true,false].map(lower => {
+      const value = lower ? low : high;
+      return h("input", {key:String(lower), type:"range", min, max, step:1, value,
+        "aria-label":names[lower ? 0 : 1], "aria-valuetext":format(value),
+        onChange:event=>change(lower, Number(event.target.value))});
+    });
+    return h("div", {className:"year-track",
+      style:{"--year-start":percent(low),"--year-end":percent(high)},
+      onPointerDown:event=>{
+        if (event.target !== event.currentTarget) return;
+        const rect=event.currentTarget.getBoundingClientRect();
+        const value=Math.max(min,Math.min(max,Math.round(min+(event.clientX-rect.left)/rect.width*(max-min))));
+        change(Math.abs(value-low)<=Math.abs(value-high), value);
+      }}, handles);
+  }
+
+  function timeSlider(React, filters, setFilters) {
+    const h = React.createElement;
+    const low = Number(filters.minutesMin) || 1;
+    const high = filters.minutes ? Math.max(...[filters.minutes].flat().map(Number)) : 61;
+    const format = value => value === 61 ? "60+ min" : value + " min";
+    function change(lower, value) {
+      const start = lower ? Math.min(value,high) : low;
+      const end = lower ? high : Math.max(value,low);
+      setFilters(previous=>({...previous, minutesMin:start===1 ? "" : String(start),
+        minutes:end===61 ? "" : [String(end)]}));
+    }
+    return h("div", {className:"year-slider time-slider"},
+      h("span", null, format(low), " – ", format(high)),
+      rangeTrack(React,1,61,low,high,format,["Minimum reading time","Maximum reading time"],change));
   }
 
   function yearSlider(React, filters, setFilters, works) {
@@ -41,20 +65,9 @@ window.logosLibrary = (() => {
       setFilters(previous=>({...previous, [field]:atEdge ? "" : String(Math.abs(value || 1)),
         [era]:!atEdge && value < 0 ? "BCE" : ""}));
     }
-    const percent = year=>(year-min)/(max-min)*100 + "%";
     return h("div", {className:"year-slider"},
       h("span", null, label(low), " – ", label(high)),
-      h("div", {className:"year-track", style:{"--year-start":percent(low),"--year-end":percent(high)},
-        onPointerDown:event=>{
-          if (event.target !== event.currentTarget) return;
-          const rect=event.currentTarget.getBoundingClientRect();
-          const value=clamp(Math.round(min+(event.clientX-rect.left)/rect.width*(max-min)));
-          change(Math.abs(value-low)<=Math.abs(value-high), value);
-        }},
-        [true,false].map(lower=>h("input", {key:String(lower), type:"range", min, max, step:1,
-          value:lower ? low : high, "aria-label":lower ? "Earliest year" : "Latest year",
-          "aria-valuetext":label(lower ? low : high),
-          onChange:event=>change(lower, Number(event.target.value))}))));
+      rangeTrack(React,min,max,low,high,label,["Earliest year","Latest year"],change));
   }
   // The flag follows the catalog country. The translation badge represents
   // English regardless of the translator's nationality.
@@ -166,11 +179,11 @@ window.logosLibrary = (() => {
   }
 
   function recommendations(picks,positions,works,prefs) {
-    if (!prefs) return unstarted(picks,positions);
+    prefs = prefs ?? {};
     const bySlug = new Map(works.map(work=>[work.slug,work]));
     const eligible = slug => {
       const work=bySlug.get(slug);
-      return work && (prefs.status ?? ["new"]).includes(status(positions[slug])) &&
+      return work && (prefs.status ?? ["new","started"]).includes(status(positions[slug])) &&
         edition(work,prefs);
     };
     const slugs=picks.slugs.filter(eligible);
@@ -190,7 +203,7 @@ window.logosLibrary = (() => {
       .sort((a,b)=>a[1].localeCompare(b[1]));
     function choices(field,title,options) {
       const all=options.map(([id])=>id);
-      const checked=prefs[field] ?? (field==="status"?["new"]:all);
+      const checked=prefs[field] ?? (field==="status"?["new","started"]:all);
       const choose=ids=>set(field,ids.length===all.length && field!=="status"?undefined:ids);
       return h("details",{key:field},
         h("summary",null,title," · ",checked.length===all.length?"All":checked.length+" / "+all.length),
@@ -200,7 +213,7 @@ window.logosLibrary = (() => {
           h("label",{key:id},h("input",{type:"checkbox",checked:checked.includes(id),
             onChange:e=>choose(e.target.checked?[...checked,id]:checked.filter(v=>v!==id))}),name))));
     }
-    const count=works.filter(w=>(prefs.status??["new"]).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;
+    const count=works.filter(w=>(prefs.status??["new","started"]).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;
     return h("section",{className:"folio-preferences"},
       h("h3",null,"Folio recommendations"),
       h("p",null,"Languages apply to editions. Excluding a country hides all its works, including translations."),
