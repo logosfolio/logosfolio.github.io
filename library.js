@@ -237,21 +237,21 @@ window.logosLibrary = (() => {
     const defaultStatus=["new","started"];
     function choices(field,title,options) {
       const authors=field==="authorSlug";
-      const active=prefs[field] ?? (field==="status"?defaultStatus:[]);
+      const active=prefs[field] ?? (field==="status"?defaultStatus:options.map(([id])=>id));
       const filtered=authors && authorQuery ? options.filter(([,name])=>name.toLocaleLowerCase().includes(authorQuery.toLocaleLowerCase().trim())):options;
       return h("div",{key:field,className:"folio-filter-group"},
         h("div",{className:"folio-filter-label"},
           h("span",null,title),
           authors && h(Inline,{expanded:authorsOpen,onPress:()=>setAuthorsOpen(!authorsOpen)},
-            authorsOpen?"Hide choices":active.length?active.length+" selected":"Choose authors · "+options.length),
-          prefs[field]!==undefined && h(Inline,{onPress:()=>set(field,undefined)},"Clear "+title.toLowerCase())),
+            authorsOpen?"Hide choices":active.length+" of "+options.length+" selected"),
+          h(Inline,{onPress:()=>set(field,active.length===options.length?[]:field==="status"?options.map(([id])=>id):undefined)},active.length===options.length?"Select none":"Select all")),
         authors && authorsOpen && h("input",{className:"folio-author-search",type:"search",value:authorQuery,
           placeholder:"Find an author", "aria-label":"Find an author",onChange:e=>setAuthorQuery(e.target.value)}),
         (!authors||authorsOpen) && h("div",{className:"folio-filter-chips"+(authors?" folio-author-chips":"")},
           filtered.map(([id,name,country])=>h(Action,{key:id,active:active.includes(id),label:name,compact:true,
             onPress:()=>{
               const next=active.includes(id)?active.filter(v=>v!==id):[...active,id];
-              set(field,field==="status"?next:next.length?next:undefined);
+              set(field,field!=="status" && next.length===options.length?undefined:next);
             }},country?author(h,country,name):name)))) ;
     }
     const count=works.filter(w=>(prefs.status??defaultStatus).includes(status(journal.positions[w.slug])) && edition(w,prefs)).length;

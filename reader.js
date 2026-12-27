@@ -613,6 +613,7 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
   const h = React.createElement;
   const ref = React.useRef(null);
   const [shareStatus, setShareStatus] = React.useState("");
+  const [draft, setDraft] = React.useState(value);
   const bookUrl = "https://logosfolio.github.io/read/" + encodeURIComponent(work.slug);
   const message = "I read “" + work.englishTitle + "” and really want to recommend it to you to read!";
   async function copyMessage() {
@@ -650,27 +651,19 @@ window.ReaderRating = function ReaderRating({ React, work, value, rate, close })
       className: "reader-rating",
       "aria-labelledby": "rate-heading",
       onClose: close,
-      onClick: window.logosLibrary.dismissBackdrop,
+      onClick: event => {
+        if (event.target !== event.currentTarget) return;
+        const r = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+          if (draft !== value) rate(draft);
+          event.currentTarget.close();
+        }
+      },
     },
     h("h2", { id: "rate-heading" }, "How would you rate this work?"),
     h("p", null, work.englishTitle),
-    h(
-      "div",
-      { className: "reader-stars" },
-      [1, 2, 3, 4, 5].map((n) =>
-        h(
-          "button",
-          {
-            type: "button",
-            key: n,
-            "aria-label": n + " out of 5 stars",
-            "aria-pressed": value === n,
-            onClick: () => rate(n),
-          },
-          n <= (value || 0) ? "★" : "☆",
-        ),
-      ),
-    ),
+    window.logosStats.stars(React, {value:draft,onChange:setDraft,label:"Rate this work"}),
+    h("p", {className:"rating-hint"}, "Click outside to save · Not now discards changes"),
     h("div", { className: "reader-share" },
       h("div", { className: "share-actions" },
         h("button", { type: "button", onClick: shareBook }, "Share book"),

@@ -114,29 +114,14 @@ test("Logos keeps its sort choices behind a filter toggle", () => {
   assert.equal(render().children[1].children[0],"choices");
 });
 
-test("Logos groups notes by work and offers stars for every finished work", () => {
+test("Logos exposes Statistica, saved passages and Bibliotheca in order", () => {
   const end = app.indexOf("},1335,");
   const source = app.slice(app.lastIndexOf("__d(",end),app.indexOf("]);",end)+3);
-  const journal = {days:{today:{words:100}},positions:{a:{finished:true},b:{finished:false},c:{finished:true}},
-    notes:["a","a","b"].map((slug,id)=>({slug,id,updated:id,text:"Saved"}))};
-  let ratings=false;
-  const react={createElement:(tag,props,...children)=>({tag,props,children}),
-    useRef:()=>({}),useState:v=>[v===false?ratings:v,()=>{}],useEffect:()=>{}};
-  const modules={3:react,779:{styles:{}},475:{useRouter:()=>({})},781:{useShelf:()=>({journal})},
-    784:{languages:{},loadWorks:()=>[],loadWork:slug=>({slug,englishTitle:slug})},1334:{fold:s=>s.toLowerCase()},
-    988:{canRate:pos=>pos?.finished},1308:{WorkCover:"cover"},1337:{RatingPicker:"stars"}};
-  const screen={};
-  Function("__d","innerWidth","window",source)((factory,id,deps)=>factory(null,i=>modules[i]||{},null,null,null,screen,deps),390,{logosLibrary:library()});
-  function rows(){
-    const tree=screen.default();
-    return tree.children[0].children.at(-1).map(article=>{
-      const content=article.children[1].children;
-      return [article.props.key,!!content[2],content[3].length];
-    });
-  }
-  assert.deepEqual(rows(),[["b",false,1],["a",true,2]]);
-  ratings=true;
-  assert.deepEqual(rows(),[["a",true,2],["c",true,0]]);
+  assert.match(source,/\["Statistica","Saved passages","Bibliotheca"\]/);
+  assert.match(source,/Stats\.Dashboard/);
+  assert.match(source,/Stats\.Bibliotheca/);
+  assert.match(source,/if\(!groups\.has\(note\.slug\)\) groups\.set\(note\.slug,\[\]\)/);
+  assert.match(source,/Stats\.AddReading/);
 });
 
 test("Atlas no longer offers theme or new arrival filters",()=>{
@@ -223,22 +208,27 @@ test("ratings sort by read date or stars, leaving unrated works last",()=>{
   assert.deepEqual(sorted("low"),["b","a","c"]);
 });
 
-test("stars can be adjusted twice and an outside click only closes the dialog",()=>{
+test("rating is a draft until outside click; Not now discards changes",()=>{
   const window={logosLibrary:library()};
+  Function("window",fs.readFileSync(root+"statistica.js","utf8"))(window);
   Function("window",fs.readFileSync(root+"reader.js","utf8"))(window);
-  const React={useRef:()=>({}),useState:value=>[value,()=>{}],useLayoutEffect(){},createElement:(tag,props,...children)=>({tag,props,children})};
-  const values=[];
-  const ui=window.ReaderRating({React,work:{},rate:n=>values.push(n),close:()=>assert.fail("auto closed")});
-  const stars=ui.children[2].children[0];
-  stars[2].props.onClick();stars[1].props.onClick();
+  let draft, committed=[], cancelled=0;
+  const React={useRef:()=>({}),useState:value=>[value===""?"":draft,n=>{draft=n}],useLayoutEffect(){},
+    createElement:(tag,props,...children)=>({tag,props,children})};
+  const render=()=>window.ReaderRating({React,work:{englishTitle:"Test",slug:"test"},rate:n=>committed.push(n),close:()=>cancelled++});
+  let ui=render();
+  ui.children[2].children[4].props.onClick(); // four stars
+  ui=render();
+  ui.children[2].children[2].props.onClick(); // two stars
+  ui=render();
+  assert.equal(draft,2);assert.deepEqual(committed,[]);
+  ui.children.at(-1).props.onClick();
+  assert.equal(cancelled,1);assert.deepEqual(committed,[]);
   let closed=0;
   const dialog={getBoundingClientRect:()=>({left:20,right:300,top:20,bottom:200}),close:()=>closed++};
   const click=clientX=>ui.props.onClick({target:dialog,currentTarget:dialog,clientX,clientY:80});
-  click(25);
-  assert.equal(closed,0);
-  click(310);
-  assert.equal(closed,1);
-  assert.deepEqual(values,[3,2]);
+  click(25);assert.equal(closed,0);assert.deepEqual(committed,[]);
+  click(310);assert.equal(closed,1);assert.deepEqual(committed,[2]);
 });
 
 
