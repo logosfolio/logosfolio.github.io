@@ -431,15 +431,31 @@ window.logosStats = (() => {
       }):h("p",{className:"stats-muted"},query?"No matching finished books.":"Finish a book in Logos or log an external book to start your Bibliotheca."));
   }
 
-  function ornaments(React,color) {
-    const h=React.createElement;
-    // Both frames have four mirrored corners, but use contrasting motifs.
-    const corners=(inner,path)=>[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,y],i)=>
-      h("g",{key:i,transform:"translate("+(x===1?(inner?12:7):(inner?88:93))+" "+(y===1?(inner?12:7):(inner?131:136))+") scale("+x+" "+y+")"},
-        h("path",{d:path})));
-    return h("div",{className:"binding-ornaments","aria-hidden":true},h("svg",{viewBox:"0 0 100 143",preserveAspectRatio:"none",fill:"none",stroke:color,strokeWidth:.66,strokeLinecap:"round",strokeLinejoin:"round"},
-      ...corners(false,"M0 13V0H13M0 9Q6 6 9 0M2 8Q2 3 8 2M2 5Q5 5 5 2M0 13q3-4 6-3M13 0q-4 3-3 6"),
-      ...corners(true,"M0 9V0H9M0 5L5 0M1 4L4 1M2 7L7 2M4 4l1.6-1.6L7.2 4 5.6 5.6Z")));
+  // Stable per title, independent of the binding colour and of render order.
+  const ornamentDesigns=[
+    null,
+    "M0 13V0H13M0 9Q6 6 9 0M2 8Q2 3 8 2M2 5Q5 5 5 2M0 13q3-4 6-3M13 0q-4 3-3 6",
+    "M0 11V0H11M0 6L6 0M2 8L8 2M4 4l2-2L8 4 6 6Z",
+    "M0 12V0H12M0 10Q9 10 6 4Q3 0 3 5Q3 8 7 7M10 0Q10 9 4 6",
+    "M0 11V0H11M0 7H3V3H7V0M2 10H5V5H10V2",
+    "M0 11V0H11M0 7Q4 4 7 0M2 2L5 1 4 4 1 5Z M4 7Q7 4 10 5Q9 8 4 7Z",
+    "M0 11V0H11M0 5Q4 5 5 0M1 8Q8 8 8 1M3 3l2-2 2 2-2 2Z",
+  ];
+  const ornamentPresets=[[0,0],[0,0],[0,0],[1,2],[1,0],[0,2],[3,4],[4,1],[5,2],[6,4],[2,5],[3,0],[0,6],[4,3],[5,0],[0,5],[6,2],[2,4]];
+  function ornamentStyle(slug) {
+    let hash=2166136261;
+    for(const char of String(slug||""))hash=Math.imul(hash^char.charCodeAt(0),16777619);
+    hash^=hash>>>16;hash=Math.imul(hash,0x85ebca6b);hash^=hash>>>13;hash=Math.imul(hash,0xc2b2ae35);hash^=hash>>>16;
+    return ornamentPresets[(hash>>>0)%ornamentPresets.length];
   }
-  return {creditActivity,activityPages,activityWords,listDay,addReading,setBookRating,manualEntries,editBook,removeBook,editReading,removeReading,chartEnd,bucketContains,streaks,series,finishedBooks,sortBooks,demoJournal,isDemo,persistDemo,stars,Dashboard,AddReading,ManualManager,Bibliotheca,ornaments};
+  function ornaments(React,color,slug) {
+    const h=React.createElement,[outer,inner]=ornamentStyle(slug);
+    if(!outer&&!inner)return null;
+    const corners=(inner,design)=>design?[[1,1],[-1,1],[1,-1],[-1,-1]].map(([x,y],i)=>
+      h("g",{key:(inner?"inner":"outer")+i,transform:"translate("+(x===1?(inner?12:7):(inner?88:93))+" "+(y===1?(inner?12:7):(inner?131:136))+") scale("+(.72*x)+" "+(.72*y)+")"},
+        h("path",{d:ornamentDesigns[design]}))):[];
+    return h("div",{className:"binding-ornaments","data-ornament-style":outer+"-"+inner,"aria-hidden":true},h("svg",{viewBox:"0 0 100 143",preserveAspectRatio:"none",fill:"none",stroke:color,strokeWidth:.74,strokeLinecap:"round",strokeLinejoin:"round"},
+      ...corners(false,outer),...corners(true,inner)));
+  }
+  return {creditActivity,activityPages,activityWords,listDay,addReading,setBookRating,manualEntries,editBook,removeBook,editReading,removeReading,chartEnd,bucketContains,streaks,series,finishedBooks,sortBooks,demoJournal,isDemo,persistDemo,stars,Dashboard,AddReading,ManualManager,Bibliotheca,ornaments,ornamentStyle};
 })();

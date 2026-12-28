@@ -1937,32 +1937,45 @@ button.library-cover {cursor:pointer}
 .origin-highlight.active .origin-switch::after {transform:translateX(12px);background:#fff1c8}
 .origin-content {display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,28%);gap:16px;min-height:0;overflow:hidden}
 .origin-map-panel {min-width:0;display:flex;flex-direction:column;gap:10px}
-.origin-map-frame {position:relative;border:1px solid #6e7c67;border-radius:9px;background:#142a24;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.origin-map-frame {position:relative;border:1px solid #6e7c67;border-radius:9px;background:#f4f0e7;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .origin-map-svg {display:block;width:100%;height:auto;min-height:250px;max-height:65vh;touch-action:none;cursor:grab;user-select:none;outline:none}
 .origin-map-svg:active {cursor:grabbing}
 .origin-map-svg:focus-visible {outline:2px solid #e9bc6a;outline-offset:-2px}
-.origin-ocean {fill:#172f29}
-.origin-land {fill:#486454;stroke:#93a58b;stroke-width:.65;stroke-linejoin:round}
-.origin-grid {stroke:#bfd2b6;stroke-width:.45;opacity:.22;pointer-events:none}
-.origin-grid line {vector-effect:non-scaling-stroke}
-.origin-continent {fill:#b7c4b0;opacity:.6;font-family:system-ui,sans-serif;font-weight:500;letter-spacing:1px;pointer-events:none}
+.origin-water-margin {fill:#f4f0e7}
+.origin-ocean {fill:#dce8e7;stroke:#9aada8;stroke-width:.65}
+.origin-land {fill:#e5e2cb;stroke:#8b9a86;stroke-width:.75;stroke-linejoin:round}
+.origin-country {stroke:none;pointer-events:none}
+.origin-country.tone-0 {fill:#e7e2c9}
+.origin-country.tone-1 {fill:#dce2cb}
+.origin-country.tone-2 {fill:#e6dcc7}
+.origin-country.tone-3 {fill:#e2e4d0}
+.origin-country.tone-4 {fill:#e9e5d2}
+.origin-country.tone-5 {fill:#d4dfcf}
+.origin-borders {fill:none;stroke:#a2a58d;stroke-width:.55;stroke-linejoin:round;pointer-events:none}
+.origin-grid {fill:none;stroke:#849e98;stroke-width:.55;opacity:.29;pointer-events:none}
+.origin-country-label,.origin-place-label {fill:#536352;font-family:system-ui,sans-serif;font-weight:500;pointer-events:none;paint-order:stroke;stroke:#f0eee1;stroke-width:2px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.origin-country-label {letter-spacing:.025em}
+.origin-water-label {fill:#6d9299;font-family:Georgia,serif;font-style:italic;pointer-events:none}
+.origin-place-label {fill:#54402f;font-weight:650;stroke:#f6f1df;stroke-width:2.5px}
 .origin-pin {cursor:pointer;outline:none;transition:opacity .15s}
-.origin-pin-halo {fill:#d6ac63;fill-opacity:.18;stroke:#d6ac63;stroke-opacity:.42}
-.origin-pin-body {fill:#dbbf82;stroke:#3b3220}
-.origin-pin text {fill:#182820;font-family:system-ui,sans-serif;font-weight:750;pointer-events:none}
+.origin-pin-halo {fill:#f6eee0;fill-opacity:.43;stroke:#8f7954;stroke-opacity:.5}
+.origin-pin-body {fill:#425e50;stroke:#f6f1df}
+.origin-pin text {fill:#fff7e5;font-family:system-ui,sans-serif;font-weight:750;pointer-events:none}
 .origin-pin.selected .origin-pin-halo,.origin-pin:focus-visible .origin-pin-halo {stroke:#fff1bb;stroke-opacity:1;fill-opacity:.65}
-.origin-pin.selected .origin-pin-body,.origin-pin.read .origin-pin-body {fill:#ffe099;stroke:#805b22}
+.origin-pin.selected .origin-pin-body,.origin-pin.read .origin-pin-body {fill:#dfb66f;stroke:#795a2c}
+.origin-pin.selected text,.origin-pin.read text {fill:#43311e}
 .origin-pin.dim {opacity:.23}
 .origin-pin:hover {opacity:1}
 .origin-map-controls {position:absolute;right:9px;top:9px;display:flex;flex-direction:column;gap:4px}
-.origin-map-controls button {width:35px;height:35px;cursor:pointer;background:#18372c;border:1px solid #819079;border-radius:6px;color:#e7d1a2;font:22px/1 system-ui,sans-serif}
-.origin-map-controls button:hover {background:#466650}
+.origin-map-controls button {width:35px;height:35px;cursor:pointer;background:#f8f4e9;border:1px solid #9aa99a;border-radius:6px;color:#425c50;box-shadow:0 1px 3px #425c5019;font:22px/1 system-ui,sans-serif}
+.origin-map-controls button:hover {background:#e7e9d9}
 .origin-map-controls button:disabled {opacity:.4;cursor:default}
-.origin-map-scale {position:absolute;left:9px;bottom:9px;font:11px system-ui,sans-serif;color:#cfddc9;background:#122a22bf;padding:4px 7px;border-radius:4px}
+.origin-map-scale {position:absolute;left:9px;bottom:9px;font:11px system-ui,sans-serif;color:#4b6255;background:#f8f5e8dd;padding:4px 7px;border-radius:4px}
 .origin-legend {display:flex;gap:12px;align-items:center;flex-wrap:wrap;font:12px system-ui,sans-serif;color:#c6d4c4}
 .origin-legend span {display:flex;align-items:center;gap:5px}
-.origin-key {width:10px;height:10px;border-radius:50%;background:#e7c381;box-shadow:0 0 0 2px #e7c38133}
+.origin-key {width:10px;height:10px;border-radius:50%;background:#a7bbaa;box-shadow:0 0 0 2px #a7bbaa33}
 .origin-key.muted {opacity:.3}
+.origin-legend:has(.origin-key.muted) .origin-key:not(.muted) {background:#dfb66f}
 .origin-legend button,.origin-list-heading button {cursor:pointer;background:none;color:#efd5a3;border:1px solid #94835b;border-radius:5px;padding:5px 8px;font:12px system-ui,sans-serif}
 .origin-legend button.active {background:#6b583b;color:#fff1cd}
 .origin-map-credit {margin-left:auto;color:#a4b8a8;font-size:10px}

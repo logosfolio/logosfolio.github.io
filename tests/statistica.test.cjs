@@ -157,3 +157,24 @@ test("Bibliotheca and Atlas use the same responsive cover sizing",()=>{
   assert.match(app,/window\.logosLibrary\.coverWidthForCard\(width\)/);
   assert.match(fs.readFileSync(root+"statistica.js","utf8"),/coverWidthForCard\(window\.logosLibrary\.atlasCardWidth\(viewport\)\)/);
 });
+
+test("cloth bindings have smaller, deterministic and independently varied ornaments, including plain covers",()=>{
+  const styles=Array.from({length:400},(_,n)=>api.ornamentStyle("work-"+n));
+  assert.ok(new Set(styles.map(p=>p.join("-"))).size>=15);
+  const plain=styles.filter(([a,b])=>!a&&!b).length;
+  assert.ok(plain>35&&plain<125);
+  assert.ok(styles.some(([a,b])=>a&&!b)&&styles.some(([a,b])=>!a&&b));
+  const React={createElement:(tag,props,...children)=>({tag,props,children})};
+  for(let n=0;n<400;n++){
+    const slug="work-"+n,expected=styles[n].join("-");
+    assert.equal(api.ornamentStyle(slug).join("-"),expected);
+    const gold=api.ornaments(React,"#ffecc0",slug),ink=api.ornaments(React,"#29392e",slug);
+    if(expected==="0-0"){assert.equal(gold,null);assert.equal(ink,null);}
+    else {
+      assert.equal(gold.props["data-ornament-style"],expected);
+      assert.equal(ink.props["data-ornament-style"],expected);
+      assert.ok(gold.children[0].children.every(g=>g.props.transform.includes("scale(")&&g.props.transform.includes(".72")));
+    }
+  }
+  assert.match(app,/window\.logosStats\.ornaments\(r\(3\),x,o\.slug\)/);
+});

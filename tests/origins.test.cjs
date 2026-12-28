@@ -52,18 +52,24 @@ test("read highlighting follows finished and completedOnce, not opening or progr
   assert.equal(zoomed.flatMap(c=>c.places).length,all.length);
 });
 test("projection and TopoJSON coastline use identical longitude and latitude axes",()=>{
-  assert.equal(map.project(0,0).join(","),"500,250");
-  assert.equal(map.project(90,-180).join(","),"0,0");
-  assert.equal(map.project(-90,180).join(","),"1000,500");
+  assert.equal(map.project(0,0).join(","),"500,270");
+  for(const lat of [-90,-60,0,60,90])for(const lon of [-180,-90,0,90,180]){
+    const [x,y]=map.project(lat,lon),[rx,ry]=map.project(-lat,-lon);
+    assert.ok(x>=0&&x<=1000&&y>=0&&y<=540);
+    assert.ok(Math.abs(x+rx-1000)<1e-8&&Math.abs(y+ry-540)<1e-8);
+  }
   const sample={transform:{scale:[1,1],translate:[0,0]},arcs:[[[0,0],[10,0],[0,10],[-10,0],[0,-10]]],objects:{land:{type:"MultiPolygon",arcs:[[[0]]]}}};
-  assert.match(map.topoPath(sample),/^M500\.00,250\.00L527\.78,250\.00L527\.78,222\.22/);
+  const [x,y]=map.project(0,10);
+  assert.ok(map.topoPath(sample).startsWith("M500.00,270.00"));
+  assert.ok(map.topoPath(sample).includes("L"+x.toFixed(2)+","+y.toFixed(2)));
+
 });
 test("Atlas header opens the map and all entrypoints load dependencies before the Expo bundle",()=>{
   assert.match(app,/aria-label":"Open literary world map"/);
   assert.match(app,/works:x,positions,openBook:slug=>/);
   for(const route of ["folio.html","atlas.html","atlas/index.html","logos.html","read/en-the-raven/index.html"]){
     const html=fs.readFileSync(root+route,"utf8");
-    assert.ok(html.indexOf("/origins.js?v=originmap2")>=0);
+    assert.ok(html.indexOf("/origins.js?v=atlasrefine1")>=0);
     assert.ok(html.indexOf("/origins.js")<html.indexOf("/origin-map.js"));
     assert.ok(html.indexOf("/origin-map.js")<html.indexOf("/_expo/static/js/web/entry-"));
   }
@@ -84,4 +90,31 @@ test("bundled Natural Earth geometry has no false cross-world coastlines",()=>{
   }
   const page=fs.readFileSync(root+"atlas.html","utf8");
   assert.ok(page.indexOf("/assets/atlas-land.js")<page.indexOf("/origin-map.js"));
+});
+
+test("detailed Natural Earth country data builds projected, labeled geography without trans-world seams",()=>{
+  const topology=JSON.parse(fs.readFileSync(root+"assets/world-atlas-countries-50m.json","utf8"));
+  assert.ok(topology.objects.countries.geometries.length>=240);
+  assert.ok(topology.arcs.reduce((n,a)=>n+a.length,0)>70000);
+  const base=map.buildBasemap(topology);
+  assert.ok(base.land.length>500000&&base.borders.length>100000);
+  assert.equal(base.fills.length,6);
+  assert.ok(base.labels.length>=230);
+  for(const path of [base.land,base.borders,...base.fills]){
+    assert.ok(!/NaN|Infinity/.test(path));
+    for(const segment of path.split(/M|Z/).filter(Boolean)){
+      const pts=segment.split("L").map(p=>p.split(",").map(Number));
+      for(let i=0;i<pts.length;i++){
+        const [x,y]=pts[i];assert.ok(x>=0&&x<=1000&&y>=0&&y<=540);
+        if(i)assert.ok(Math.abs(x-pts[i-1][0])<20);
+      }
+    }
+  }
+  const cross=map.clippedRings([[175,4],[-175,4],[-175,9],[175,9],[175,4]]);
+  assert.equal(cross.length,2);
+  assert.ok(cross.every(r=>Math.max(...r.map(p=>p[0]))-Math.min(...r.map(p=>p[0]))<=5));
+  assert.ok(base.labels.some(l=>l.name==="Switzerland"));
+  const labels=map.visibleLabels(base,{z:1,x:0,y:0},1,[]);
+  assert.ok(labels.some(l=>l.type==="country"));
+  assert.ok(labels.some(l=>l.type==="water"));
 });

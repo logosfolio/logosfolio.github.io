@@ -1,10 +1,17 @@
 /* Atlas – literary geography. No user data is sent to the map provider.
    Natural Earth land, public domain; World Atlas TopoJSON distribution.
-   Its reprojected geometry is bundled with the site (assets/atlas-land.js). */
+   Detailed Natural Earth 1:50m geography is loaded locally when the atlas opens.
+   Source: https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json */
 (function (global) {
   "use strict";
-  const W=1000,H=500;
-  const project=(lat,lon)=>[(lon+180)*W/360,(90-lat)*H/180];
+  // Natural Earth is a gently curved, compromise world projection. All layers
+  // (including literary locations) use the same coordinates.
+  const W=1000,H=540;
+  const project=(lat,lon)=>{
+    const p=lat*Math.PI/180,l=lon*Math.PI/180,p2=p*p,p4=p2*p2;
+    return [W/2+178*l*(.8707-.131979*p2+p4*(-.013791+p4*(.003971-.001529*p2))),
+      H/2-178*p*(1.007226+p2*(.015085+p4*(-.044475+.028874*p2-.005916*p4)))];
+  };
   const completed=(position)=>Boolean(position && (position.finished || position.completedOnce));
   const fold=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   function records(works,positions={},origins=global.logosOrigins){
@@ -38,50 +45,175 @@
     }
     return result;
   }
-  function line(coords) {
-    return coords.map(([lon,lat],i)=>{
-      const [x,y]=project(lat,lon);
-      return (i?'L':'M')+x.toFixed(2)+','+y.toFixed(2);
-    }).join('')+'Z';
+  // Resample long geographic edges so the curved graticule and map edge agree.
+  function line(coords,closed=true) {
+    const out=[];
+    for(let i=0;i<coords.length;i++){
+      const [lon,lat]=coords[i];
+      if(i){
+        const [x,y]=coords[i-1],n=Math.ceil(Math.max(Math.abs(x-lon),Math.abs(y-lat))/2);
+        for(let j=1;j<n;j++)out.push(project(y+(lat-y)*j/n,x+(lon-x)*j/n));
+      }
+      out.push(project(lat,lon));
+    }
+    return out.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+','+y.toFixed(2)).join('')+(closed?'Z':'');
   }
-  // Low-detail schematic fallback. All pins and graticule still use exact projection.
-  const offline=[
-    [[-168,66],[-163,59],[-151,59],[-141,60],[-133,55],[-130,50],[-124,48],[-124,40],[-117,32],[-109,23],[-105,20],[-97,19],[-88,20],[-84,12],[-80,9],[-77,8],[-79,18],[-87,21],[-83,26],[-81,31],[-77,35],[-74,40],[-67,45],[-60,48],[-55,51],[-60,59],[-77,62],[-82,69],[-96,73],[-110,74],[-124,71],[-141,70],[-153,71],[-168,66]],
-    [[-74,81],[-58,83],[-31,81],[-20,73],[-23,65],[-43,60],[-52,64],[-59,74],[-74,81]],
-    [[-80,8],[-73,12],[-63,10],[-50,4],[-35,-6],[-39,-14],[-46,-24],[-52,-34],[-65,-50],[-69,-55],[-75,-44],[-72,-30],[-79,-12],[-81,0],[-80,8]],
-    [[-10,36],[-10,43],[-4,48],[3,51],[9,55],[5,59],[15,71],[25,71],[36,66],[42,69],[65,73],[91,75],[110,76],[135,73],[160,70],[179,66],[179,57],[161,57],[151,48],[137,44],[130,39],[121,32],[117,24],[108,19],[104,8],[98,5],[91,22],[82,22],[77,8],[70,20],[60,25],[52,26],[46,30],[36,36],[28,39],[23,38],[17,42],[15,45],[12,43],[16,38],[10,38],[5,43],[-1,43],[-10,36]],
-    [[-17,15],[-15,27],[-7,35],[12,37],[24,32],[33,31],[35,22],[44,12],[51,11],[43,0],[40,-11],[34,-23],[28,-34],[18,-35],[11,-23],[9,-5],[0,5],[-11,5],[-17,15]],
-    [[34,30],[48,30],[56,24],[51,14],[43,12],[39,20],[34,30]],
-    [[-8,50],[-5,58],[0,57],[2,51],[-5,50]], [[-10,51],[-10,55],[-6,55],[-6,51]],
-    [[48,-13],[50,-17],[47,-26],[43,-24],[44,-17],[48,-13]],
-    [[112,-22],[115,-34],[135,-36],[147,-39],[153,-27],[145,-15],[137,-12],[127,-15],[115,-20],[112,-22]],
-    [[130,31],[135,34],[141,40],[145,44],[142,36],[136,32],[130,31]],
-    [[95,5],[106,0],[117,-7],[110,-8],[100,-3]],[[109,7],[119,8],[120,-4],[111,-3]],
-    [[130,-2],[151,-5],[151,-10],[140,-8],[130,-2]],[[166,-46],[174,-41],[179,-36],[175,-35],[169,-43]],
-    [[-180,-70],[-150,-73],[-110,-74],[-70,-67],[-55,-64],[-20,-71],[20,-71],[60,-68],[100,-66],[150,-72],[180,-70],[180,-90],[-180,-90]],
-    [[-24,65],[-20,67],[-14,65],[-18,63]]
-  ].map(line).join("");
-  function topoPath(topo) {
-    if (!topo?.arcs || !topo?.objects?.land) throw new Error("Invalid land data");
-    const transform=topo.transform;
+  function clipEdge(ring,edge,greater){
+    const result=[];
+    for(let i=0;i<ring.length;i++){
+      const a=ring[(i+ring.length-1)%ring.length],b=ring[i];
+      const ai=greater?a[0]>=edge:a[0]<=edge,bi=greater?b[0]>=edge:b[0]<=edge;
+      if(ai!==bi)result.push([edge,a[1]+(b[1]-a[1])*(edge-a[0])/(b[0]-a[0])]);
+      if(bi)result.push(b);
+    }
+    return result;
+  }
+  function area(ring){return ring.reduce((sum,[x,y],i)=>{const [a,b]=ring[(i+1)%ring.length];return sum+x*b-a*y;},0)/2;}
+  function clippedRings(coords){
+    if(coords.length<3)return [];
+    const ring=[];
+    for(const [lng,lat] of coords){
+      let lon=Math.max(-180,Math.min(180,lng));
+      if(ring.length){
+        const prev=ring[ring.length-1][0];
+        while(lon-prev>180.00001)lon-=360;
+        while(lon-prev< -180.00001)lon+=360;
+      }
+      ring.push([lon,lat]);
+    }
+    // Antarctica's encircling coastline includes the south pole.
+    const first=ring[0],last=ring[ring.length-1];
+    if(Math.abs(last[0]-first[0])>180){
+      const pole=ring.reduce((sum,p)=>sum+p[1],0)<0?-90:90;
+      ring.push([last[0],pole],[first[0],pole]);
+    }
+    let min=Infinity,max=-Infinity;
+    for(const p of ring){min=Math.min(min,p[0]);max=Math.max(max,p[0]);}
+    const result=[];
+    for(let k=Math.floor((min+180)/360);k<=Math.floor((max+180)/360);k++){
+      const shifted=ring.map(([lon,lat])=>[lon-360*k,lat]);
+      const cut=clipEdge(clipEdge(shifted,-180,true),180,false);
+      if(cut.length>=3&&Math.abs(area(cut))>1e-11)result.push([...cut,cut[0]]);
+    }
+    return result;
+  }
+  function decode(topo){
+    if(!topo?.arcs||!topo?.objects?.land)throw new Error("Invalid land data");
+    const t=topo.transform;
     const arcs=topo.arcs.map(arc=>{
       let x=0,y=0;
       return arc.map(([a,b])=>{
-        if(!transform)return [a,b];
+        if(!t)return [a,b];
         x+=a;y+=b;
-        return [x*transform.scale[0]+transform.translate[0],y*transform.scale[1]+transform.translate[1]];
+        return [x*t.scale[0]+t.translate[0],y*t.scale[1]+t.translate[1]];
       });
     });
-    function ring(ids) {
-      return line(ids.flatMap(id=>id<0?[...arcs[~id]].reverse():arcs[id]));
+    const stitch=ids=>ids.flatMap((id,i)=>{const arc=id<0?[...arcs[~id]].reverse():arcs[id];return i?arc.slice(1):arc;});
+    function polygons(g){
+      if(g.type==="GeometryCollection")return g.geometries.flatMap(polygons);
+      if(g.type==="MultiPolygon")return g.arcs.map(p=>p.map(stitch));
+      if(g.type==="Polygon")return [g.arcs.map(stitch)];
+      return [];
     }
-    function geometry(g) {
-      if(g.type==="GeometryCollection")return g.geometries.map(geometry).join("");
-      if(g.type==="MultiPolygon")return g.arcs.flatMap(p=>p.map(ring)).join("");
-      if(g.type==="Polygon")return g.arcs.map(ring).join("");
-      return "";
+    return {arcs,polygons};
+  }
+  const projectedRings=polygons=>polygons.flatMap(p=>p.flatMap(clippedRings));
+  const topoPath=topo=>{const d=decode(topo);return projectedRings(d.polygons(topo.objects.land)).map(p=>line(p)).join("");};
+  function borderLine(coords){
+    const segments=[[]];
+    for(const point of coords){
+      const segment=segments[segments.length-1],prev=segment[segment.length-1];
+      if(prev&&Math.abs(prev[0]-point[0])>180){
+        const edge=prev[0]>0?180:-180,other=point[0]+(prev[0]>0?360:-360);
+        const lat=prev[1]+(point[1]-prev[1])*(edge-prev[0])/(other-prev[0]||1);
+        segment.push([edge,lat]);segments.push([[-edge,lat],point]);
+      }else segment.push(point);
     }
-    return geometry(topo.objects.land);
+    return segments.filter(s=>s.length>1).map(s=>line(s,false)).join("");
+  }
+  function inside(point,ring){
+    let hit=false;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+      const [x,y]=ring[i],[a,b]=ring[j];
+      if((y>point[1])!==(b>point[1])&&point[0]<(a-x)*(point[1]-y)/(b-y)+x)hit=!hit;
+    }
+    return hit;
+  }
+  function labelInfo(name,rings){
+    let best=null,size=0;
+    for(const ring of rings){
+      const p=ring.map(([lon,lat])=>project(lat,lon)),a=Math.abs(area(p));
+      if(a>size){best=p;size=a;}
+    }
+    if(!best||size<.0001)return null;
+    let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,cx=0,cy=0;
+    const signed=area(best);
+    best.forEach(([x,y],i)=>{
+      left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+      const [u,v]=best[(i+1)%best.length],cross=x*v-u*y;
+      cx+=(x+u)*cross;cy+=(y+v)*cross;
+    });
+    const center=[cx/(6*signed),cy/(6*signed)];
+    if(!inside(center,best)){
+      let candidate=best[0],dist=Infinity;
+      for(let i=1;i<12;i++)for(let j=1;j<12;j++){
+        const p=[left+(right-left)*i/12,top+(bottom-top)*j/12],d=Math.hypot(p[0]-center[0],p[1]-center[1]);
+        if(d<dist&&inside(p,best)){candidate=p;dist=d;}
+      }
+      center.splice(0,2,...candidate);
+    }
+    return {name:name==="United States of America"?"United States":name,x:center[0],y:center[1],width:right-left,height:bottom-top,area:size};
+  }
+  function buildBasemap(topo){
+    const d=decode(topo),land=projectedRings(d.polygons(topo.objects.land)).map(p=>line(p)).join("");
+    const countries=topo.objects.countries?.geometries||[],owners=new Map(),fills=Array.from({length:6},()=>""),labels=[];
+    countries.forEach((country,index)=>{
+      const rings=projectedRings(d.polygons(country)),name=country.properties?.name||"";
+      const hash=Array.from(name).reduce((n,c)=>Math.imul(n,31)+c.charCodeAt(0),0)>>>0;
+      fills[hash%fills.length]+=rings.map(p=>line(p)).join("");
+      const label=labelInfo(name,rings);if(label&&name)labels.push(label);
+      country.arcs.flat(Infinity).forEach(id=>{const a=id<0?~id:id,previous=owners.get(a);if(previous===undefined)owners.set(a,index);else if(previous!==index)owners.set(a,-1);});
+    });
+    const borders=[...owners].filter(([,owner])=>owner===-1).map(([id])=>borderLine(d.arcs[id])).join("");
+    return {land,fills,borders,labels:labels.sort((a,b)=>b.area-a.area)};
+  }
+  let basePromise=null;
+  function loadBasemap(){
+    if(!basePromise)basePromise=global.fetch("/assets/world-atlas-countries-50m.json?v=atlasrefine1")
+      .then(response=>{if(!response.ok)throw new Error("Map unavailable");return response.json();})
+      .then(buildBasemap).catch(error=>{basePromise=null;throw error;});
+    return basePromise;
+  }
+  function fallbackLand(){
+    return global.logosAtlasLand?global.logosAtlasLand.split("Z").filter(Boolean).map(ring=>{
+      const pts=[...ring.matchAll(/[ML]([-\d.]+),([-\d.]+)/g)].map(m=>[+m[1]*.36-180,90-+m[2]*.36]);
+      return line([...pts,pts[0]]);
+    }).join(""):"";
+  }
+  const worldOutline=line([[-180,-90],[-180,90],[180,90],[180,-90],[-180,-90]]);
+  const graticule=[];
+  for(let lon=-150;lon<=150;lon+=30)graticule.push(line([[lon,-90],[lon,90]],false));
+  for(let lat=-60;lat<=60;lat+=30)graticule.push(line([[-180,lat],[180,lat]],false));
+  const waters=[["North Pacific Ocean",18,-145],["North Atlantic Ocean",25,-39],["South Pacific Ocean",-24,-120],["South Atlantic Ocean",-24,-15],["Indian Ocean",-23,78]];
+  function visibleLabels(base,view,pixelScale,markers){
+    const scale=view.z*pixelScale,unit=1/scale,used=markers.map(m=>({x:m.x,y:m.y,w:44*unit,h:40*unit}));
+    const labels=[];
+    function add(label,font,type,fit=false){
+      const w=label.name.length*font*.57*unit,h=font*1.3*unit;
+      if(fit&&(label.width<w*1.05||label.height<h))return;
+      const x=label.x,y=label.y;
+      if(x*view.z+view.x<0||x*view.z+view.x>W||y*view.z+view.y<0||y*view.z+view.y>H)return;
+      if(used.some(b=>Math.abs(x-b.x)<(w+b.w)/2+3*unit&&Math.abs(y-b.y)<(h+b.h)/2+3*unit))return;
+      used.push({x,y,w,h});labels.push({...label,font:font*unit,type});
+    }
+    if(base)for(const label of base.labels)add(label,view.z<2?10:11,"country",true);
+    if(view.z<3)for(const [name,lat,lon] of waters){const [x,y]=project(lat,lon);add({name,x,y},11,"water");}
+    if(view.z>=3)for(const marker of markers){
+      if(marker.places.length!==1)continue;
+      const name=marker.places[0].name.split(",")[0];
+      add({name,x:marker.x,y:marker.y+30*unit},11,"place");
+    }
+    return labels;
   }
   const titles={documented:"Documented",approximate:"Approximate",unknown:"Unlocated"};
   function Globe({React}) {
@@ -95,7 +227,15 @@
     const [highlight,setHighlight]=React.useState(false),[q,setQ]=React.useState(""),
       [selection,select]=React.useState(null),[view,setView]=React.useState({z:1,x:0,y:0}),
       [pixelScale,setPixelScale]=React.useState(1);
-    const land=global.logosAtlasLand, mapStatus=land?"ready":"offline";
+    const [base,setBase]=React.useState(null),[mapStatus,setMapStatus]=React.useState("loading");
+    const fallback=React.useMemo(fallbackLand,[]);
+    React.useEffect(()=>{let active=true;loadBasemap().then(data=>{if(active){setBase(data);setMapStatus("ready");}}).catch(()=>{if(active)setMapStatus("offline");});return ()=>{active=false;};},[]);
+    const geography=React.useMemo(()=>h("g",{className:"origin-geography","aria-hidden":true},
+      h("path",{d:worldOutline,className:"origin-ocean",vectorEffect:"non-scaling-stroke"}),
+      h("path",{d:base?.land||fallback,className:"origin-land",fillRule:"evenodd",vectorEffect:"non-scaling-stroke"}),
+      base&&base.fills.map((d,i)=>h("path",{key:i,d,className:"origin-country tone-"+i,fillRule:"evenodd"})),
+      base&&h("path",{d:base.borders,className:"origin-borders",vectorEffect:"non-scaling-stroke"}),
+      h("g",{className:"origin-grid"},graticule.map((d,i)=>h("path",{key:i,d,vectorEffect:"non-scaling-stroke"})))),[base,fallback]);
     const dialog=React.useRef(null),svg=React.useRef(null),pointers=React.useRef(new Map()),moved=React.useRef(false),viewRef=React.useRef(view);
     viewRef.current=view;
     const all=React.useMemo(()=>records(works,positions),[works,positions]);
@@ -189,10 +329,7 @@
       changeView(prev=>{const z=Math.max(prev.z,6);return {z,x:W/2-p.x*z,y:H/2-p.y*z};});
     }
     function reset(){setView({z:1,x:0,y:0});select(null);}
-    const labels=[["NORTH AMERICA",46,-108],["SOUTH AMERICA",-22,-60],["EUROPE",54,16],["AFRICA",8,22],["ASIA",48,93],["OCEANIA",-24,134]];
-    const grat=[];
-    for(let lon=-150;lon<=150;lon+=30){const [x]=project(0,lon);grat.push(h("line",{key:"l"+lon,x1:x,x2:x,y1:0,y2:H}));}
-    for(let lat=-60;lat<=60;lat+=30){const [,y]=project(lat,0);grat.push(h("line",{key:"a"+lat,y1:y,y2:y,x1:0,x2:W}));}
+    const labels=React.useMemo(()=>visibleLabels(base,view,pixelScale,markers),[base,view,pixelScale,markers]);
     const readBtn=h("button",{type:"button",className:"origin-highlight"+(highlight?" active":""),"aria-pressed":highlight,onClick:()=>setHighlight(value=>!value)},h("span",{"aria-hidden":true},"✦")," Highlight read",h("span",{className:"origin-switch","aria-hidden":true}));
     return h("dialog",{className:"origin-dialog",ref:dialog,onCancel:e=>{e.preventDefault();close();},onClick:e=>{if(e.target===e.currentTarget)close();},"aria-labelledby":"origin-map-title"},
       h("div",{className:"origin-shell"},
@@ -203,19 +340,18 @@
         h("div",{className:"origin-content"},
           h("section",{className:"origin-map-panel","aria-label":"Interactive world map"},
             h("div",{className:"origin-map-frame"},
-              h("svg",{ref:svg,viewBox:"0 0 1000 500",className:"origin-map-svg",tabIndex:0,role:"group","aria-label":"World map. Scroll or pinch to zoom; drag to pan. Use plus, minus or arrow keys.",
+              h("svg",{ref:svg,viewBox:"0 0 "+W+" "+H,className:"origin-map-svg",tabIndex:0,role:"group","aria-label":"World map. Scroll or pinch to zoom; drag to pan. Use plus, minus or arrow keys.",
                 onPointerDown:pointerDown,onPointerMove:pointerMove,onPointerUp:pointerUp,onPointerCancel:pointerUp,
                 onPointerLeave:e=>{if(!svg.current.hasPointerCapture(e.pointerId))pointerUp(e);},
                 onKeyDown:e=>{if(e.key==="+"||e.key==="="){e.preventDefault();zoom(1.6);}else if(e.key==="-"){e.preventDefault();zoom(1/1.6);}else if(e.key.startsWith("Arrow")){e.preventDefault();changeView(v=>({...v,x:v.x+(e.key==="ArrowLeft"?90:e.key==="ArrowRight"?-90:0),y:v.y+(e.key==="ArrowUp"?90:e.key==="ArrowDown"?-90:0)}));}}},
-                h("rect",{width:W,height:H,className:"origin-ocean"}),
+                h("rect",{width:W,height:H,className:"origin-water-margin"}),
                 h("g",{transform:"translate("+view.x+" "+view.y+") scale("+view.z+")"},
-                  h("path",{d:land||offline,className:"origin-land",fillRule:"evenodd",vectorEffect:"non-scaling-stroke"}),
-                  h("g",{className:"origin-grid"},grat),
-                  view.z<3&&labels.map(([label,lat,lon])=>{const [x,y]=project(lat,lon);return h("text",{key:label,x,y,className:"origin-continent",textAnchor:"middle",fontSize:10/(view.z*Math.max(.7,pixelScale))},label);}),
+                  geography,
+                  labels.map(label=>h("text",{key:label.type+label.name,x:label.x,y:label.y,className:"origin-"+label.type+"-label",textAnchor:"middle",dominantBaseline:"central",fontSize:label.font},label.name)),
                   markers.map(cluster=>{
                     const rows=cluster.places.flatMap(p=>p.rows),count=rows.length,nRead=rows.filter(r=>r.read).length;
                     const active=Array.isArray(selection)&&cluster.places.some(p=>selection.includes(p.key));
-                    const unit=1/(view.z*pixelScale),radius=(count>19?17:count>5?14:count>1?12:10)*unit;
+                    const unit=1/(view.z*pixelScale),radius=(count>19?16:count>5?13:count>1?11:9)*unit;
                     const label=cluster.places.length===1?cluster.places[0].name:cluster.places.length+" locations";
                     return h("g",{key:cluster.places.map(p=>p.key).join("-"),className:"origin-pin"+(active?" selected":"")+(highlight&&!nRead?" dim":"")+(highlight&&nRead?" read":""),transform:"translate("+cluster.x+" "+cluster.y+")",role:"button",tabIndex:0,"aria-label":label+", "+count+" works, "+nRead+" read",onClick:()=>chooseCluster(cluster),onKeyDown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();moved.current=false;chooseCluster(cluster);}}},
                       h("title",null,label+" · "+count+" works · "+nRead+" read"),
@@ -230,8 +366,8 @@
             h("div",{className:"origin-legend"},h("span",null,h("i",{className:"origin-key"}),highlight?"Read works":"Works"),
               highlight&&h("span",null,h("i",{className:"origin-key muted"}),"Unread"),
               h("button",{type:"button",onClick:()=>select("unknown"),className:selection==="unknown"?"active":""},"Unlocated · "+unknown.length),
-              h("span",{className:"origin-map-credit"},mapStatus==="ready"?h("a",{href:"https://www.naturalearthdata.com/about/terms-of-use/",target:"_blank",rel:"noopener noreferrer"},"Natural Earth"):mapStatus==="loading"?"Loading coastline…":"Simplified offline coastline")),
-            h("p",{className:"origin-explanation"},"Pins represent estimated writing or compilation sites, not authors’ birthplaces or story settings. Select a marker to explore works and evidence.")),
+              h("span",{className:"origin-map-credit"},mapStatus==="ready"?h("a",{href:"https://www.naturalearthdata.com/about/terms-of-use/",target:"_blank",rel:"noopener noreferrer"},"Natural Earth · 1:50m"):mapStatus==="loading"?"Loading detailed geography…":"Simplified offline map")),
+            h("p",{className:"origin-explanation"},"Pins represent estimated writing or compilation sites, not authors’ birthplaces or story settings. Modern boundaries are shown for orientation. Select a marker to explore works and evidence.")),
           h("aside",{className:"origin-sidebar"},
             h("div",{className:"origin-list-heading"},h("div",null,h("h3",null,selectedName),h("p",null,shown.length+" "+(shown.length===1?"work":"works"))),selection&&h("button",{type:"button",onClick:()=>select(null)},"Show all")),
             h("div",{className:"origin-list",tabIndex:0,"aria-label":"Works in selected locations"},
@@ -245,7 +381,7 @@
                 h("details",null,h("summary",null,"Evidence & sources"),h("p",null,row.origin.note),
                   row.origin.sources.map((url,i)=>h("a",{key:url,href:url,target:"_blank",rel:"noopener noreferrer"},"Source "+(i+1)+" ↗"))))))))));
   }
-  const api={Globe,OriginMap,project,records,groups,clusters,completed,topoPath};
+  const api={Globe,OriginMap,project,records,groups,clusters,completed,topoPath,buildBasemap,clippedRings,visibleLabels};
   if(typeof module==="object"&&module.exports)module.exports=api;
   else global.logosMap=api;
 })(typeof window==="object"?window:globalThis);
